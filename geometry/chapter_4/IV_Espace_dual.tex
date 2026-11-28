@@ -247,11 +247,46 @@
 					$$
 					Mais puisque $\xi \in \mathrm{Ker} \ C_{m}$, il vient que $a_{\beta_{1 \to m}} = 0$. \\
 					Et l'injectivité de $C_{m}$.
-				\item[$\bullet$] Supposons $\dim V < +\infty$. Montrons la surjectivité
+				\item[$\bullet$] Supposons $\dim V = n < +\infty$. Montrons la surjectivité. \\
+					Soit $(e_{1}, \cdots, e_{n})$ une base de $V$. \\
+					Soit alors $(e_{1}^{*}, \cdots, e_{n}^{*})$ la base duale de $V^{*}$ associée. \\
+					Soit $\alpha \in \otimes^{m} V := \mathcal{L}^{m}(V^{m}, \mathbb{R})$. \\
+					Soit $j_{1}, \cdots, j_{n} \in [\![1, m]\!]$ des entiers. \\
+					On pose alors
+					$$
+						\xi := \sum_{i_{1} = 1}^{m} \cdots \sum_{i_{n} = 1}^{m} \underset{\in \mathbb{R}}{\underbrace{\alpha(e_{i_{1}}, \cdots, e_{i_{n}})}} \times e_{i_{1}}^{*} \otimes \cdots \otimes e_{i_{n}}^{*}
+					$$
+					Par définition, on a bien $\xi \in \otimes_{m} V^{*}$. \\
+					Par linéarité de $C_{m}$, il vient
+					$$
+						C_{m}(\xi) = \sum_{i_{1} = 1}^{m} \cdots \sum_{i_{n} = 1}^{m} \alpha(e_{i_{1}}, \cdots, e_{i_{n}}) C_{m}(e_{i_{1}}^{*} \otimes \cdots \otimes e_{i_{n}}^{*})
+					$$
+					Soit $(i_{1}, \cdots, i_{n}) \in [\![1, m]\!]^{n}$. \\
+					Alors
+					$$
+						\begin{aligned}
+							C_{m}(e_{i_{1}}^{*} \otimes & \cdots \otimes e_{i_{n}}^{*})(e_{j_{1}}, \cdots, e_{j_{n}}) \\
+							& = \prod_{k = 1}^{m} \underset{= \delta_{i_{k}, j_{k}}}{\underbrace{e_{i_{k}}^{*}(e_{j_{k}})}} \\
+							& =
+							\left\{
+								\begin{array}{lcl}
+									1 & \text{si} & \forall k \in [\![1, m]\!], j_{k} = i_{k} \\
+									0 & \text{si} & \text{non}
+								\end{array}
+							\right.
+						\end{aligned}
+					$$
+					Ainsi
+					$$
+						C_{m}(\xi)(e_{j_{1}}, \cdots, e_{j_{n}}) = \alpha(e_{j_{1}}, \cdots, e_{j_{n}})
+					$$
+					On a finalement $C_{m}(\xi)$ et $\alpha$ qui coïncident sur une base de $V^{m}$. \\
+					Puisque ce sont deux applications $m$-linéaires, il vient que $C_{m}(\xi) = \alpha$. \\
+					Et la surjectivité de $C_{m}$.
 			\end{itemize}
 		}
 
-		A partir de maintenant, nous considèrerons $\dim V < +\infty$. On aura alors $C_{m} : \otimes_{m} V^{*} \longrightarrow \otimes^{m} V$ qui est un isomorphisme. On cherche à présent à définir un produit
+		A partir de maintenant, nous considèrerons $\dim V < +\infty$. On aura alors $C_{m} : \otimes_{m} V^{*} \longrightarrow \otimes^{m} V$ qui est un isomorphisme. On cherche à présent à définir un produit satisfaisant la relation suivante
 		$$
 			\otimes^{k} V \times \otimes^{h} V \longrightarrow \otimes^{k + h} V
 		$$
@@ -271,6 +306,63 @@
 				\item $\otimes^{k, h}$ est associative.
 			\end{mathlist}
 		}
+
+		\mathblock{proof}{}{
+			Par le théorème précédent, on a $\otimes^{k, h}$ qui est bien définie puisque $C_{k}^{-1}$ et $C_{h}^{-1}$ existent.
+			\begin{mathlist}
+				\item On montre la linéarité par rapport à la première variable. \\
+					Soient $\alpha, \beta \in \otimes^{k} V$. \\
+					Soit $\gamma \in \otimes^{h} V$. \\
+					Soit $\lambda \in \mathbb{R}$. \\
+					Alors par la linéarité de $C_{k + h}$, $C_{k}^{-1}$, $C_{h}^{-1}$ ainsi que de la bilinéarité de $\otimes_{k, h}$, il vient
+					$$
+						\begin{aligned}
+							& (\lambda \alpha + \beta) \otimes^{k, h} \gamma \\
+							& = C_{k + h}(C_{k}^{-1}(\lambda \alpha + \beta) \otimes_{k, h} C_{h}^{-1}(\gamma)) \\
+							& = C_{k + h}((\lambda C_{k}^{-1}(\alpha) + C_{k}^{-1}(\beta)) \otimes_{k, h} C_{h}^{-1}(\gamma)) \\
+							& = C_{k + h}(\lambda C_{k}^{-1}(\alpha) \otimes_{k, h} C_{h}^{-1}(\gamma) + C_{k}^{-1}(\beta) \otimes_{k, h} C_{h}^{-1}(\gamma)) \\
+							& = \lambda C_{k + h}(C_{k}^{-1}(\alpha) \otimes_{k, h} C_{h}^{-1}(\gamma)) \\
+							& \hspace{2em} + C_{k + h}(C_{k}^{-1}(\beta) \otimes_{k, h} C_{h}^{-1}(\gamma)) \\
+							& = \lambda \alpha \otimes^{k, h} \gamma + \beta \otimes^{k, h} \gamma
+						\end{aligned}
+					$$
+					La linéarité par rapport à la deuxième variable se montre de la même manière.
+				\item Montrons l'associativité de $\otimes^{k, h}$. \\
+					Soit $\ell \in \mathbb{N}^{\star}$. \\
+					Soit $\alpha \in \otimes^{k} V$. \\
+					Soit $\beta \in \otimes^{h} V$. \\
+					Soit $\gamma \in \otimes^{\ell} V$. \\
+					Alors
+					$$
+						\begin{aligned}
+							& \alpha \otimes^{k, h + \ell} (\beta \otimes^{h, \ell} \gamma) \\
+							& = C_{k + h + \ell}(C_{k}^{-1}(\alpha) \otimes_{k, h + \ell} C_{h + \ell}^{-1}(\beta \otimes^{h, \ell} \gamma))
+						\end{aligned}
+					$$
+					Or
+					$$
+						\begin{aligned}
+							C_{h + \ell}^{-1}(\beta \otimes^{h, \ell} \gamma) & = C_{h + \ell}^{-1}(C_{h + \ell}(C_{h}^{-1}(\beta) \otimes_{h, \ell} C_{\ell}^{-1}(\gamma))) \\
+							& = C_{h}^{-1}(\beta) \otimes_{h, \ell} C_{\ell}^{-1}(\gamma)
+						\end{aligned}
+					$$
+					D'où par associativité de $\otimes_{k, h}$
+					$$
+						\begin{aligned}
+							& \alpha \otimes^{k, h + \ell} (\beta \otimes^{h, \ell} \gamma) \\
+							& = C_{k + h + \ell}(C_{k}^{-1}(\alpha) \otimes_{k, h + \ell} (C_{h}^{-1}(\beta) \otimes_{h, \ell} C_{\ell}^{-1}(\gamma))) \\
+							& = C_{k + h + \ell}((C_{k}^{-1}(\alpha) \otimes_{k, h} (C_{h}^{-1}(\beta)) \otimes_{k + h, \ell} C_{\ell}^{-1}(\gamma))
+						\end{aligned}
+					$$
+					On effectue de la même manière le chemin inverse en calculant
+					$$
+						(\alpha \otimes^{k, h} \beta) \otimes^{k + h, \ell} \gamma
+					$$
+					Et l'associativité de $\otimes^{k, h}$.
+			\end{mathlist}
+		}
+
+		Le dernier point de ce théorème (associativité) permet de justifier, comme pour les opérations introduites précédemment, le retrait des exposants $k, h$ de $\otimes^{k, h}$.
 	}
 
 	\subsection{Espace dual \texorpdfstring{de $\wedge_{m} V$}{des m-vecteurs}}{
@@ -303,8 +395,66 @@
 			$$
 			et telle que pour tout $\alpha \in \otimes^{m} V$ et tout $v_{1 \to m} \in V^{m}$
 			$$
-				\mathfrak{A}_{m}(\alpha)(v_{1 \to m}) = \frac{1}{m} \sum_{\sigma \in \mathfrak{S}_{m}} \varepsilon(\sigma) \alpha(v_{\sigma(1)} \otimes \cdots \otimes v_{\sigma(m)})
+				\mathfrak{A}_{m}(\alpha)(v_{1 \to m}) = \frac{1}{m!} \sum_{\sigma \in \mathfrak{S}_{m}} \varepsilon(\sigma) \alpha(v_{\sigma(1)}, \cdots, v_{\sigma(m)})
 			$$
+		}
+
+		Montrons à présent que $\mathfrak{A}_{m}$ définie un endomorphisme de $\otimes^{m} V$.
+
+		\mathblock{proposition}{$\mathfrak{A}_{m}$ est un endomorphisme}{
+			On a
+			$$
+				\mathfrak{A}_{m} \in \mathcal{L}(\otimes^{m} V)
+			$$
+		}
+
+		\mathblock{proof}{}{
+			\begin{itemize}
+				\item[$\bullet$] Soit $\alpha \in \otimes^{m} V$. \\
+					Montrons que $\mathfrak{A}_{m}(\alpha) \in \otimes^{m} V$. Autrement dit que $\mathfrak{A}_{m}$ est bien définie. \\
+					Soit $i \in [\![1, m]\!]$. \\
+					Soient $v_{1}, \cdots, v_{i-1}, w_{i}, \tilde{w}_{i}, v_{i+1}, \cdots, v_{m} \in V$. \\
+					Soit $\lambda \in \mathbb{R}$. \\
+					On notera $v_{i} := \lambda w_{i} + \tilde{w}_{i}$. \\
+					Alors
+					$$
+						\mathfrak{A}_{m}(\alpha)(v_{1 \to m}) = \frac{1}{m!} \sum_{\sigma \in \mathfrak{S}_{m}} \varepsilon(\sigma) \alpha(v_{\sigma(1)}, \cdots, v_{\sigma(m)})
+					$$
+					Soit $\sigma \in \mathfrak{S}_{m}$. \\
+					Soit $i_{0} \in [\![1, m]\!]$ tel que $i = \sigma(i_{0})$. \\
+					Alors par $m$-linéarité de $\alpha$
+					$$
+						\begin{aligned}
+							\alpha(v_{\sigma(1)}, \cdots, & \underset{= v_{i}}{\underbrace{v_{\sigma(i_{0})}}}, \cdots, v_{\sigma(m)}) \\
+							& = \lambda \alpha(v_{\sigma(1)}, \cdots, w_{i}, \cdots, v_{\sigma(m)}) \\
+							& \hspace{1em} + \alpha(v_{\sigma(1)}, \cdots, \tilde{w}_{i}, \cdots, v_{\sigma(m)}) \\
+							& = \lambda \alpha(v_{\sigma(1)}, \cdots, w_{\sigma(i_{0})), \cdots, v_{\sigma(m)}} \\
+							& \hspace{1em} + \lambda \alpha(v_{\sigma(1)}, \cdots, \tilde{w}_{\sigma(i_{0})}, \cdots, v_{\sigma(m)})
+						\end{aligned}
+					$$
+					Ainsi, on obtient
+					$$
+						\begin{aligned}
+							\mathfrak{A}_{m}(v_{1 \to m}) & = \frac{1}{m!} \sum_{\sigma \in \mathfrak{S}_{m}} \varepsilon(\sigma \in \mathfrak{S}_{m}) \varepsilon(\sigma) \alpha(v_{\sigma(1)}, \cdots, w_{\sigma(i_{0})}, \cdots, v_{\sigma(m)}) \\
+							& + \frac{1}{m!} \sum_{\sigma \in \mathfrak{S}_{m}} \varepsilon(\sigma \in \mathfrak{S}_{m}) \varepsilon(\sigma) \alpha(v_{\sigma(1)}, \cdots, \tilde{w}_{\sigma(i_{0})}, \cdots, v_{\sigma(m)})
+						\end{aligned}
+					$$
+				\item[$\bullet$] Montrons la linéarité de $\mathfrak{A}_{m}$. \\
+					Soient $\alpha, \beta \in \otimes^{m} V$. \\
+					Soit $\lambda \in \mathbb{R}$. \\
+					Alors pour tout $v_{1 \to m} \in V^{m}$, on a
+					$$
+						\begin{aligned}
+							\mathfrak{A}_{m}(\lambda \alpha + \beta) & = \frac{1}{m!} \sum_{\sigma \in \mathfrak{S}_{m}} \varepsilon(\sigma) (\lambda \alpha + \beta)(v_{\sigma(1)}, \cdots, v_{\sigma(m)}) \\
+							& = \frac{1}{m!} \sum_{\sigma \in \mathfrak{S}_{m}} \varepsilon(\sigma) \bigl(\lambda \alpha(v_{\sigma(1)}, \cdots, v_{\sigma(m)}) \\
+							& \hspace{5em} + \beta(v_{\sigma(1)}, \cdots, v_{\sigma(m)})\bigr) \\
+							& = \lambda \times \frac{1}{m!} \sum_{\sigma \in \mathfrak{S}_{m}} \varepsilon(\sigma) \alpha(v_{\sigma(1)}, \cdots, v_{\sigma(m)}) \\
+							& \hspace{1em} + \frac{1}{m!} \sum_{\sigma \in \mathfrak{S}_{m}} \varepsilon(\sigma) \beta(v_{\sigma(1)}, \cdots, v_{\sigma(m)}) \\
+							& = \lambda \times \mathfrak{A}_{m}(\alpha) + \mathfrak{A}_{m}(\beta)
+						\end{aligned}
+					$$
+					Et la linéarité de $\mathfrak{A}_{m}$.
+			\end{itemize}
 		}
 
 		On montre ensuite que $\mathfrak{A}_{m}$ vérifie les propriétés suivantes
@@ -319,7 +469,124 @@
 			\end{mathlist}
 		}
 
-		On définie à présent l'opération $\wedge^{k, h}$ entre les espaces duaux.
+		\mathblock{proof}{}{
+			\begin{mathlist}
+				\item Soit $v_{1 \to m} \in V^{m}$ tel qu'il existe $i < j \in [\![1, m]\!]$ tels que $v_{i} = v_{j}$. \\
+					Alors
+					$$
+						\mathfrak{A}_{m}(\alpha)(v_{1 \to m}) = \frac{1}{m!} \sum_{\sigma \in \mathfrak{S}_{m}} \varepsilon(\sigma) \alpha(v_{\sigma(1)}, \cdots, v_{\sigma(m)})
+					$$
+					Soit la transposition $\tau := (i \ j) \in \mathfrak{S}_{m}$.
+					On a l'application
+					$$
+						\begin{array}{rcl}
+							\mathfrak{S}_{m} & \longrightarrow & \mathfrak{S}_{m} \\
+							\sigma & \longmapsto & \tau \circ \sigma
+						\end{array}
+					$$
+					qui est une bijection. \\
+					Donc
+					$$
+						\begin{aligned}
+							\mathfrak{A}_{m} & (\alpha)(v_{1 \to m}) \\
+							& = \frac{1}{m!} \sum_{\sigma \in \mathfrak{S}_{m}} \varepsilon(\tau \circ \sigma) \alpha(v_{(\tau \circ \sigma)(1)}, \cdots, v_{(\tau \circ \sigma)(m)})
+						\end{aligned}
+					$$
+					Soit $\sigma \in \mathfrak{S}_{m}$. \\
+					Soient alors $i_{0} \neq j_{0} \in [\![1, m]\!]$ tels que $\sigma(i_{0}) = i$ et $\sigma(j_{0}) = j$. \\
+					Par définition de $v_{1 \to m}$, on a donc pour $k \in [\![1, m]\!]$
+					$$
+						v_{(\tau \circ \sigma)(k)} =
+						\left\{
+							\begin{array}{lcl}
+								v_{\tau(i)} = v_{j} = v_{i} = v_{\sigma(i_{0})}& \text{si} & k = i_{0} \\
+								v_{\tau(j)} = v_{i} = v_{j} = v_{\sigma(j_{0})}& \text{si} & k = j_{0} \\
+								v_{\sigma(k)} & \text{si} & \text{non}
+							\end{array}
+						\right.
+					$$
+					Autrement dit, $\forall k \in [\![1, m]\!], v_{(\tau \circ \sigma)(k)} = v_{\sigma(k)}$. \\
+					D'où
+					$$
+						\begin{aligned}
+							\mathfrak{A}_{m}(\alpha)(v_{1 \to m}) & = \frac{1}{m!} \sum_{\sigma \in \mathfrak{S}_{m}} \underset{= \varepsilon(\tau) \varepsilon(\sigma)}{\underbrace{\varepsilon(\tau \circ \sigma)}} \alpha(v_{\sigma(1)}, \cdots, v_{\sigma(m)}) \\
+							& = - \frac{1}{m!} \sum_{\sigma \in \mathfrak{S}_{m}} \varepsilon(\sigma) \alpha(v_{\sigma(1)}, \cdots, v_{\sigma(m)}) \\
+							& = - \frac{1}{m!} \mathfrak{A}_{m}(\alpha)(v_{1 \to m})
+						\end{aligned}
+					$$
+					Donc $\mathfrak{A}_{m}(\alpha)(v_{1 \to m}) = -\mathfrak{A}_{m}(\alpha)(v_{1 \to m})$. \\
+					Ainsi $\mathfrak{A}_{m}(\alpha)(v_{1 \to m}) = 0$. \\
+					D'où $\mathfrak{A}_{m}(\alpha)$ qui est alternée et donc $\mathfrak{A}_{m}(\alpha) \in \wedge^{m} V$.
+				\item Montrons l'idempotence de $\mathfrak{A}_{m}$. \\
+					Soit $v_{1 \to m} \in V^{m}$. \\
+					Par définition, on a
+					$$
+						\begin{aligned}
+							& \mathfrak{A}_{m}(\mathfrak{A}_{m}(\alpha))(v_{1 \to m}) \\
+							& = \frac{1}{m!} \sum_{\eta \in \mathfrak{S}_{m}} \varepsilon(\eta) \mathfrak{A}_{m}(\alpha)(v_{\eta(1)}, \cdots, v_{\eta(m)}) \\
+							& = \frac{1}{m!} \sum_{\eta \in \mathfrak{S}_{m}} \varepsilon(\eta) \frac{1}{m!} \sum_{\sigma \in \mathfrak{S}_{m}} \varepsilon(\sigma) \alpha(v_{(\sigma \circ \eta)(1)}, \cdots, v_{(\sigma \circ \eta)(m)}) \\
+							& = \frac{1}{(m!)^{2}} \sum_{\eta \in \mathfrak{S}_{m}} \sum_{\sigma \in \mathfrak{S}_{m}} \varepsilon(\eta) \varepsilon(\sigma) \alpha(v_{(\sigma \circ \eta)(1)}, \cdots, v_{(\sigma \circ \eta)(m)})
+						\end{aligned}
+					$$
+					On utilise la même stratégie que pour la preuve du point précédent. \\
+					Soit $\eta \in \mathfrak{S}_{m}$. \\
+					Alors
+					$$
+						\begin{array}{rcl}
+							\mathfrak{S}_{m} & \longrightarrow & \mathfrak{S}_{m} \\
+							\sigma & \longmapsto & \sigma \circ \eta
+						\end{array}
+					$$
+					définie une bijection. \\
+					D'où
+					$$
+						\begin{aligned}
+							& \sum_{\sigma \in \mathfrak{S}_{m}} \varepsilon(\eta) \varepsilon(\sigma) \alpha(v_{(\sigma \circ \eta)(1)}, \cdots, v_{(\sigma \circ \eta)(m)}) \\
+							& = \sum_{\sigma \in \mathfrak{S}_{m}} \varepsilon(\eta) \varepsilon(\sigma \circ \eta^{-1}) \alpha(v_{\sigma(1)}, \cdots, v_{\sigma(m)}) \\
+							& = \sum_{\sigma \in \mathfrak{S}_{m}} \varepsilon(\sigma) \alpha(v_{\sigma(1)}, \cdots, v_{\sigma(m)})
+						\end{aligned}
+					$$
+					Par conséquent, il vient que la somme est indépendante du choix d'un $\eta \in \mathfrak{S}_{m}$. \\
+					D'où le fait que
+					$$
+						\begin{aligned}
+							& \mathfrak{A}_{m}(\mathfrak{A}_{m}(\alpha))(v_{1 \to m}) \\
+							& = \frac{1}{(m!)^{2}} \sum_{\eta \in \mathfrak{S}_{m}} \sum_{\sigma \in \mathfrak{S}_{m}} \varepsilon(\sigma) \alpha(v_{\sigma(1)}, \cdots, v_{\sigma(m)}) \\
+							& = \frac{m!}{(m!)^{2}} \sum_{\sigma \in \mathfrak{S}_{m}} \varepsilon(\sigma) \alpha(v_{\sigma(1)}, \cdots, v_{\sigma(m)}) \\
+							& = \frac{1}{m!} \sum_{\sigma \in \mathfrak{S}_{m}} \varepsilon(\sigma) \alpha(v_{\sigma(1)}, \cdots, v_{\sigma(m)}) \\
+							& = \mathfrak{A}_{m}(\alpha)
+						\end{aligned}
+					$$
+				\item Montrons que $\mathrm{Im}(\mathfrak{A}_{m}) = \wedge^{m} V$. \\
+					Par le point $(i)$, on a déjà montré que $\mathrm{Im}(\mathfrak{A}_{m}) \subset \wedge^{m} V$. \\
+					Montrons l'inclusion réciproque. \\
+					Soit $\alpha \in \wedge^{m} V$. \\
+					Montrons que
+					$$
+						\mathfrak{A}_{m}(\alpha) = \alpha
+					$$
+					Soit $v_{1 \to m} \in V^{m}$. \\
+					Soit $\sigma \in \mathfrak{S}_{m}$. \\
+					Puisque $\alpha$ est alternée, il vient que
+					$$
+						\alpha(v_{\sigma(1)}, \cdots, v_{\sigma(m)}) = \varepsilon(\sigma) \alpha(v_{1}, \cdots, v_{m})
+					$$
+					D'où
+					$$
+						\begin{aligned}
+							\mathfrak{A}_{m}(\alpha)(v_{1 \to m}) & = \frac{1}{m!} \sum_{\sigma \in \mathfrak{S}_{m}} \varepsilon(\sigma) \alpha(v_{\sigma(1)}, \cdots, v_{\sigma(m)}) \\
+							& = \frac{1}{m!} \sum_{\sigma \in \mathfrak{S}_{m}} \varepsilon(\sigma) \varepsilon(\sigma) \alpha(v_{1}, \cdots, v_{m}) \\
+							& = \frac{1}{m!} \times m! \times \alpha(v_{1 \to m}) \\
+							& = \alpha(v_{1 \to m})
+						\end{aligned}
+					$$
+					Ainsi, $\mathfrak{A}_{m}(\alpha) = \alpha$. \\
+					Et l'inclusion réciproque $\wedge^{m} V \subset \mathrm{Im}(\mathfrak{A}_{m})$. \\
+					Et l'égalité souhaitée.
+			\end{mathlist}
+		}
+
+		On définie à présent l'opération $\wedge^{k, h}$ entre les espaces duaux des formes alternées. Pour cela, nous utilisons de produit alternée définie plus haut.
 
 		\mathblock{theorem}{Opération $\wedge^{k, h}$}{
 			On considère l'application
@@ -327,7 +594,7 @@
 				\wedge^{k, h} :
 				\begin{array}{rcl}
 					\wedge^{k} V \times \wedge^{h} V & \longrightarrow & \wedge^{k + h} V \\
-					(\alpha, \beta) & \longmapsto & \mathfrak{A}{k + h}(\alpha \otimes^{k, h} \beta)
+					(\alpha, \beta) & \longmapsto & \mathfrak{A}_{k + h}(\alpha \otimes^{k, h} \beta)
 				\end{array}
 			$$
 			Alors $\wedge^{k, h}$ est bien définie telle que
@@ -335,6 +602,24 @@
 				\item $\wedge^{k, h}$ est bilinéaire.
 				\item $\wedge^{k, h}$ est associative.
 				\item $\wedge^{k, h}$ est antisymétrique.
+			\end{mathlist}
+		}
+
+		\mathblock{proof}{}{
+			Par construction, on a $\wedge^{k, h}$ qui est bien définie puisque $\mathfrak{A}_{k + h}$ et $\otimes^{k, h}$ sont bien définies.
+			\begin{mathlist}
+				\item Montrons la linéarité par rapport à la première variable. Le raisonnement pour la deuxième sera similaire. \\
+					Soient $\alpha, \beta \in \wedge^{k} V$. \\
+					Soit $\gamma \in \wedge^{h} V$. \\
+					Soit $\lambda \in \mathbb{R}$. \\
+					Alors par bilinéarité de $\otimes^{k, h}$
+					$$
+						\begin{aligned}
+							& (\lambda \alpha + \beta) \wedge^{k, h} \gamma \\
+							& := \mathfrak{A}_{k + h}((\lambda \alpha + \beta) \otimes^{k, h} \gamma) \\
+							& = \mathfrak{A}_{k + h}(\lambda \alpha \otimes^{k, h} \gamma + \beta \otimes^{k, h} \gamma)
+						\end{aligned}
+					$$
 			\end{mathlist}
 		}
 	}
