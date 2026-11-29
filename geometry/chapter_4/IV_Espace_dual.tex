@@ -109,7 +109,7 @@
 			$$
 				C_{m} : \otimes_{m} V^{*} \longrightarrow \otimes^{m} V
 			$$
-			telle que pour tout $(\lambda_{1}, \cdots, \lambda_{m}) \in (V^{*})^{m}$, on a $\forall (v_{1}, \cdots, v_{m}) \in V^{m}$
+			telle que pour tout $(\lambda_{1}, \cdots, \lambda_{m}) \in (V^{*})^{m}$, on a pour tout $(v_{1}, \cdots, v_{m}) \in V^{m}$
 			$$
 				C_{m}(\lambda_{1} \otimes \cdots \otimes \lambda_{m})(v_{1}, \cdots, v_{m}) = \prod_{i = 1}^{m} \lambda_{i}(v_{i})
 			$$
@@ -425,20 +425,31 @@
 					Alors par $m$-linéarité de $\alpha$
 					$$
 						\begin{aligned}
-							\alpha(v_{\sigma(1)}, \cdots, & \underset{= v_{i}}{\underbrace{v_{\sigma(i_{0})}}}, \cdots, v_{\sigma(m)}) \\
+							& \alpha(v_{\sigma(1)}, \cdots, v_{\sigma(i_{0})}, \cdots, v_{\sigma(m)}) \\
+							& = \alpha(v_{\sigma(1)}, \cdots, \lambda w_{i} + \tilde{w}_{i}, \cdots, v_{\sigma(m)}) \\
 							& = \lambda \alpha(v_{\sigma(1)}, \cdots, w_{i}, \cdots, v_{\sigma(m)}) \\
 							& \hspace{1em} + \alpha(v_{\sigma(1)}, \cdots, \tilde{w}_{i}, \cdots, v_{\sigma(m)}) \\
-							& = \lambda \alpha(v_{\sigma(1)}, \cdots, w_{\sigma(i_{0})), \cdots, v_{\sigma(m)}} \\
+							& = \lambda \alpha(v_{\sigma(1)}, \cdots, w_{\sigma(i_{0}), \cdots, v_{\sigma(m)}} \\
 							& \hspace{1em} + \lambda \alpha(v_{\sigma(1)}, \cdots, \tilde{w}_{\sigma(i_{0})}, \cdots, v_{\sigma(m)})
 						\end{aligned}
 					$$
-					Ainsi, on obtient
+					Ce résultat étant vrai pour tout $\sigma \in \mathfrak{S}_{m}$, on obtient ainsi en sommant
 					$$
 						\begin{aligned}
-							\mathfrak{A}_{m}(v_{1 \to m}) & = \frac{1}{m!} \sum_{\sigma \in \mathfrak{S}_{m}} \varepsilon(\sigma \in \mathfrak{S}_{m}) \varepsilon(\sigma) \alpha(v_{\sigma(1)}, \cdots, w_{\sigma(i_{0})}, \cdots, v_{\sigma(m)}) \\
-							& + \frac{1}{m!} \sum_{\sigma \in \mathfrak{S}_{m}} \varepsilon(\sigma \in \mathfrak{S}_{m}) \varepsilon(\sigma) \alpha(v_{\sigma(1)}, \cdots, \tilde{w}_{\sigma(i_{0})}, \cdots, v_{\sigma(m)})
+							& \mathfrak{A}_{m}(\alpha)(v_{1 \to m}) \\
+							& = \lambda \times \frac{1}{m!} \sum_{\sigma \in \mathfrak{S}_{m}} \varepsilon(\sigma) \alpha(v_{\sigma(1)}, \cdots, w_{\sigma(i_{0})}, \cdots, v_{\sigma(m)}) \\
+							& + \frac{1}{m!} \sum_{\sigma \in \mathfrak{S}_{m}} \varepsilon(\sigma) \alpha(v_{\sigma(1)}, \cdots, \tilde{w}_{\sigma(i_{0})}, \cdots, v_{\sigma(m)})
 						\end{aligned}
 					$$
+					D'où finalement
+					$$
+						\begin{aligned}
+							\mathfrak{A}_{m}(\alpha)(v_{1}, & \cdots, \lambda w_{i} + \tilde{w}_{i}, \cdots, w_{m}) \\
+							& = \lambda \times \mathfrak{A}_{m}(\alpha)(v_{1}, \cdots, w_{i}, \cdots, v_{m}) \\
+							& + \mathfrak{A}_{m}(\alpha)(v_{1}, \cdots, \tilde{w}_{i}, \cdots, v_{m})
+						\end{aligned}
+					$$
+					Et la $m$-linéarité de $\mathfrak{A}_{m}(\alpha)$.
 				\item[$\bullet$] Montrons la linéarité de $\mathfrak{A}_{m}$. \\
 					Soient $\alpha, \beta \in \otimes^{m} V$. \\
 					Soit $\lambda \in \mathbb{R}$. \\
@@ -471,7 +482,8 @@
 
 		\mathblock{proof}{}{
 			\begin{mathlist}
-				\item Soit $v_{1 \to m} \in V^{m}$ tel qu'il existe $i < j \in [\![1, m]\!]$ tels que $v_{i} = v_{j}$. \\
+				\item Soit $v_{1 \to m} \in V^{m}$ possédant au moins deux composantes communes. \\
+					Autrement dit, soient deux tels $i < j \in [\![1, m]\!]$ tels que $v_{i} = v_{j}$. \\
 					Alors
 					$$
 						\mathfrak{A}_{m}(\alpha)(v_{1 \to m}) = \frac{1}{m!} \sum_{\sigma \in \mathfrak{S}_{m}} \varepsilon(\sigma) \alpha(v_{\sigma(1)}, \cdots, v_{\sigma(m)})
@@ -586,7 +598,32 @@
 			\end{mathlist}
 		}
 
-		On définie à présent l'opération $\wedge^{k, h}$ entre les espaces duaux des formes alternées. Pour cela, nous utilisons de produit alternée définie plus haut.
+		On définie à présent l'opération $\wedge^{k, h}$ entre les espaces duaux des formes alternées. Pour cela, nous utilisons de produit alterné définie plus haut. Mais avant, nous montrons un résultat sur le réarrangement des termes de la fonction $C_{m}$. Cela s'avèrera utile pour montrer les propriétés du produit $\wedge^{k, h}$.
+
+		\mathblock{lemma}{Fonction $C_{m}$ et permutations}{
+			Soient $\lambda_{1}, \cdots, \lambda_{m} \in V^{*}$. \\
+			Soit $\sigma \in \mathfrak{S}_{m}$. \bigskip \\
+			Alors pour tout $v_{1 \to m} \in V^{m}$
+			$$
+				\begin{aligned}
+					C_{m}(\lambda_{\sigma(1)} \otimes & \cdots \otimes \lambda_{\sigma(m)})(v_{\sigma(1)}, \cdots, v_{\sigma(m)}) \\
+					& = \times C_{m}(\lambda_{1} \otimes \cdots \otimes \lambda_{m})(v_{1 \to m})
+				\end{aligned}
+			$$
+		}
+
+		\mathblock{proof}{}{
+			Soit $v_{1 \to m} \in V^{m}$. \\
+			On utilise la commutativité du produit entre réels pour réarranger les facteurs selon $\sigma$
+			$$
+				\begin{aligned}
+					C_{m}(\lambda_{\sigma(1)} \otimes & \cdots \otimes \lambda_{\sigma(m)})(v_{\sigma(1)}, \cdots, v_{\sigma(m)}) \\
+					& = \prod_{i = 1}^{m} \lambda_{\sigma(i)}(v_{\sigma(i)}) \\
+					& = \prod_{i = 1}^{m} \lambda_{i}(v_{i}) \\
+					& = C_{m}(\lambda_{1} \otimes \cdots \otimes \lambda_{m})(v_{1 \to m})
+				\end{aligned}
+			$$
+		}
 
 		\mathblock{theorem}{Opération $\wedge^{k, h}$}{
 			On considère l'application
@@ -606,19 +643,96 @@
 		}
 
 		\mathblock{proof}{}{
-			Par construction, on a $\wedge^{k, h}$ qui est bien définie puisque $\mathfrak{A}_{k + h}$ et $\otimes^{k, h}$ sont bien définies.
+			Par construction, on a $\wedge^{k, h}$ qui est bien définie puisque $\mathfrak{A}_{k + h}$ et $\otimes^{k, h}$ sont bien définies. De plus, par propriétés sur le produit alterné $\mathfrak{A}_{k + h}$, on obtient bien le bon espace d'arrivé.
 			\begin{mathlist}
 				\item Montrons la linéarité par rapport à la première variable. Le raisonnement pour la deuxième sera similaire. \\
 					Soient $\alpha, \beta \in \wedge^{k} V$. \\
 					Soit $\gamma \in \wedge^{h} V$. \\
 					Soit $\lambda \in \mathbb{R}$. \\
-					Alors par bilinéarité de $\otimes^{k, h}$
+					Alors par bilinéarité de $\otimes^{k, h}$ et par linéarité de $\mathfrak{A}_{k + h}$
 					$$
 						\begin{aligned}
 							& (\lambda \alpha + \beta) \wedge^{k, h} \gamma \\
 							& := \mathfrak{A}_{k + h}((\lambda \alpha + \beta) \otimes^{k, h} \gamma) \\
-							& = \mathfrak{A}_{k + h}(\lambda \alpha \otimes^{k, h} \gamma + \beta \otimes^{k, h} \gamma)
+							& = \mathfrak{A}_{k + h}(\lambda \alpha \otimes^{k, h} \gamma + \beta \otimes^{k, h} \gamma) \\
+							& = \lambda \times \mathfrak{A}_{k + h}(\alpha \otimes^{k, h} \gamma) + \mathfrak{A}_{k + h}(\beta \otimes^{k, h} \gamma) \\
+							& = \lambda \times \alpha \wedge^{k, h} \gamma + \beta \wedge^{k, h} \gamma
 						\end{aligned}
+					$$
+					Et la linéarité par rapport à la première variable.
+				\item Montrons l'associativité de $\wedge^{k, h}$. \\
+					Soit $\ell \in \mathbb{N}^{\star}$. \\
+					Soit $\alpha \in \wedge^{k} V$. \\
+					Soit $\beta \in \wedge^{h} V$. \\
+					Soit $\gamma \in \wedge^{\ell} V$. \\
+					Alors par associativité de $\otimes^{k, h}$, il vient
+					$$
+						\begin{aligned}
+							& \alpha \wedge^{k, h + \ell} (\beta \wedge^{h, \ell} \gamma) \\
+							& = \mathfrak{A}_{k + h + \ell}(\alpha \otimes^{k, h + \ell} (\beta \wedge^{h, \ell} \gamma)) \\
+							& = \mathfrak{A}_{k + h + \ell}(\alpha \otimes^{k, h + \ell} \mathfrak{A}_{h + \ell}(\beta \otimes^{h, \ell} \gamma))
+						\end{aligned}
+					$$
+				\item Montrons enfin l'antisymétrie. \\
+					Soit $\mathcal{B}$ une base de $V$. \\
+					Comme $V$ est de dimension finie, on considère la base duale associée $\mathcal{B}_{V^{*}}$. \\
+					Soit $\alpha \in \wedge^{k} V$. \\
+					Soit $\beta \in \wedge^{h} V$. \\
+					Soit $(\lambda_{b_{1 \to k}^{*}})$ la famille presque nulle telle que
+					$$
+						C_{k}^{-1}(\alpha) = \sum_{b_{1 \to k}^{*} \in \mathcal{B}_{V^{*}}^{k}} \lambda_{b_{1 \to k}^{*}} \times b_{1}^{*} \otimes \cdots \otimes b_{k}^{*}
+					$$
+					Soit de même $(\mu_{c_{1 \to h}^{*}})$ la famille presque nulle telle que
+					$$
+						C_{h}^{-1}(\beta) = \sum_{c_{1 \to h}^{*} \in \mathcal{B}_{V^{*}}^{h}} \lambda_{c_{1 \to h}^{*}} \times c_{1}^{*} \otimes \cdots \otimes c_{k}^{*}
+					$$
+					Par la suite, on va noter les vecteurs $B^{*} := b_{1}^{*} \otimes \cdots \otimes B_{k}^{*}$ et $C^{*} := c_{1}^{*} \otimes \cdots \otimes c_{h}^{*}$. \\
+					On a alors par associativité et bilinéarité de $\otimes$
+					$$
+						\begin{aligned}
+							& \alpha \otimes^{k, h} \beta := C_{k + h}(C_{k}^{-1}(\alpha) \otimes_{k, h} C_{h}^{-1}(\beta)) \\
+							& = \sum_{\substack{b_{1 \to k}^{*} \in \mathcal{B}_{V^{*}}^{k} \\ \substack{c_{1 \to h}^{*} \in \mathcal{B}_{V^{*}}^{h}}}} \lambda_{b_{1 \to k}^{*}} \mu_{c_{1 \to h}^{*}} C_{k + h}(B^{*} \otimes C^{*})
+						\end{aligned}
+					$$
+					Soit $v_{1 \to (k + h)} \in V^{k + h}$. \\
+					On a donc par définition de $\mathfrak{A}_{k + h}$
+					$$
+						\begin{aligned}
+							& \mathfrak{A}_{k + h}(\alpha \otimes^{k, h} \beta)(v_{1 \to m}) \\
+							& = \frac{1}{(k + h)!} \sum_{\substack{\sigma \in \mathfrak{S}_{k + h} \\ b_{1 \to k}^{*} \in \mathcal{B}_{V^{*}}^{k} \\ \substack{c_{1 \to h}^{*} \in \mathcal{B}_{V^{*}}^{h}}}} \Bigl( \lambda_{b_{1 \to k}^{*}} \mu_{c_{1 \to h}^{*}} \varepsilon(\sigma) \\
+							& \hspace{3em} \times C_{k + h}(B^{*} \otimes C^{*})(v_{\sigma(1)}, \cdots, v_{\sigma(m)}) \Bigr)
+						\end{aligned}
+					$$
+					Soit $\sigma \in \mathfrak{S}_{k + h}$. \\
+					Soit $B^{*} := b_{1 \to k}^{*} \in \mathcal{B}_{V^{*}}^{k}$. \\
+					Soit $C^{*} := c_{1 \to h}^{*} \in \mathcal{B}_{V^{*}}^{h}$. \\
+					On utilise le lemme précédent avec la permutation $\omega$ qui échange les $k$ premiers termes avec les $h$ derniers. Il vient alors que
+					$$
+						\begin{aligned}
+							& C_{k + h}(B^{*} \otimes C^{*})(v_{\sigma(1)}, \cdots, v_{\sigma(m)}) \\
+							& = C_{k + h}(C^{*} \otimes B^{*})(v_{(\omega \circ \sigma)(1)}, \cdots, v_{(\omega \circ \sigma)(m)})
+						\end{aligned}
+					$$
+					On applique à nouveau la stratégie suivante, avec
+					$$
+						\begin{array}{rcl}
+							\mathfrak{S}_{k + h} & \longrightarrow & \mathfrak{S}_{k + h} \\
+							\sigma & \longmapsto & \omega^{-1} \circ \sigma
+						\end{array}
+					$$
+					On remarque que $\varepsilon(\omega^{-1}) = (-1)^{kh}$. \\
+					On obtient alors
+					$$
+						\begin{aligned}
+							& \mathfrak{A}_{k + h}(\alpha \otimes^{k, h} \beta)(v_{1 \to m}) \\
+							& = \frac{1}{(k + h)!} \sum_{\substack{\sigma \in \mathfrak{S}_{k + h} \\ b_{1 \to k}^{*} \in \mathcal{B}_{V^{*}}^{k} \\ \substack{c_{1 \to h}^{*} \in \mathcal{B}_{V^{*}}^{h}}}} \Bigl( \lambda_{b_{1 \to k}^{*}} \mu_{c_{1 \to h}^{*}} \underset{= (-1)^{kh} \varepsilon(\sigma)}{\underbrace{\varepsilon(\omega^{-1} \circ \sigma)}} \\
+							& \hspace{3em} \times C_{h + k}(C^{*} \otimes B^{*})(v_{\sigma(1)}, \cdots, v_{\sigma(m)}) \Bigr) \\
+							& = (-1)^{kh} \times \mathfrak{A}_{h + k}(\beta \otimes^{h, k} \alpha)(v_{1 \to m})
+						\end{aligned}
+					$$
+					D'où l'antisymétrie
+					$$
+						\alpha \wedge^{k, h} \beta = (-1)^{kh} \times \beta \wedge^{h, k} \alpha
 					$$
 			\end{mathlist}
 		}
@@ -637,25 +751,27 @@
 			On appelle \textit{mélange} de $m$ par $n$ l'ensemble notée $\mathrm{sh}(m, n)$ et définie par
 			$$
 				\begin{aligned}
-					\mathrm{sh}(m, n) := \{ & \lambda \in \mathfrak{S}_{m + n} \ | \ \lambda_{| [\![1, n]\!]}, \lambda_{| [\![m + 1, m + n]\!]} \\
+					\mathrm{sh}(m, n) := \{ & \lambda \in \mathfrak{S}_{m + n} \ | \ \lambda_{| [\![1, m]\!]}, \lambda_{| [\![m + 1, m + n]\!]} \\
 					& \text{strictement croissantes}\}
 				\end{aligned}
 			$$
+			Soit $v_{1 \to k+h} \in V^{k+h}$. \\
+			Alors
 		}
 
 		\mathblock{theorem}{Formule du mélange}{
 			Soit $\alpha \in \wedge^{k} V$. \\
 			Soit $\beta \in \wedge^{h} V$. \bigskip \\
-			Alors pour tout $v_{1 \to k + h} \in V^{k + h}$
+			Alors pour tout $v_{1 \to (k + h)} \in V^{k + h}$
 			$$
 				\begin{aligned}
-					& (\alpha \wedge^{k, h} \beta)(v_{1 \to k + h}) \\
+					& (\alpha \wedge^{k, h} \beta)(v_{1 \to (k + h)}) \\
 					& \quad = \sum_{\sigma \in \mathrm{sh}(k, h)} \varepsilon(\sigma) \times \alpha(v_{\sigma(1)}, \cdots, v_{\sigma(k)}) \beta(v_{\sigma(k+1)}, \cdots, v_{\sigma(k+h)})
 				\end{aligned}
 			$$
 		}
 
-		De cette formule du mélange découle le cas particulier suivant, lorsque $k = h = 1$ et qu'on considère plus de deux telles formes.
+		De cette formule du mélange permet de montrer le cas particulier suivant, lorsque $k = h = 1$ et qu'on considère plus de deux telles formes.
 
 		\mathblock{corollary}{Cas des formes linéaires de $V$}{
 			Soient $\lambda_{1}, \cdots, \lambda_{m} \in V^{*}$. \bigskip \\
@@ -668,7 +784,7 @@
 
 	\subsection{Base de l'espace \texorpdfstring{$\wedge^{m} V$}{des formes linéaires}}{
 		\noindent Soit $V$ un $\mathbb{R}$-espace vectoriel de dimension $n$. \\
-		\noindent Soit $m \geq m$.
+		\noindent Soit $m \geq n$.
 
 		\vspace{1em}
 
@@ -685,7 +801,7 @@
 		}
 
 		\mathblock{theorem}{Base de $\wedge^{m} V$}{
-			Soit $\mathcal{B} := (e_{1}, \cdots, b_{n})$ une base de $V$. \bigskip \\
+			Soit $\mathcal{B} := (e_{1}, \cdots, e_{n})$ une base de $V$. \bigskip \\
 			Alors
 			$$
 				\{ e_{\lambda(1)}^{*} \wedge \cdots \wedge e_{\lambda(m)}^{*}, \lambda \in \Lambda(n, m) \}

@@ -603,6 +603,100 @@ $
 				\eta \wedge \xi = \sum_{\substack{b_{1 \to k} \in \mathcal{B}^{k} \\ c_{1 \to h} \in \mathcal{B}^{h}}} \alpha_{b_{1 \to k}} \beta_{c_{1 \to h}} \times c_{1} \wedge \cdots \wedge c_{h} \wedge b_{1} \wedge \cdots \wedge b_{k}
 			$$
 		}
+
+		On termine cette section en caractérisant la signature d'une permutation particulière, à savoir celle qui échange deux groupes d'entiers.
+
+		\mathblock{corollary}{Signature d'une permutation d'échange}{
+			Soit $\sigma \in \mathfrak{S}_{k + h}$ tel que
+			$$
+				\forall i \in [\![1, k + h]\!], \sigma(i) :=
+				\left\{
+					\begin{array}{rcl}
+						i + h & \text{si} & i \in [\![1, k]\!] \\
+						i - k & \text{si} & i \in [\![k+1, k+h]\!]
+					\end{array}
+				\right.
+			$$
+			Alors
+			$$
+				\varepsilon(\sigma) = (-1)^{kh}
+			$$
+		}
+
+		Nous pouvons représenter l'action de cette permutation comme suit. $\sigma$ échange les positions des $k$ premiers entier avec les $h$ derniers entier.
+
+		\begin{figure}[htbp]
+			\centering
+			\begin{tikzpicture}[scale=1]
+				% Coordinates
+				\coordinate (A) at (3.00, -1.50);
+				\coordinate (B) at (1.00, -1.50);
+				\coordinate (C) at (0.00, -1.50);
+				\coordinate (D) at (-3.00, -1.50);
+				\coordinate (E) at (-1.00, 1.50);
+				\coordinate (F) at (-3.00, 1.50);
+				\coordinate (G) at (3.00, 1.50);
+				\coordinate (H) at (0.00, 1.50);
+				\coordinate (I) at (-3.20, -1.30);
+				\coordinate (J) at (-3.20, 1.30);
+				\coordinate (K) at (3.00, -1.30);
+				\coordinate (L) at (-1.00, 1.30);
+				\coordinate (M) at (1.00, -1.30);
+				\coordinate (N) at (-3.00, 1.30);
+				\coordinate (O) at (-3.00, -1.30);
+				\coordinate (P) at (0.00, 1.30);
+				\coordinate (Q) at (0.00, -1.30);
+				\coordinate (R) at (3.00, 1.30);
+
+				% Drawing
+				\draw (A) -- (B);
+				\draw (C) -- (D);
+				\draw (E) -- (F);
+				\draw (G) -- (H);
+				\draw[-Classical TikZ Rightarrow] (J) -- node[left, text=white, midway] {$\sigma$} (I);
+				\draw (K) -- (L);
+				\draw (M) -- (N);
+				\draw (O) -- (P);
+				\draw (Q) -- (R);
+				\node[below, white] at (A) {$k+h$};
+				\node[below, white] at (B) {$h+1$};
+				\node[below, white] at (C) {$h$};
+				\node[below, white] at (D) {$1$};
+				\node[above, white] at (E) {$k$};
+				\node[above, white] at (F) {$1$};
+				\node[above, white] at (G) {$k+h$};
+				\node[above, white] at (H) {$h$};
+			\end{tikzpicture}
+			\caption{Représentation de l'action de $\sigma$.}
+		\end{figure}
+
+		\mathblock{proof}{}{
+			Soit $\mathcal{B}$ une base de $V$. \\
+			Soient $b_{1}, \cdots, b_{k+h} \in \mathcal{B}$. \\
+			On pose $\xi := b_{1} \wedge \cdots \wedge b_{k} \in \wedge_{k} V$. \\
+			On pose $\eta := b_{k+1} \wedge \cdots \wedge b_{k+h} \in \wedge_{h} V$. \\
+			Par le théorème précédent, il vient
+			$$
+				\xi \wedge \eta = (-1)^{kh} \times \eta \wedge \xi
+			$$
+			Donc par associativité de $\eta$, on a
+			$$
+				\begin{aligned}
+					b_{1} \wedge \cdots & \wedge b_{k} \wedge b_{k+1} \wedge \cdots \wedge b_{k+h} \\
+					& = (-1)^{kh} \times b_{k+1} \wedge \cdots \wedge b_{k+h} \wedge b_{1} \wedge \cdots \wedge b_{k} \\
+					& = (-1)^{kh} \times b_{\sigma(1)} \wedge \cdots \wedge b_{\sigma(h)} \wedge b_{\sigma(h+1)} \wedge \cdots \wedge b_{\sigma(k+h)}
+				\end{aligned}
+			$$
+			Et par le lemme précédent, il vient donc que
+			$$
+				\begin{aligned}
+					b_{1} \wedge \cdots & \wedge b_{k} \wedge b_{k+1} \wedge \cdots \wedge b_{k+h} \\
+					& = (-1)^{kh} \times \varepsilon(\sigma) b_{1} \wedge \cdots \wedge b_{k+h}
+				\end{aligned}
+			$$
+			Par conséquence, on a $(-1)^{kh} \times \varepsilon(\sigma) = 1$. \\
+			D'où $\varepsilon(\sigma) = (-1)^{kh}$.
+		}
 	}
 
 	\subsection{Base de \texorpdfstring{$\wedge_{m} V$}{l'espace des m-vecteurs}}{
