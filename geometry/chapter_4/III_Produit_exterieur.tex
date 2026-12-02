@@ -17,7 +17,7 @@
 			$$
 		}
 
-		Cet ensemble correspond au $\mathbb{R}$-sous-espace de $\bigotimes_{m} V$ engendré par les $m$-tenseurs simples qui possèdent au moins deux composantes identiques. Avant de continuer, on prend le temps de caractériser cet ensemble dans le cas où $m = 1$.
+		Cet ensemble correspond au $\mathbb{R}$-sous-espace de $\otimes_{m} V$ engendré par les $m$-tenseurs simples qui possèdent au moins deux composantes identiques. Avant de continuer, on prend le temps de caractériser cet ensemble dans le cas où $m = 1$.
 
 		\mathblock{proposition}{Espace $\mathcal{U}_{1} V$}{
 			On a
@@ -42,7 +42,7 @@
 		\mathblock{definition}{Espace des $m$-vecteurs $\wedge_{m} V$}{
 			On appelle \textit{espace produit extérieur d'ordre $m$} ou ($m$-fold extension product) l'ensemble noté $\wedge_{m} V$ et définie par
 			$$
-				\wedge_{m} V := \frac{\bigotimes_{m} V}{\mathcal{U}_{m} V}
+				\wedge_{m} V := \frac{\otimes_{m} V}{\mathcal{U}_{m} V}
 			$$
 		}
 
@@ -55,16 +55,16 @@
 		\mathblock{proof}{}{
 			Par définition, on a
 			$$
-				\wedge_{1} V := \frac{\bigotimes_{1} V}{\mathcal{U}_{1} V}
+				\wedge_{1} V := \frac{\otimes_{1} V}{\mathcal{U}_{1} V}
 			$$
 			Par la caractérisation de $\mathcal{U}_{1} V$, on a
 			$$
-				\wedge_{1} V = \frac{\bigotimes_{1} V}{\{ 0_{V} \}}
+				\wedge_{1} V = \frac{\otimes_{1} V}{\{ 0_{V} \}}
 			$$
-			Or dans cette configuration, on a $\pi_{1} \in \mathcal{L}(\bigotimes_{1}, \wedge_{1} V)$ la surjection canonique qui est également injective. En effet, pour $a \in \mathrm{Ker} \ \pi_{1}$, on a $\pi_{1}(a) = 0_{\wedge_{1}}$. \\
+			Or dans cette configuration, on a $\pi_{1} \in \mathcal{L}(\otimes_{1}, \wedge_{1} V)$ la surjection canonique qui est également injective. En effet, pour $a \in \mathrm{Ker} \ \pi_{1}$, on a $\pi_{1}(a) = 0_{\wedge_{1}}$. \\
 			Donc $a \in \{ 0_{V} \}$. \\
 			Donc $a = 0_{V}$. \\
-			On avait également montré que $\mu_{1} \in \mathcal{L}(V, \bigotimes_{1} V)$ est un isomorphisme. \\
+			On avait également montré que $\mu_{1} \in \mathcal{L}(V, \otimes_{1} V)$ est un isomorphisme. \\
 			Donc $\pi_{1} \circ \mu_{1}$ définie bien un isomorphisme entre $V$ et $\wedge_{1} V$.
 		}
 
@@ -82,13 +82,13 @@
 			$$
 				\pi_{m} :
 				\begin{array}{rcl}
-					\bigotimes_{m} V & \longrightarrow & \wedge_{m} V \\
+					\otimes_{m} V & \longrightarrow & \wedge_{m} V \\
 					a & \longmapsto & a + \mathcal{U}_{m} V
 				\end{array}
 			$$
 		}
 
-		Par construction, il possible de projeter une base $\bigotimes_{m} V$ par $\pi_{m}$ pour obtenir par la surjection canonique une famille génératrice de $\wedge_{m} V$.
+		Par construction, il possible de projeter une base $\otimes_{m} V$ par $\pi_{m}$ pour obtenir par la surjection canonique une famille génératrice de $\wedge_{m} V$.
 
 		\mathblock{proposition}{Famille génératrice de $\wedge_{m} V$}{
 			Soit $\mathcal{B}$ une base de $V$. \bigskip \\
@@ -105,11 +105,11 @@
 $
 			Pour montrer que cette famille génère bien $\wedge_{m} V$, nous allons utiliser le fait que
 			$$
-				\bigotimes_{m} V = \mathrm{Vect}(\mathrm{Im} \ \mu_{m})
+				\otimes_{m} V = \mathrm{Vect}(\mathrm{Im} \ \mu_{m})
 			$$
 			Et utiliser la surjection canonique $\pi_{m}$ de $\wedge_{m} V$. \\
 			Soit $\xi \in \wedge_{m} V$. \\
-			Soit alors $a \in \bigotimes_{m} V$ tel que $\xi = \pi_{m}(a)$. \\
+			Soit alors $a \in \otimes_{m} V$ tel que $\xi = \pi_{m}(a)$. \\
 			Soit alors $(\lambda_{(b_{1}, \cdots, b_{m})}) \in \mathbb{R}^{\mathcal{B}^{m}}$ presque nulle telle que
 			$$
 				a = \sum_{(b_{1}, \cdots, b_{m}) \in \mathcal{B}^{m}} \lambda_{(b_{1}, \cdots, b_{m})} \times b_{1} \otimes \cdots \otimes b_{m}
@@ -153,7 +153,7 @@ $
 		% https://q.uiver.app/#q=WzAsNCxbMCwwLCJcXGJpZ290aW1lc197a30gViBcXHRpbWVzIFxcYmlnb3RpbWVzX3tofSBWIl0sWzAsMiwiXFx3ZWRnZV97a30gViBcXHRpbWVzIFxcd2VkZ2Vfe2h9IFYiXSxbMiwwLCJcXGJpZ290aW1lc197ayArIGh9IFYiXSxbMiwyLCJcXHdlZGdlX3trICsgaH0gViJdLFswLDEsIlxccGlfe2h9Il0sWzAsMiwiXFxvdGltZXNfe2ssIGh9IiwyXSxbMSwzLCJcXHdlZGdlX3trLCBofSJdLFsyLDMsIlxccGlfe2sgKyBofSJdXQ==
 		$$
 			\begin{tikzcd}
-				{\bigotimes_{k} V \times \bigotimes_{h} V} && {\bigotimes_{k + h} V} \\
+				{\otimes_{k} V \times \otimes_{h} V} && {\otimes_{k + h} V} \\
 				\\
 				{\wedge_{k} V \times \wedge_{h} V} && {\wedge_{k + h} V}
 				\arrow["{\otimes_{k, h}}"', from=1-1, to=1-3]
@@ -169,8 +169,8 @@ $
 				\item[$\bullet$] Montrons que $\wedge_{k, h}$ est une application bien définie. Le caractère de \flqq{} bien définie \frqq{} permettra de justifier de l'existence d'une telle fonction. \\
 					Soit $\xi \in \wedge_{k} V$. \\
 					Soit $\eta \in \wedge_{h} V$. \\
-					Soient $a, a' \in \bigotimes_{k} V$ tels que $\xi = \pi_{k}(a) = \pi_{k}(a')$. \\
-					Soient $b, b' \in \bigotimes_{h} V$ tels que $\eta = \pi_{h}(b) = \pi_{h}(b')$. \\
+					Soient $a, a' \in \otimes_{k} V$ tels que $\xi = \pi_{k}(a) = \pi_{k}(a')$. \\
+					Soient $b, b' \in \otimes_{h} V$ tels que $\eta = \pi_{h}(b) = \pi_{h}(b')$. \\
 					Montrer que $\wedge_{k, h}$ est bien définie revient à montrer que
 					$$
 						\pi_{k + h}(a \otimes b) = \pi_{k + h}(a' \otimes b')
@@ -250,9 +250,9 @@ $
 		}
 
 		\mathblock{proof}{}{
-			Soit $a \in \bigotimes_{k} V$ tel que $\xi = \pi_{k}(a)$. \\
-			Soit $b \in \bigotimes_{h} V$ tel que $\mu = \pi_{h}(b)$. \\
-			Soit $c \in \bigotimes_{\ell} V$ tel que $\zeta = \pi_{\ell}(c)$. \\
+			Soit $a \in \otimes_{k} V$ tel que $\xi = \pi_{k}(a)$. \\
+			Soit $b \in \otimes_{h} V$ tel que $\mu = \pi_{h}(b)$. \\
+			Soit $c \in \otimes_{\ell} V$ tel que $\zeta = \pi_{\ell}(c)$. \\
 			On a alors par associativité de $\otimes$
 			$$
 				\begin{aligned}
@@ -288,7 +288,7 @@ $
 			$$
 		}
 
-		On a employé ici l'identification montré dans la partie précédente avec $\bigotimes_{1} V$ et $V$. Pour être exacte, on a l'égalité suivante
+		On a employé ici l'identification montré dans la partie précédente avec $\otimes_{1} V$ et $V$. Pour être exacte, on a l'égalité suivante
 		$$
 			\begin{aligned}
 				\pi_{1}(\mu_{1}(v_{1})) \wedge & \cdots \wedge \pi_{1}(\mu_{1}(v_{m})) \\
@@ -577,8 +577,8 @@ $
 
 		\mathblock{proof}{}{
 			Soit $\mathcal{B}$ une base de $V$. \\
-			Soit $a \in \bigotimes_{k} V$ tel que $\xi = \pi_{k}(a)$. \\
-			Soit $b \in \bigotimes_{h} V$ tel que $\eta = \pi_{h}(b)$. \\
+			Soit $a \in \otimes_{k} V$ tel que $\xi = \pi_{k}(a)$. \\
+			Soit $b \in \otimes_{h} V$ tel que $\eta = \pi_{h}(b)$. \\
 			Soit alors l'unique famille $(\alpha_{b_{1 \to k}})_{b_{1 \to k} \in \mathcal{B}^{k}}$ presque nulle telle que
 			$$
 				a = \sum_{b_{1 \to k} \in \mathcal{B}^{k}} \alpha_{b_{1 \to k}} \times b_{1} \otimes \cdots \otimes b_{k}
@@ -724,7 +724,7 @@ $
 			\begin{mathlist}
 				\item Montrons que $\mathfrak{B}$ génère $\wedge_{m} V$. \\
 					Soit $\xi \in \wedge_{m} V$. \\
-					Soit alors $a \in \bigotimes_{m} V$ tel que $\xi = \pi_{m}(a)$. \\
+					Soit alors $a \in \otimes_{m} V$ tel que $\xi = \pi_{m}(a)$. \\
 					Soit alors la famille presque nulle $(\alpha_{b_{1 \to m}})_{b_{1 \to m} \in \mathcal{B}^{m}}$ telle que
 					$$
 						a = \sum_{b_{1 \to m} \in \mathcal{B}^{m}} \alpha_{b_{1 \to m}} \times b_{1} \otimes \cdots \otimes b_{m}
@@ -799,7 +799,7 @@ $
 					Alors par définition, on a $L_{(b_{1}, \cdots, b_{m})} \in \mathcal{L}^{m}(V^{m}, \mathbb{R})$. \\
 					Par la propriété universelle de $\mu_{m}$, soit alors l'unique application linéaire
 					$$
-						L_{b_{1} \otimes \cdots \otimes b_{m}} \in \mathcal{L} \! \left(\bigotimes_{m} V, \mathbb{R}\right)
+						L_{b_{1} \otimes \cdots \otimes b_{m}} \in \mathcal{L} \! \left(\otimes_{m} V, \mathbb{R}\right)
 					$$
 					telle que $L_{b_{1} \otimes \cdots \otimes b_{m}} \circ \mu_{m} = L_{(b_{1}, \cdots, b_{m})}$. \\
 					A nouveau par la propriété universelle de $\pi_{m}$, soit l'unique application linéaire
@@ -885,16 +885,16 @@ $
 		On notera cette fonction $\wedge_{m} f := F$.
 
 		\mathblock{proof}{}{
-			On notera $\pi_{m} \in \mathcal{L}(\bigotimes_{m} V, \wedge_{m} V)$ et $\pi'_{m} \in \mathcal{L}(\bigotimes_{m} V', \wedge_{m} V')$ les deux surjections canoniques. \\
-			On pose $g := \pi'_{m} \circ \bigotimes_{m} f$. \\
+			On notera $\pi_{m} \in \mathcal{L}(\otimes_{m} V, \wedge_{m} V)$ et $\pi'_{m} \in \mathcal{L}(\otimes_{m} V', \wedge_{m} V')$ les deux surjections canoniques. \\
+			On pose $g := \pi'_{m} \circ \otimes_{m} f$. \\
 			Montrons que $\mathcal{U}_{m} V \subset \mathrm{Ker} \ g$. \\
 			Soient $v_{1}, \cdots, v_{m} \in V$ tels $\exists i < j \in [\![1, m]\!], v_{i} = v_{j}$. \\
 			En particulier $f(v_{i}) = f(v_{j})$. \\
-			Donc $\bigotimes_{m} f(v_{1} \otimes \cdots \otimes v_{m}) = f(v_{1}) \otimes \cdots \otimes f(v_{m}) \in \mathcal{U}_{m} V'$.
+			Donc $\otimes_{m} f(v_{1} \otimes \cdots \otimes v_{m}) = f(v_{1}) \otimes \cdots \otimes f(v_{m}) \in \mathcal{U}_{m} V'$.
 			Alors
 			$$
 				\begin{aligned}
-					g(v_{1} \otimes \cdots \otimes v_{m}) & = \pi'_{m} \! \left(\bigotimes_{m} f(v_{1} \otimes \cdots \otimes v_{m}) \right) \\
+					g(v_{1} \otimes \cdots \otimes v_{m}) & = \pi'_{m} \! \left(\otimes_{m} f(v_{1} \otimes \cdots \otimes v_{m}) \right) \\
 					& = \pi'_{m}(f(v_{1}) \otimes \cdots \otimes f(v_{m})) \\
 					& = 0_{\wedge_{m} V'}
 	 			\end{aligned}
@@ -906,15 +906,15 @@ $
 			On applique ainsi la propriété universelle de $\pi_{m}$ pour $g$. \\
 			Soit alors l'unique application $\overline{g} \in \mathcal{L}(\wedge_{m} V, \wedge_{m} V')$ telle que
 			$$
-				\overline{g} \circ \pi_{m} = g = \pi'_{m} \circ \bigotimes_{m} f
+				\overline{g} \circ \pi_{m} = g = \pi'_{m} \circ \otimes_{m} f
 			$$
 			C'est-à-dire qui satisfait le diagramme commutatif suivant
 			$$
 				\begin{tikzcd}[ampersand replacement=\&]
-					{\bigotimes_{m} V} \&\& \wedge_{m} V' \\
+					{\otimes_{m} V} \&\& \wedge_{m} V' \\
 					\\
 					\wedge_{m} V
-					\arrow["\pi'_{m} \circ \bigotimes_{m} f", from=1-1, to=1-3]
+					\arrow["\pi'_{m} \circ \otimes_{m} f", from=1-1, to=1-3]
 					\arrow["\pi_{m}"', from=1-1, to=3-1]
 					\arrow["{\overline{g}}"', from=3-1, to=1-3]
 				\end{tikzcd}
@@ -923,7 +923,7 @@ $
 			$$
 				\begin{aligned}
 					\overline{g}(v_{1} \wedge \cdots \wedge v_{m}) & = g(v_{1} \otimes \cdots v_{m}) \\
-					& = \pi'_{m}(\bigotimes_{m} f(v_{1} \otimes \cdots \otimes v_{m})) \\
+					& = \pi'_{m}(\otimes_{m} f(v_{1} \otimes \cdots \otimes v_{m})) \\
 					& = \pi'_{m}(f(v_{1}) \otimes \cdots \otimes f(v_{m})) \\
 					& = f(v_{1}) \wedge \cdots \wedge f(v_{m})
 				\end{aligned}

@@ -429,31 +429,31 @@
 
 		Dans cette présentation, cette notation ne sera utilisée que pour parler de cet espace produit tensoriel particulier. Mais il faut garder en tête qu'il n'est unique qu'à un isomorphisme près. Dans le cas particulier où on ne s'intéresse qu'à un seul espace vectoriel, on adoptera la notation suivante
 
-		\mathblock{definition}{Notation $\bigotimes_{k} V$}{
+		\mathblock{definition}{Notation $\otimes_{k} V$}{
 			Soit $V$ un $\mathbb{R}$-espace vectoriel. \bigskip \\
 			On adoptera la notation suivante
 
 			\begin{mathlist}
 				\item Dans le cas où $k > 0$
 					$$
-						\bigotimes_{k} V := \underset{k \ \text{fois}}{\underbrace{V \otimes \cdots \otimes V}}
+						\otimes_{k} V := \underset{k \ \text{fois}}{\underbrace{V \otimes \cdots \otimes V}}
 					$$
 				\item Dans le cas où $k = 0$, on adoptera la convention suivante
 					$$
-						\bigotimes_{0} V := \mathbb{R}
+						\otimes_{0} V := \mathbb{R}
 					$$
 			\end{mathlist}
 		}
 
-		Nous reviendrons plus tard sur la notation pour traîter plus en détail la situation où $k = 1$. Nous verrons qu'il sera possible d'identifier canoniquement $\bigotimes_{1} V$ et $V$ par un unique isomorphisme (dépendant du choix de $\mu$).
+		Nous reviendrons plus tard sur la notation pour traîter plus en détail la situation où $k = 1$. Nous verrons qu'il sera possible d'identifier canoniquement $\otimes_{1} V$ et $V$ par un unique isomorphisme (dépendant du choix de $\mu$).
 
 		Pour ce qui est des applications multilinéaires satisfaisant la propriété universelle, nous adopterons les notations (non conventionnelles) suivantes. On notera généralement
 		$$
-			\mu_{k} \in \mathcal{L}^{k} \! \left( V^{k}, \bigotimes_{k} V \right)
+			\mu_{k} \in \mathcal{L}^{k} \! \left( V^{k}, \otimes_{k} V \right)
 		$$
-		l'application $k$-linéaire satisfaisant la définition de l'espace produit tensoriel $\bigotimes_{k} V$ construite dans la preuve du théorème précédent. Pour $k_{1}, \cdots, k_{m} \in \mathbb{N}$, on emploira la notation suivante
+		l'application $k$-linéaire satisfaisant la définition de l'espace produit tensoriel $\otimes_{k} V$ construite dans la preuve du théorème précédent. Pour $k_{1}, \cdots, k_{m} \in \mathbb{N}$, on emploira la notation suivante
 		$$
-			\mu_{k_{1}, \cdots, k_{m}} \in \mathcal{L}^{m} \! \left(\bigotimes_{k_{1}} V \times \cdots \times \bigotimes_{k_{m}} V, \bigotimes_{k_{1}} V \otimes \cdots \otimes \bigotimes_{k_{m}} V\right)
+			\mu_{k_{1}, \cdots, k_{m}} \in \mathcal{L}^{m} \! \left(\otimes_{k_{1}} V \times \cdots \times \otimes_{k_{m}} V, \otimes_{k_{1}} V \otimes \cdots \otimes \otimes_{k_{m}} V\right)
 		$$
 		pour la telle application $m$-linéaire construite dans le théorème précédent dans ce cas très particulier.
 
@@ -605,34 +605,34 @@
 
 		Nous montrons à présent le résultat suivant qui nous permettra d'alléger les notations à l'avenir.
 
-		\mathblock{corollary}{$\bigotimes_{1} V \cong V$}{
-			En considérant $\mu_{1}$, il existe un unique isomorphisme entre $\bigotimes_{1} V$ et $V$.
+		\mathblock{corollary}{$\otimes_{1} V \cong V$}{
+			En considérant $\mu_{1}$, il existe un unique isomorphisme entre $\otimes_{1} V$ et $V$.
 		}
 
 		\mathblock{proof}{}{
 			On utilise la propriété universelle de $\mu_{1}$ avec l'application $f = \mathrm{id}_{V} \in \mathcal{L}(V, V)$. \\
-			Soit alors l'unique application linéaire $\overline{\mathrm{id}}_{V} \in \mathcal{L}(\bigotimes_{1} V, V)$ qui satisfait le diagramme commutatif suivant
+			Soit alors l'unique application linéaire $\overline{\mathrm{id}}_{V} \in \mathcal{L}(\otimes_{1} V, V)$ qui satisfait le diagramme commutatif suivant
 			$$
 				\begin{tikzcd}[ampersand replacement=\&]
 					{V} \&\& V \\
 					\\
-					\bigotimes_{1} V
+					\otimes_{1} V
 					\arrow["\mathrm{id}_{V}", from=1-1, to=1-3]
 					\arrow["\mu_{1}"', from=1-1, to=3-1]
 					\arrow["{\overline{\mathrm{id}}_{V}}"', from=3-1, to=1-3]
 				\end{tikzcd}
 			$$
 			Soit $\mathcal{B}$ une base de $V$. \\
-			Par le théorème précédent, on a $\mu_{1}(\mathcal{B})$ qui est une base de $\bigotimes_{1} V$. \\
+			Par le théorème précédent, on a $\mu_{1}(\mathcal{B})$ qui est une base de $\otimes_{1} V$. \\
 			Donc
 			$$
 				\forall b \in \mathcal{B}, \overline{\mathrm{id}}_{V}(\mu_{1}(b)) = \mathrm{id}_{V}(b) = b
 			$$
-			Autrement dit, $\overline{\mathrm{id}}_{V}$ envoie une base de $\bigotimes_{1} V$ vers $\mathcal{B}$ une base de $V$. \\
-			Donc $\overline{\mathrm{id}}_{V}$ est un isomorphisme entre $\bigotimes_{1} V$ et $V$ et est unique modulo $\mu_{1}$ par la propriété universelle.
+			Autrement dit, $\overline{\mathrm{id}}_{V}$ envoie une base de $\otimes_{1} V$ vers $\mathcal{B}$ une base de $V$. \\
+			Donc $\overline{\mathrm{id}}_{V}$ est un isomorphisme entre $\otimes_{1} V$ et $V$ et est unique modulo $\mu_{1}$ par la propriété universelle.
 		}
 
-		Dans cette configuration très précise, on a également montré que $\mu_{1} \in \mathcal{L}(V, \bigotimes_{1} V)$ est un isomorphisme dont l'inverse est $\overline{\mathrm{id}}_{V}$ puisque $\overline{\mathrm{id}}_{V} \circ \mu_{1} = \mathrm{id}_{V}$, on a donc bien
+		Dans cette configuration très précise, on a également montré que $\mu_{1} \in \mathcal{L}(V, \otimes_{1} V)$ est un isomorphisme dont l'inverse est $\overline{\mathrm{id}}_{V}$ puisque $\overline{\mathrm{id}}_{V} \circ \mu_{1} = \mathrm{id}_{V}$, on a donc bien
 		$$
 			\mu_{1} = \overline{\mathrm{id}}_{V}^{-1}
 		$$
@@ -735,7 +735,7 @@
 
 		Enfin, nous noterons également
 		$$
-			\Phi_{k_{1}, \cdots, k_{m}} : \bigotimes_{k_{1} + \cdots + b_{m}} V \longrightarrow \bigotimes_{k_{1}} V \otimes \cdots \otimes \bigotimes_{k_{m}} V
+			\Phi_{k_{1}, \cdots, k_{m}} : \otimes_{k_{1} + \cdots + b_{m}} V \longrightarrow \otimes_{k_{1}} V \otimes \cdots \otimes \otimes_{k_{m}} V
 		$$
 		l'unique tel isomorphisme introduit dans le théorème précédent.
 
@@ -748,7 +748,7 @@
 
 		\vspace{1em}
 
-		La question qu'on pourrait se poser c'est celle de l'existence d'un produit liant des $k$-tenseurs de $\bigotimes_{k} V$ et des $h$-tenseurs de $\bigotimes_{h} V$. Pour pouvoir définir un tel produit, on souhaiterez pouvoir multiplier un $k$-tenseur par un $h$-tenseur et obtenir un $(k+h)$-tenseur.
+		La question qu'on pourrait se poser c'est celle de l'existence d'un produit liant des $k$-tenseurs de $\otimes_{k} V$ et des $h$-tenseurs de $\otimes_{h} V$. Pour pouvoir définir un tel produit, on souhaiterez pouvoir multiplier un $k$-tenseur par un $h$-tenseur et obtenir un $(k+h)$-tenseur.
 
 		Le théorème précédent sur \flqq{} l'associativité \frqq{} de l'espace produit tensoriel nous permettra d'arriver à ce résultat. Nous montrons dans un premier temps ce résultat intermédiaire.
 
@@ -757,7 +757,7 @@
 			$$
 				\otimes_{k, h} :
 				\begin{array}{rcl}
-					\bigotimes_{k} V \times \bigotimes_{h} V & \longrightarrow & \bigotimes_{k + h} V \\
+					\otimes_{k} V \times \otimes_{h} V & \longrightarrow & \otimes_{k + h} V \\
 					(a, b) & \longmapsto & a \otimes_{k, h} b := (\Phi_{k, h}^{-1} \circ \mu_{k, h})(a, b)
 				\end{array}
 			$$
@@ -768,7 +768,7 @@
 			\begin{itemize}
 				\item[$\bullet$] D'une part, $\otimes_{k, h}$ est bien définie puisque $\Phi_{k, h}^{-1}$ et $\mu_{k, h}$ existent et sont bien définies
 				\item[$\bullet$] Montrons que $\otimes_{k, h}$ est une application bilinéaire. \\
-					Soient $a, b \in \bigotimes_{k} V$ et soit $c \in \bigotimes_{h} V$. \\
+					Soient $a, b \in \otimes_{k} V$ et soit $c \in \otimes_{h} V$. \\
 					Soit $\lambda \in \mathbb{R}$. \\
 					Alors par bilinéarité de $\mu_{k, h}$ et linéarité de $\Phi_{k, h}^{-1}$
 					$$
@@ -785,19 +785,19 @@
 
 		On notera que dans le cas où $k = 0$ ou $h = 0$, on retrouve la multiplication externe de l'espace produit tensoriel de la somme $V$. Par exemple, dans le cas où $k = 0$,
 		$$
-			\forall a \in \mathbb{R}, \forall b \in \bigotimes_{h} V, a \otimes_{0, h} b = a \cdot b \in \bigotimes_{h} V
+			\forall a \in \mathbb{R}, \forall b \in \otimes_{h} V, a \otimes_{0, h} b = a \cdot b \in \otimes_{h} V
 		$$
 
 		Comme pour le paragraphe précédent, on montre que $\otimes_{h, k}$ se comporte comme une opération associative.
 
 		\mathblock{theorem}{Associativité de $\otimes_{k, h}$}{
 			Soient $h, k, \ell \in \mathbb{N}$. \\
-			Soit $a \in \bigotimes_{k} V$. \\
-			Soit $b \in \bigotimes_{h} V$. \\
-			Soit $c \in \bigotimes_{\ell} V$. \bigskip \\
+			Soit $a \in \otimes_{k} V$. \\
+			Soit $b \in \otimes_{h} V$. \\
+			Soit $c \in \otimes_{\ell} V$. \bigskip \\
 			Alors
 			$$
-				(a \otimes_{k, h} b) \otimes_{k + h, \ell} c = a \otimes_{k, h + \ell} (b \otimes_{h, \ell} c) \in \bigotimes_{h + k + \ell} V
+				(a \otimes_{k, h} b) \otimes_{k + h, \ell} c = a \otimes_{k, h + \ell} (b \otimes_{h, \ell} c) \in \otimes_{h + k + \ell} V
 			$$
 		}
 
@@ -806,7 +806,7 @@
 			$$
 				f :
 				\begin{array}{rcl}
-					\bigotimes_{k} V \times \bigotimes_{h} V \times \bigotimes_{\ell} V & \longrightarrow & \bigotimes_{k + h + \ell} V \\
+					\otimes_{k} V \times \otimes_{h} V \times \otimes_{\ell} V & \longrightarrow & \otimes_{k + h + \ell} V \\
 					(a, b, c) & \longmapsto & (a \otimes_{k, h} b) \otimes_{k + h, \ell} c
 				\end{array}
 			$$
@@ -814,11 +814,11 @@
 			$$
 				g :
 				\begin{array}{rcl}
-					\bigotimes_{k} V \times \bigotimes_{h} V \times \bigotimes_{\ell} V & \longrightarrow & \bigotimes_{k + h + \ell} V \\
+					\otimes_{k} V \times \otimes_{h} V \times \otimes_{\ell} V & \longrightarrow & \otimes_{k + h + \ell} V \\
 					(a, b, c) & \longmapsto & a \otimes_{k, h + \ell} (b \otimes_{h, \ell} c)
 				\end{array}
 			$$
-			Montrons que ces deux applications coïncident sur une base de $\bigotimes_{k} V \times \bigotimes_{h} V \times \bigotimes_{\ell} V$. \\
+			Montrons que ces deux applications coïncident sur une base de $\otimes_{k} V \times \otimes_{h} V \times \otimes_{\ell} V$. \\
 			Pour des question d'espaces, nous considérons les notations suivantes. \\
 			Soit $\mathcal{B}$ une base de $V$. \\
 			Alors on sait que
@@ -833,12 +833,12 @@
 			$$
 				\mathcal{B}_{\ell} := \{ \mu_{\ell}(d_{1}, \cdots, d_{\ell}), \forall i \in [\![1, \ell]\!], d_{i} \in \mathcal{B} \}
 			$$
-			sont des bases respectives de $\bigotimes_{k} V$, $\bigotimes_{h} V$ et $\bigotimes_{\ell} V$. \\
+			sont des bases respectives de $\otimes_{k} V$, $\otimes_{h} V$ et $\otimes_{\ell} V$. \\
 			Par conséquent, on a
 			$$
 				\mathcal{B}_{k} \times \mathcal{B}_{h} \times \mathcal{B}_{\ell}
 			$$
-			qui est une base de $\bigotimes_{k} V \times \bigotimes_{h} V \times \bigotimes_{\ell} V$. \\
+			qui est une base de $\otimes_{k} V \times \otimes_{h} V \times \otimes_{\ell} V$. \\
 			Soient $b_{1}, \cdots, b_{k + h + \ell} \in \mathcal{B}$. \\
 			Pour des questions d'espace, on adoptera la notation suivante
 			$$
@@ -891,8 +891,8 @@
 		Le théorème précédent permet donc d'affirmer que le parenthésage n'est plus indispensable. Cela en est de même pour la notation $\otimes_{k, h}$ qui n'est plus utile à préciser. Nous opterons dans toute la suite pour la notation suivante
 
 		\mathblock{definition}{Notation $\otimes$ pour les $k$-tenseurs}{
-			Soit $a \in \bigotimes_{k} V$. \\
-			Soit $b \in \bigotimes_{h} V$. \bigskip \\
+			Soit $a \in \otimes_{k} V$. \\
+			Soit $b \in \otimes_{h} V$. \bigskip \\
 			On emploiera la notation suivante
 			$$
 				a \otimes b := a \otimes_{k, h} b
@@ -956,7 +956,7 @@
 			\end{itemize}
 		}
 
-		On termine cette section en allégeant encore plus les notations. On avait remarqué qu'il existe un unique isomorphisme à $\mu_{1}$ près entre $\bigotimes_{1} V$ et $V$. En reprenant les notations de la preuve, nous avons donc le fait que
+		On termine cette section en allégeant encore plus les notations. On avait remarqué qu'il existe un unique isomorphisme à $\mu_{1}$ près entre $\otimes_{1} V$ et $V$. En reprenant les notations de la preuve, nous avons donc le fait que
 		$$
 			\forall v \in V, v = \overline{\mathrm{id}}_{V}(\mu_{1}(v))
 		$$
@@ -975,39 +975,39 @@
 
 		On montre enfin ce dernier résultat permettant d'étendre \flqq{} naturellement \frqq{} une application linéaire vers les espaces produit tensoriels.
 
-		\mathblock{proposition}{Extension vers $\bigotimes_{k} V$}{
+		\mathblock{proposition}{Extension vers $\otimes_{k} V$}{
 			Soient $V, V'$ deux $\mathbb{R}$-espaces vectoriels. \\
 			Soit $f \in \mathcal{L}(V, V')$. \bigskip \\
-			Alors il existe une unique application $F \in \mathcal{L}(\bigotimes_{k} V, \bigotimes_{k} V')$ telle que
+			Alors il existe une unique application $F \in \mathcal{L}(\otimes_{k} V, \otimes_{k} V')$ telle que
 			$$
 				\forall v_{1}, \cdots, v_{k} \in V, F(v_{1} \otimes \cdots \otimes v_{k}) \overset{\mathrm{id.}}{=} f(v_{1}) \otimes \cdots \otimes f(v_{k})
 			$$
 		}
 
-		On notera cette telle application $\bigotimes_{k} f := F$. On utilise également la notation par identification ici pour alléger les notations.
+		On notera cette telle application $\otimes_{k} f := F$. On utilise également la notation par identification ici pour alléger les notations.
 
 		\mathblock{proof}{}{
-			On notera $\mu_{k} \in \mathcal{L}^{k}(V^{k}, \bigotimes_{k} V)$ la forme $k$-linéaire telle décripte par les notations présentés plus haut. \\
-			On notera de même $\mu'_{k} \in \mathcal{L}^{k}((V')^{k}, \bigotimes_{k} V')$. \\
+			On notera $\mu_{k} \in \mathcal{L}^{k}(V^{k}, \otimes_{k} V)$ la forme $k$-linéaire telle décripte par les notations présentés plus haut. \\
+			On notera de même $\mu'_{k} \in \mathcal{L}^{k}((V')^{k}, \otimes_{k} V')$. \\
 			On pose l'application
 			$$
 				g :
 				\begin{array}{rcl}
-					V^{k} & \longrightarrow & \bigotimes_{k} V' \\
+					V^{k} & \longrightarrow & \otimes_{k} V' \\
 					(v_{1}, \cdots, v_{k}) & \longmapsto & \mu'_{k}(f(v_{1}), \cdots, f(v_{k}))
 				\end{array}
 			$$
-			Alors définition, on a $g \in \mathcal{L}^{k}(V^{k}, \bigotimes_{k} V')$. \\
-			Par la propriété universelle vérifiée par $\mu_{k}$, soit l'unique application $\overline{g} \in \mathcal{L}(\bigotimes_{k} V, \bigotimes_{k} V')$ telle que
+			Alors définition, on a $g \in \mathcal{L}^{k}(V^{k}, \otimes_{k} V')$. \\
+			Par la propriété universelle vérifiée par $\mu_{k}$, soit l'unique application $\overline{g} \in \mathcal{L}(\otimes_{k} V, \otimes_{k} V')$ telle que
 			$$
 				\overline{g} \circ \mu_{k} = g
 			$$
 			Ce qu'on représente par le diagramme commutatif suivant
 			$$
 				\begin{tikzcd}[ampersand replacement=\&]
-					{V_{1} \times \cdots \times V_{k}} \&\& \bigotimes_{k} V' \\
+					{V_{1} \times \cdots \times V_{k}} \&\& \otimes_{k} V' \\
 					\\
-					\bigotimes_{k} V
+					\otimes_{k} V
 					\arrow["g", from=1-1, to=1-3]
 					\arrow["\mu_{k}"', from=1-1, to=3-1]
 					\arrow["{\overline{g}}"', from=3-1, to=1-3]
