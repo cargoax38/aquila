@@ -126,6 +126,60 @@
 		\section{Série de sous-groupes}{
 			\noindent Soit $G$ un groupe fini.
 
+			\mathblock{definition}{Classe conjuguée de $G$}{
+				Soit $x \in G$. \bigskip \\
+				La \textit{classe conjugué} de $x$ dans $G$ correspond à l'ensemble
+				$$
+					\{ y \in G \ | \ \exists g \in G, y = g x g^{-1} \}
+				$$
+			}
+
+			\mathblock{proposition}{Les classes conjuguées}{
+				Si $G$ est un $p$-groupe, alors ses classes conjuguées sont les orbites d'une certaine action de groupe.
+			}
+
+			\mathblock{definition}{Sous-groupe caractéristique}{
+				Soit $K \leqslant G$ un sous-groupe. \bigskip \\
+				On dit que $K$ est caractéristique lorsque
+				$$
+					\forall \alpha \in \mathrm{Aut}(G), \alpha(K) \subset K
+				$$
+				On notera
+				$$
+					K \leqslant_{\text{cara}} G
+				$$
+			}
+
+			On remarque directement que $\alpha(K) = K$ puisque la propriété doit également être vérifiée pour $\alpha^{-1}$.
+
+			\mathblock{proposition}{Sous-groupe caractéristique et normalité}{
+				Soit $K \leqslant_{\text{cara}} G$. \bigskip \\
+				Alors
+				$$
+					K \triangleleft G
+				$$
+			}
+
+			\mathblock{proposition}{Transitivité de la $\leqslant_{\text{cara}}$}{
+				Soit $K \leqslant_{\text{cara}} G$. \\
+				Soit $H \leqslant_{\text{cara}} K$. \bigskip \\
+				Alors
+				$$
+					H \leqslant_{\text{cara}} G
+				$$
+			}
+
+			\mathblock{proposition}{Transport de la normalité}{
+				Soit $K \triangleleft G$. \\
+				Soit $H \leqslant_{\text{cara}} K$. \bigskip \\
+				Alors
+				$$
+					H \triangleleft G
+				$$
+			}
+
+			En règle général, on n'a pas la transitivité de la normalité. Autrement dit, si $K \triangleleft G$ et $H \triangleleft K$, il n'est en général pas vrai que $H \triangleleft G$.
+
 			\mathblock{definition}{Chaîne de sous-groupes}{
 				Soit $n \in \mathbb{N}^{\star}$. \\
 				Soit $(H_{i})_{i \in I}$ une famille de sous-groupes de $G$. \bigskip \\
@@ -160,6 +214,58 @@
 							\forall i \in [\![0, n-1]\!], H_{i} \triangleleft H_{i+1}
 						$$
 				\end{mathlist}
+			}
+
+			\mathblock{definition}{Série centrale}{
+				Soit $n \in \mathbb{N}^{\star}$. \\
+				Soit $(H_{i})_{0 \leq i \leq n}$ une série normale de $G$. \bigskip \\
+				On dit que la série $(H_{i})_{0 \leq i \leq n}$ est une \textit{série centrale} si pour tout $i \in [\![0, n-1]\!]$.
+				$$
+					\frac{H_{i+1}}{H_{i}} \leqslant \mathcal{Z} \! \left( \frac{G}{H_{i}} \right)
+				$$
+			}
+
+			\mathblock{definition}{Groupe nilpotent}{
+				On dit que $G$ est un \textit{groupe nilpotent} s'il possède une série centrale.
+			}
+
+			\mathblock{theorem}{Caractérisation des groupes nilpotents}{
+				Les attertions suivantes sont équivalentes
+				\begin{mathlist}
+					\item $G$ est nilpotent.
+					\item Pour tout $N \triangleleft G$, on a
+						$$
+							\mathcal{Z} \! \left( \frac{G}{N} \right) \neq \{N\}
+						$$
+					\item $G$ possède la série \flqq{} \textit{upper-central} \frqq{}
+				\end{mathlist}
+			}
+
+			\mathblock{corollary}{
+				Les $p$-groupes sont nilpotents.
+			}
+
+			\mathblock{theorem}{Majoration des séries centrales}{
+				Soit $(Z_{i})_{0 \leq i \leq n}$ la série \flqq{} \textit{upper-central} \frqq{}. \\
+				Soit $(N_{i})_{0 \leq j \leq m}$ une série centrale de $G$. \bigskip \\
+				Alors
+				$$
+					\forall k \in [\![0, \min \{m, n\}]\!], N_{k} \subset Z_{k}
+				$$
+			}
+
+			\mathblock{definition}{Classe de nilpotence}{
+				Supposons $G$ nilpotent. \bigskip \\
+				On appelle \textit{classe de nilpotence} de $G$ la taille de sa série \flqq{} upper-central \frqq{}.
+			}
+
+			\mathblock{theorem}{Stricte croissance des $\mathrm{N}_{G}(H)$}{
+				Supposons $G$ nilpotent. \\
+				Soit $H < G$. \bigskip \\
+				Alors
+				$$
+					H < \mathrm{N}_{G}(H)
+				$$
 			}
 		}
 	}
