@@ -1,0 +1,70 @@
+\documentclass[../distribution.tex]{subfiles}
+
+\begin{document}
+	\subsection{Equation elliptiques}{
+		\noindent Soit $U \subset \mathbb{R}^{n}$ un ouvert borné. \\
+		\noindent Soit pour tout $i, j \in [\![1, n]\!]$, $a^{i, j} : U \longrightarrow \mathbb{R}$ admettants des dérivées partielle et telle que $a^{i, j} = a^{j, i}$. \\
+		\noindent Soit pour tout $i \in [\![1, n]\!]$, $b^{i} : U \longrightarrow \mathbb{R}$. \\
+		\noindent Soit $c : U \longrightarrow \mathbb{R}$. \\
+		\noindent Soit $f : U \longrightarrow \mathbb{R}$. \\
+		\noindent Soit $L : H^{1}(U) \longrightarrow \mathcal{F}(U, \mathbb{R})$ définie pour tout $u \in H^{1}(U)$ par
+		\begin{equation*}
+				Lu := - \sum_{i, j = 1}^{n} \frac{\partial}{\partial x_{j}} \left( a^{i, j} \frac{\partial u}{\partial x_{i}} \right) + \sum_{i = 1}^{n} b^{i} \frac{\partial u}{\partial x_{i}} + c u \tag{1}
+		\end{equation*}
+		ou bien par
+		\begin{equation*}
+			Lu := - \sum_{i, j = 1}^{n} a^{i, j} \frac{\partial^{2} u}{\partial x_{i} x_{j}} + \sum_{i = 1}^{n} b^{i} \frac{\partial u}{\partial x_{i}} + c u \tag{2}
+		\end{equation*}
+		On considère l'étude des système d'équations suivants
+		
+		\mathblock{definition}{Equations elliptiques}{
+			On appelle \textit{équation elliptique} tout système de la forme
+			$$
+				\left\{
+					\begin{array}{lcl}
+						Lu = f & \text{sur} & U \\
+						u = 0 & \text{sur} & \partial U
+					\end{array}
+				\right.
+			$$
+		}
+
+		On distinguera des deux expression possibles de $L$ deux sous catégories d'équations.
+
+		\mathblock{definition}{Forme divergente}{
+			Si $L$ possède l'expression de $(1)$, on dit que l'équation est sous \textit{forme divergente}.
+		}
+
+		\mathblock{definition}{Forme non divergente}{
+			Si $L$ possède l'expression de $(2)$, on dit que l'équation est sous \textit{forme non divergente}.
+		}
+
+		\mathblock{definition}{Condition de \textsc{Dirichlet}}{
+			La condition $u = 0$ sur $\partial U$ est appelée \textit{condition de \textsc{Dirichlet}}.
+		}
+
+		On montre que pour une certaine condition de régularité sur les coefficients $a^{i, j}$, il est possible d'établir un lien entre les deux formes des équations elliptiques.
+
+		\mathblock{proposition}{Lien entre forme divergente et non}{
+			Supposons $\forall i, j \in [\![1, n]\!], a^{i, j} \in \mathscr{C}^{1}(U)$. \bigskip \\
+			Alors $L$ peut s'écrire sous forme divergente ou non divergente.
+		}
+
+		\mathblock{definition}{Opérateur uniformément elliptique}{
+			On dit que $L$ est un opérateur \textit{uniformément elliptique} lorsqu'il existe $\theta > 0, N \in \mathcal{L}(\mathbb{R}^{n})$ tels que $\lambda_{n}(N) = 0$ et
+			$$
+				\forall x \in U \setminus N, \forall \xi \in \mathbb{R}^{n}, \sum_{1 \leq i, j \leq n} a^{i, j}(x) \xi_{i} \xi_{j} \geq \theta \lVert \xi \rVert^{2}
+			$$
+		}
+
+		La condition d'uniformité elliptique peut se comprendre par le fait que pour presque tout $x \in U$, la matrice des coefficients
+		$$
+			A(x) := (a^{i, j}(x))_{1 \leq i, j \leq n}
+		$$
+		est définie positive (Dans $\mathrm{S}_{n}^{++}(\mathbb{R})$) avec
+		$$
+			\forall \lambda \in \mathrm{Sp}(A(x)), \lambda \geq \theta
+		$$
+		On considère maintenant l'exemple suivant
+	}
+\end{document}
