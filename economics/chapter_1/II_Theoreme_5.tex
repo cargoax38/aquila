@@ -1,0 +1,42 @@
+\documentclass[../economics.tex]{subfiles}
+
+\begin{document}
+	Avant d'énoncer les différents théorèmes d'existences généralisés, on introduit la notion de partie de $X$ de dimension finie.
+
+	\mathblock{definition}{Partie $D$ de dimension finie}{
+		Soit $C \subset X$. \\
+		Soit $D \subset X$. \bigskip \\
+		On dit que $D$ est un \textit{partie de dimension finie} de $C$ s'il existe un sous-espace vectoriel $V \subset X$ tel que
+		$$
+			D = C \cap V
+		$$
+	}
+
+	On énonce à présent le théorème $5$ qui peut être vu comme une généralisation du théorème \flqq{} K.K.M. \frqq{} en dimension infinie.
+
+	\mathblock{theorem}{Théorème $5$}{
+		Soit $C \subset X$ un fermé. \\
+		Soit $F : C \rightrightarrows C$. \\
+		Supposons
+		\begin{mathlist}
+			\item $\exists x_{0} \in C, K := \overline{F(x_{0})}$ est compact.
+			\item La condition K.K.M. : Pour tout $\{x_{1}, \cdots, x_{n}\} \subset C$,
+				$$
+					\mathrm{Conv}(\{x_{1}, \cdots, x_{n}\}) \subset \bigcup_{i = 1}^{n} F(x_{i})
+				$$
+			\item Pour tout $V \subset X$ sous-espace vectoriel de dimension finie, pour tout $x \in C$, on a
+				$$
+					F(x) \cap V
+				$$
+				qui est fermé.
+			\item Pour toute partie $D$ de dimension finie ($\exists V \subset X$ un sous-espace vectoriel de dimension finie telle que $D = V \cap C$), on a
+				$$
+					\overline{\bigcap_{x \in D} F(x) \cap K} \cap D = \bigcap_{x \in D} F(x) \cap K \cap D
+				$$
+		\end{mathlist}
+		Alors
+		$$
+			\bigcap_{x \in C} F(x) \neq \emptyset
+		$$
+	}
+\end{document}
