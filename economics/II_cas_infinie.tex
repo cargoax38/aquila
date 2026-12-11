@@ -1,0 +1,115 @@
+\documentclass{book}
+
+\usepackage{../themes/dark_theme}
+
+\begin{document}
+	
+	\pagenumbering{Roman}
+    \begin{titlepage}
+        %\tikz[remember picture,overlay] \node[opacity=0.5,inner sep=0pt] at (current page.center){\includegraphics[width=\paperwidth,height=\paperheight]{"arriere_plan.png"}};
+
+        \vspace*{9em}{\centering\Huge Partie II - Economie\par}
+        \vspace{2em}
+        {\hfill\itshape Enzo S. Sanfilippo}
+
+        \clearpage
+	    \vspace*{\fill}
+    \end{titlepage}
+
+    \newpage
+    \pagenumbering{roman}
+
+    {
+		\hypersetup{linkcolor=magenta}
+		\tableofcontents
+	}
+
+    \newpage
+	\pagenumbering{arabic}
+
+	\chapter{Cas de la dimension infinie}{
+		\newpage
+
+		\etocsetnexttocdepth{3}
+		\localtableofcontents
+
+		\section{Reformulation de K.K.M.}{
+			\noindent Soit $X$ un espace vectoriel topologique.
+
+			\mathblock{theorem}{Théorème $5$}{
+				Soit $C \subset X$ un fermé. \\
+				Soit $F : C \rightrightarrows \mathcal{P}(X)$. \\
+				Supposons
+				\begin{mathlist}
+					\item $\exists x_{0} \in C, K := \overline{F(x_{0})}$ est compact.
+					\item La condition K.K.M. : $\forall \{x_{1}, \cdots, x_{n}\} \subset C$,
+						$$
+							\mathrm{Conv}(\{x_{1}, \cdots, x_{n}\}) \subset \bigcup_{i = 1}^{n} F(x_{i})
+						$$
+					\item Pour tout $V \subset X$ sous-espace vectoriel de dimension finie, pour tout $x \in C$, $F(x) \cap V$ est fermé.
+					\item Pour toute partie $D$ de dimension finie ($\exists V \subset X$ un sous-espace vectoriel de dimension finie telle que $D = V \cap C$), on a
+						$$
+							\overline{\bigcap_{x \in D} F(x) \cap K} \cap D = \bigcap_{x \in D} F(x) \cap K \cap D
+						$$
+				\end{mathlist}
+				Alors
+				$$
+					\bigcap_{x \in C} F(x) \neq \emptyset
+				$$
+			}
+
+		}
+		\section{Résultat d'existence pour \texorpdfstring{$\mathrm{EP}(C, f)$}{EP(C, f)}}{
+			\noindent Soit $X$ un espace vectoriel topologique.
+
+			\mathblock{definition}{Problème d'équilibre}{
+				Soit $C \subset X$. \\
+				Soit $f : C^{2} \longrightarrow \mathbb{R}$. \bigskip \\
+				On appelle \textit{problème d'équilibre}, noté $\mathrm{EP}(C, f)$ le problème suivant \bigskip
+				\begin{center}
+					\flqq{} Trouver $x \in C$ tel que $\forall y \in C, f(x, y) \geq 0$. \frqq{}
+				\end{center}
+			}
+
+			En considérant une configuration très particulière, il est possible de se ramener à un problème de variation d'inégalité. On rappelle la définition d'un tel problème ci dessous
+
+			\mathblock{definition}{Problème de variation d'inégalité}{
+				Soit $C \subset X$. \\
+				Soit $T : C \longrightarrow X^{*}$. \bigskip \\
+				On appelle \textit{problème de variation d'inégalité}, noté $\mathrm{VI}(C, T)$ le problème suivant \bigskip
+				\begin{center}
+					\flqq{} Trouver $x \in C$ tel que $\forall y \in C, \langle T(x), y - x \rangle \geq 0$ \frqq{}
+				\end{center}
+			}
+
+			On remarque bien qu'en considérant la fonction
+			$$
+				f :
+				\begin{array}{rcl}
+					C^{2} & \longrightarrow & \mathbb{R} \\
+					(x, y) & \longmapsto & \langle T(x), y - x \rangle
+				\end{array}
+			$$
+			on se ramène au problème d'équilibre $\mathrm{EP}(C, f)$.
+
+			\mathblock{theorem}{Théorème $6$}{
+				Soit $C \subset X$ un fermé convexe. \\
+				Soit $f : C^{2} \longrightarrow \mathbb{R}$ telle que $\forall x \in C, f(x, x) \geq 0$. \\
+				Supposons
+				\begin{mathlist}
+					\item $\forall x \in C, f(x, \cdot)^{-1}(]-\infty, 0[)$ est convexe.
+					\item $\forall y \in C$ et pour tout $V \subset X$ sous-espace vectoriel de dimension finie, l'ensemble $f(\cdot, x)^{-1}(]-\infty, 0[)$ est fermé.
+					\item $\exists K \subset X$ compact et $\exists z \in K \cap C$ tels que
+						$$
+							\forall z \in C \setminus K, f(x, z) < 0
+						$$
+					\item Pour toute section de dimension finie $D \subset C$, pour tout filtre $(x_{\alpha})_{\alpha \in A}$ de $K \cap C$ telle que $x_{\alpha} \longrightarrow x \in D$, on a pour tout $y \in D$
+						$$
+							\forall \alpha \in A, f(x_{\alpha}, y) \geq 0 \implies f(x, y) \geq 0
+						$$
+				\end{mathlist}
+				Alors $\exists x \in K \cap C$ qui résout $\mathrm{EP}(C, f)$.
+			}
+		}
+	}
+\end{document}
