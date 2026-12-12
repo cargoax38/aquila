@@ -1,5 +1,96 @@
 \documentclass[../economics.tex]{subfiles}
 
 \begin{document}
-	
+	\mathblock{theorem}{Théorème $6$}{
+		Soit $C \subset X$ un fermé convexe. \\
+		Soit $f : C^{2} \longrightarrow \mathbb{R}$ telle que
+		$$
+			\forall x \in C, f(x, x) \geq 0
+		$$
+		Supposons
+		\begin{mathlist}
+			\item Pour tout $x \in C$, l'ensemble
+				$$
+					f(x, \cdot)^{-1}(]-\infty, 0[) := \{ y \in C \ | \ f(x, y) < 0 \}
+				$$
+				est convexe.
+			\item $\forall y \in C$ et pour tout $V \subset X$ sous-espace vectoriel de dimension finie, l'ensemble
+				$$
+					f(\cdot, y)^{-1}([0, +\infty[) \cap V := \{ x \in C \ | \ f(x, y) \geq 0 \} \cap V
+				$$
+				est fermé.
+			\item $\exists K \subset X$ compact et $\exists z \in K \cap C$ tels que
+				$$
+					\forall x \in C \setminus K, f(x, z) < 0
+				$$
+			\item Pour toute section de dimension finie $D \subset C$, pour tout filtre $(x_{\alpha})_{\alpha \in A} \in (K \cap C)^{A}	$ telle que $x_{\alpha} \longrightarrow x \in D$, on a pour tout $y \in D$
+				$$
+					\forall \alpha \in A, f(x_{\alpha}, y) \geq 0 \implies f(x, y) \geq 0
+				$$
+		\end{mathlist}
+		Alors $\exists x \in K \cap C$ qui résout $\mathrm{EP}(C, f)$.
+	}
+
+	\mathblock{proof}{}{
+		On considère la fonction suivante
+		$$
+			F :
+			\begin{array}{rcl}
+				C & \rightrightarrows & C \\
+				y & \longmapsto & \{x \in C \ | \ f(x, y) \geq 0\}
+			\end{array}
+		$$
+		On remarque alors la caractérisation suivante
+		$$
+			\begin{aligned}
+				x \in \bigcap_{y \in C} F(y) & \iff \forall y \in C, x \in F(y) \\
+				& \iff \forall y \in C, f(x, y) \geq 0 \\
+				& \iff x \ \text{résout} \ \mathrm{EP}(C, f)
+			\end{aligned}
+		$$
+		On utilise à présent le théorème $5$ avec $F$. \\
+		Par hypothèse, on a d'une part $C$ qui est fermé.
+		\begin{mathlist}
+			\item On utilise $\color{pink}{(iii)}$. \\
+				Soit alors $K \subset X$ compact et $z \in K \cap C$ tels que
+				$$
+					\forall x \in C \setminus K, f(x, z) < 0
+				$$
+				On a alors $F(z) \subset K$. \\
+				En effet, pour $x \in F(z)$. \\
+				D'une part $x \in C$. \\
+				D'une autre part
+				$$
+					f(x, z) \geq 0
+				$$
+				Ainsi $x \in K$, sinon on aurait $f(x, z) < 0$. \\
+				D'où $F(z) \subset K$. \\
+				Donc $\overline{F}(z)$ est un compact.
+			\item Condition K.K.M. \\
+				Soit $\{y_{1}, \cdots, y_{n}\} \subset C$. \\
+				Montrons que
+				$$
+					\mathrm{Conv}(\{y_{1}, \cdots, y_{n}\}) \subset \bigcup_{i = 1}^{n} F(y_{i})
+				$$
+				Supposons par l'absurde qu'il existe $x \in \mathrm{Conv}(\{y_{1}, \cdots, y_{n}\})$ tels que
+				$$
+					\forall i \in [\![1, n]\!], x \notin F(x_{i})
+				$$
+				Autrement dit que pour tout $i \in [\![1, n]\!], f(x, y_{i}) < 0$. \\
+				Ainsi, pour tout $i$
+				$$
+					y_{i} \in f(x, \cdot)^{-1}(]-\infty, 0[)
+				$$
+				qui est convexe. \\
+				Donc
+				$$
+					x \notin f(x, \cdot)^{-1}(]-\infty, 0[)
+				$$
+				Donc $f(x, x) < 0$. \\
+				Ce qui n'est pas possible par hypothèse. \\
+				Donc la condition est vérifiée.
+			\item On utilise $\color{pink}{(ii)}$.
+			\item Soit $D$ une section de dimension finie.
+		\end{mathlist}
+	}
 \end{document}

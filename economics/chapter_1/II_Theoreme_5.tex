@@ -29,7 +29,7 @@
 					F(x) \cap V
 				$$
 				qui est fermé.
-			\item Pour toute partie $D$ de dimension finie ($\exists V \subset X$ un sous-espace vectoriel de dimension finie telle que $D = V \cap C$), on a
+			\item Pour toute partie $D$ de dimension finie, on a
 				$$
 					\overline{\bigcap_{x \in D} F(x) \cap K} \cap D = \bigcap_{x \in D} F(x) \cap K \cap D
 				$$
@@ -38,5 +38,186 @@
 		$$
 			\bigcap_{x \in C} F(x) \neq \emptyset
 		$$
+	}
+
+	\mathblock{proof}{}{
+		On découpe la preuve en $5$ sous-étapes.
+
+		\begin{enumerate}
+			\item \textit{Construction d'un ensemble dirigé} D. \\
+				On va considérer la famille de tous les sous-espaces vectoriels de dimension finie de $X$ contenant $x_{0}$. \\
+				On considère alors
+				$$
+					D := \{ \alpha \subset X \ | \ \alpha \ \text{dimension finie et} \ x_{0} \in \alpha \}
+				$$
+				On considère également la relation binaire suivante :
+				$$
+					\forall \alpha, \beta \in D, \alpha \gtrsim \beta \iff \beta \subset \alpha
+				$$
+				Alors $\gtrsim$ définie une direction sur $D$. \\
+				En effet,
+				\begin{mathlist}
+					\item Montrons la transitivité. \\
+						Soient $\alpha, \beta, \gamma \in D$ tels que
+						$$
+							\alpha \gtrsim \beta \quad \text{et} \quad \beta \gtrsim \gamma
+						$$
+						Alors par définition $\beta \subset \alpha$ et $\gamma \subset \beta$. \\
+						Par transitivité de l'inclusion \flqq{} $\subset$ \frqq{}, il vient alors que
+						$$
+							\gamma \subset \alpha
+						$$
+						D'où $\alpha \gtrsim \gamma$.
+					\item Montrons la réflexivité. \\
+						Soit $\alpha \in D$. \\
+						Alors $\alpha \subset \alpha$. \\
+						D'où $\alpha \gtrsim \alpha$.
+					\item Montrons le caractère borné de $\gtrsim$. \\
+						Soient $\alpha, \beta \in D$. \\
+						On pose $\gamma := \alpha + \beta$ la somme de deux espaces vectoriels. \\
+						On a bien $x_{0} \in \gamma$ et alors $\gamma \in D$. \\
+						Alors $\alpha \subset \gamma$ donc $\gamma \gtrsim \alpha$. \\
+						De même $\beta \subset \gamma$ donc $\gamma \gtrsim \beta$. \\
+						Ainsi, $\gtrsim$ possède le caractère borné.
+				\end{mathlist}
+				Finalement, on a $(D, \gtrsim)$ qui est un ensemble dirigé. \\
+				Par soucis de lisibilité, on sera amené à utiliser la notation suivante pour $\alpha \in D$
+				$$
+					V_{\alpha} := \alpha
+				$$
+				mais on gardera à l'esprit qu'il s'agit des mêmes objects.
+			\item \textit{On se ramène à la dimension finie}. \\
+				Soit $\alpha \in D$. \\
+				On considère la fonction suivante
+				$$
+					F_{\alpha} :
+					\begin{array}{rcl}
+						C & \rightrightarrows & C \\
+						x & \longmapsto & F(x) \cap V_{\alpha}
+					\end{array}
+				$$
+				Puisque $V_{\alpha}$ est de dimension finie, on obtient le fait que
+				$$
+					V_{\alpha} \cong \mathbb{R}^{\dim V_{\alpha}}
+				$$
+				On applique maintenant le théorème de \textsc{Fan} sur $V_{\alpha} \cap C$.
+				\begin{mathlist}
+					\item Par construction, $(F_{\alpha}(x))_{x \in C \cap V_{\alpha}}$ est une famille de fermés de $V_{\alpha} \cap C$ par l'hypothèse $(iii)$.
+					\item En particulier, $F_{\alpha}(x_{0}) = F(x_{0}) \cap V_{\alpha} \subset K$ est un fermé inclus dans un compact. \\
+						C'est donc un compact de $V_{\alpha} \cap C$ par l'hypothèse $(i)$.
+					\item Condition K.K.M. \\
+						Soit $\{x_{1}, \cdots, x_{n}\} \subset V_{\alpha} \cap C$ finie. \\
+						Alors en particulier $\{x_{1}, \cdots, x_{n}\} \subset C$. \\
+						Par l'hypothèse $(ii)$, il vient que
+						$$
+							\mathrm{Conv}(\{x_{1}, \cdots, x_{n}\}) \subset \bigcup_{i = 1}^{n} F(x_{i})
+						$$
+						En particulier $V_{\alpha}$ est un espace vectoriel, donc
+						$$
+							\mathrm{Conv}(\{x_{1}, \cdots, x_{n}\}) \subset V_{\alpha}
+						$$
+						D'où
+						$$
+							\mathrm{Conv}(\{x_{1}, \cdots, x_{n}\}) \subset \bigcup_{i = 1}^{n} F(x_{i}) \cap V_{\alpha}
+						$$
+						Et la condition respectée.
+				\end{mathlist}
+				Ainsi, par le théorème de \textsc{Fan}, on conclue que
+				$$
+					\bigcap_{x \in V_{\alpha} \cap C} F_{\alpha}(x) \neq \emptyset
+				$$
+				et est compact. \\
+				Par l'axiome du choix, on considère donc l'application
+				$$
+					z :
+					\begin{array}{rcl}
+						D & \longrightarrow & C \\
+						\alpha & \longmapsto & \displaystyle z_{\alpha} \in \bigcap_{x \in V_{\alpha} \cap C} F_{\alpha}(x)
+					\end{array}
+				$$
+			\item On considère à présent la famille $(Z_{\alpha})$ définie pour tout $\alpha \in D$ par
+				$$
+					Z_{\alpha} := \{z_{\beta}, \beta \gtrsim \alpha\}
+				$$
+				Montrons à présent que
+				$$
+					\forall \alpha \in D, Z_{\alpha} \subset \bigcap_{x \in V_{\alpha} \cap C} F(x)
+				$$
+				Soit $z_{\beta} \in Z_{\alpha}$. \\
+				Alors en particulier
+				$$
+					z_{\beta} \in \bigcap_{x \in V_{\beta} \cap C} F_{\beta}(x) \subset \bigcap_{x \in V_{\beta} \cap C} F(x)
+				$$
+				Or $\beta \gtrsim \alpha$. \\
+				Donc $V_{\alpha} \subset V_{\beta}$. \\
+				Donc $V_{\alpha} \cap C \subset V_{\beta} \cap C$. \\
+				Ainsi, $\forall x \in V_{\alpha} \cap C$, on a en particulier, $x \in V_{\beta} \cap C$ et donc $z_{\beta} \in F(x)$. \\
+				D'où
+				$$
+					z_{\beta} \in \bigcap_{x \in V_{\alpha} \cap C} F(x)
+				$$
+				Et l'inclusion. \\
+				On remarque également que
+				$$
+					Z_{\alpha} \subset F(x_{0}) \subset \overline{F(x_{0})} = K
+				$$
+			\item Considérons à présent la famille $(\overline{Z}_{\alpha})_{\alpha \in D}$. \\
+				Montrons que $(Z_{\alpha})_{\alpha \in D}$ possède la propriété d'intersection finie. \\
+				Soient $\alpha_{1}, \cdots, \alpha_{n} \in D$. \\
+				Montrons que
+				$$
+					\bigcap_{i = 1}^{n} Z_{\alpha_{i}} \neq \emptyset
+				$$
+				On pose pour cela
+				$$
+					V_{\gamma} := \mathrm{Vect} \! \left( \bigcup_{i = 1}^{n} V_{\alpha_{i}} \right)
+				$$
+				Par construction, on a
+				$$
+					\dim V_{\gamma} \leq \sum_{i = 1}^{n} \dim V_{\alpha_{i}} < +\infty
+				$$
+				De plus, $x_{0} \in \gamma$. \\
+				Donc $V_{\gamma} \in D$. \\
+				De plus, $\forall i \in [\![1, n]\!], \gamma \gtrsim \alpha_{i}$. \\
+				Donc
+				$$
+					z_{\gamma} \in Z_{\alpha_{i}}
+				$$
+				Et l'intersection est non vide.
+				Donc
+				$$
+					\emptyset \neq \bigcap_{i = 1}^{n} Z_{\alpha_{i}} \subset \bigcap_{i = 1}^{n} \overline{Z}_{\alpha_{i}}
+				$$
+				Et $(\overline{Z}_{\alpha})_{\alpha \in D}$ possède la propriété d'intersection fini en étant une famille de fermés dans un espace compact ($K$). \\
+				On a alors
+				$$
+					\bigcap_{\alpha \in D} Z_{\alpha} \neq \emptyset
+				$$
+				On notera
+				$$
+					z_{0} \in \bigcap_{\alpha \in D} Z_{\alpha}
+				$$
+			\item \textit{Conclusion}
+				Montrons que
+				$$
+					z_{0} \in \bigcap_{y \in C} F(y)
+				$$
+				Soit $y \in C$. \\
+				On pose
+				$$
+					V_{\alpha_{0}} := \mathrm{Vect}(\{x_{0}, z_{0}, y\}) \subset D
+				$$
+				On a alors $z_{0} \in \overline{Z}_{\alpha_{0}} \cap C \cap V_{\alpha_{0}}$. \\
+				Par l'étape $3$, il vient
+				$$
+					z_{0} \in \overline{Z}_{\alpha_{0}} \cap D_{\alpha_{0}} \subset \overline{\bigcap_{x \in D_{\alpha_{0}}} F(x) \cap K} \cap D_{\alpha_{0}}
+				$$
+				Par construction, on a $y \in D_{\alpha_{0}}$. \\
+				D'où finalement par l'hypothèse $(iv)$
+				$$
+					z_{0} \in \bigcap_{x \in D_{\alpha_{0}}} F(x) \subset F(y)
+				$$
+		\end{enumerate}
+		On obtient finalement le résultat souhaité.
 	}
 \end{document}
