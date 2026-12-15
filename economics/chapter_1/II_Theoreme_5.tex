@@ -19,17 +19,22 @@
 		Soit $F : C \rightrightarrows C$. \\
 		Supposons
 		\begin{mathlist}
-			\item $\exists x_{0} \in C, K := \overline{F(x_{0})}$ est compact.
-			\item La condition K.K.M. : Pour tout $\{x_{1}, \cdots, x_{n}\} \subset C$,
+			\item Il existe $x_{0} \in C$ tel que $K := \overline{F(x_{0})}$ est compact.
+			\item La condition K.K.M. \\
+				Pour $\{x_{1}, \cdots, x_{n}\} \subset C$. \\
+				Alors
 				$$
 					\mathrm{Conv}(\{x_{1}, \cdots, x_{n}\}) \subset \bigcup_{i = 1}^{n} F(x_{i})
 				$$
-			\item Pour tout $V \subset X$ sous-espace vectoriel de dimension finie, pour tout $x \in C$, on a
+			\item Pour $x \in C$. \\
+				Pour $V \subset X$ sous-espace vectoriel de dimension finie. \\
+				Alors
 				$$
 					F(x) \cap V
 				$$
-				qui est fermé.
-			\item Pour toute partie $D$ de dimension finie, on a
+				est fermé.
+			\item Pour $D$ une partie de dimension finie. \\
+				Alors
 				$$
 					\overline{\bigcap_{x \in D} F(x) \cap K} \cap D = \bigcap_{x \in D} F(x) \cap K \cap D
 				$$
@@ -183,21 +188,21 @@
 				$$
 					z_{\gamma} \in Z_{\alpha_{i}}
 				$$
-				Et l'intersection est non vide.
+				Et l'intersection est non vide. \\
 				Donc
 				$$
-					\emptyset \neq \bigcap_{i = 1}^{n} Z_{\alpha_{i}} \subset \bigcap_{i = 1}^{n} \overline{Z}_{\alpha_{i}}
+					\emptyset \neq \bigcap_{i = 1}^{n} Z_{\alpha_{i}} \in \bigcap_{i = 1}^{n} \overline{Z}_{\alpha_{i}}
 				$$
 				Et $(\overline{Z}_{\alpha})_{\alpha \in D}$ possède la propriété d'intersection fini en étant une famille de fermés dans un espace compact ($K$). \\
 				On a alors
 				$$
-					\bigcap_{\alpha \in D} Z_{\alpha} \neq \emptyset
+					\bigcap_{\alpha \in D} \overline{Z}_{\alpha} \neq \emptyset
 				$$
 				On notera
 				$$
-					z_{0} \in \bigcap_{\alpha \in D} Z_{\alpha}
+					z_{0} \in \bigcap_{\alpha \in D} \overline{Z}_{\alpha}
 				$$
-			\item \textit{Conclusion}
+			\item \textit{Conclusion}. \\
 				Montrons que
 				$$
 					z_{0} \in \bigcap_{y \in C} F(y)
@@ -208,7 +213,7 @@
 					V_{\alpha_{0}} := \mathrm{Vect}(\{x_{0}, z_{0}, y\}) \subset D
 				$$
 				On a alors $z_{0} \in \overline{Z}_{\alpha_{0}} \cap C \cap V_{\alpha_{0}}$. \\
-				Par l'étape $3$, il vient
+				Par l'étape $3$, il vient que
 				$$
 					z_{0} \in \overline{Z}_{\alpha_{0}} \cap D_{\alpha_{0}} \subset \overline{\bigcap_{x \in D_{\alpha_{0}}} F(x) \cap K} \cap D_{\alpha_{0}}
 				$$

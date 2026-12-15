@@ -1,5 +1,42 @@
 \documentclass[../economics.tex]{subfiles}
 
 \begin{document}
-	
+	\mathblock{theorem}{Théorème $7$}{
+		Soit $C \subset X$ un fermé convexe. \\
+		Soit $f : C^{2} \longrightarrow \mathbb{R}$ telle que
+		$$
+			\forall x \in C, f(x, x) \geq 0
+		$$
+		Supposons
+		\begin{mathlist}
+			\item Soit $x \in C$, on a
+				$$
+					f(x, \cdot)^{-1}(]-\infty, 0[) := \{ y \in C \ | \ f(x, y) < 0 \}
+				$$
+				qui est convexe.
+			\item Soit $y \in C$. \\
+				Soit $V \subset X$ un sous-espace vectoriel de dimension finie. \\
+				Alors
+				$$
+					f(\cdot, y)^{-1}([0, +\infty[) \cap V := \{ x \in C \ | \ f(x, y) \geq 0 \} \cap V
+				$$
+				est fermé dans $C$.
+			\item Il existe $K \subset X$ un compact. \\
+				Il existe $z \in K \cap C$ tels que
+				$$
+					\forall x \in C \setminus K, f(x, z) < 0
+				$$
+			\item Soient $x, y \in C$. \\
+				Soit un filtre $(x_{\alpha}) \in C^{D}$ telle que $x_{\alpha} \longrightarrow x$. \\
+				Supposons
+				$$
+					\forall \alpha \in D, \forall \lambda \in [0, 1], f(x_{\alpha} + (1 - \lambda) y) \geq 0 \implies f(x, y) \geq 0
+				$$
+		\end{mathlist}
+		Alors il existe une solution $x \in C \cap K$ au problème $\mathrm{EP}(C, f)$.
+	}
+
+	\mathblock{proof}{}{
+
+	}
 \end{document}

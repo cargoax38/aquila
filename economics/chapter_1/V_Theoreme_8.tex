@@ -1,5 +1,19 @@
 \documentclass[../economics.tex]{subfiles}
 
 \begin{document}
-	
+	\mathblock{theorem}{Théorème $8$}{
+		Soit $C \subset X$ un compact convexe. \\
+		Soit $f : C^{2} \longrightarrow \mathbb{R}$ telle que
+		$$
+			\forall x \in C, f(x, x) \geq 0
+		$$
+		Supposons
+		\begin{mathlist}
+			\item Soit $x \in C$. \\
+				Alors $f(x, \cdot)$ est quasi-convexe sur $C$.
+			\item Soit $y \in C$. \\
+				Alors $f(\cdot, y)$ est semi-continue supérieure sur $C$.
+		\end{mathlist}
+		Alors il existe une solution au problème $\mathrm{EP}(C, f)$.
+	}
 \end{document}
