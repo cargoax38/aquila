@@ -1,0 +1,202 @@
+\documentclass[../economics.tex]{subfiles}
+
+\makeatletter
+\newcommand{\longrightrightarrows}{%
+	\mathrel{\vcenter{\offinterlineskip
+		\hbox{$\longrightarrow$}
+		%\kern+0.15ex
+		\hbox{$\longrightarrow$}
+	}}%
+}
+\makeatother
+
+\begin{document}
+	\noindent Soit $X$ un espace vectoriel topologique. \\
+	\noindent Soit $Y$ un espace vectoriel topologique. \\
+	\noindent Soit $F : X \longrightrightarrows Y$.
+
+	\subsection{Continuité inférieure et supérieure}{
+		On définie les notions de semi-continuité inférieure et supérieure.
+
+		\mathblock{definition}{Semi-continuité inférieure}{
+			On dit que $F$ est \textit{semi-continue inférieure} sur $X$ si
+			$$
+				\forall A \in \mathcal{O}_{Y}, F^{\ell}(A) \in \mathcal{O}_{X}
+			$$
+		}
+
+		\mathblock{definition}{Semi-continuité supérieure}{
+			On dit que $F$ est \textit{semi-continue supérieure} sur $X$ si
+			$$
+				\forall A \in \mathcal{O}_{Y}, F^{u}(A) \in \mathcal{O}_{X}
+			$$
+		}
+
+		On s'intéresse également au cas des fonctions à une seule valeure.
+
+		\mathblock{proposition}{Cas des fonction numériques}{
+			Soit $f : X \longrightarrow Y$. \\
+			Soit $F$ la fonction définie par
+			$$
+				F :
+				\begin{array}{rcl}
+					X & \longrightrightarrows & Y \\
+					x & \longmapsto & \{ f(x) \}
+				\end{array}
+			$$
+			Alors les assertions suivantes sont équivalentes
+			\begin{mathlist}
+				\item $f$ est continue sur $X$.
+				\item $F$ est semi-continue inférieure sur $X$.
+				\item $F$ est semi-continue supérieure sur $X$.
+			\end{mathlist}
+		}
+
+		\mathblock{proof}{}{
+			On remarque pour cela que dans ce cas précis,
+			$$
+				\forall A \subset Y, F^{u}(A) = F^{\ell}(A) = f^{-1}(A)
+			$$
+		}
+	}
+
+	\subsection{Approche locale}{
+		\mathblock{definition}{$F$ semi-continue inférieure en $x_{0}$}{
+			Soit $x_{0} \in X$. \bigskip \\
+			On dit que $F$ est \textit{semi-continue inférieure} en $x_{0}$ si
+			$$
+				\forall A \subset Y, F(x_{0}) \cap A \neq \emptyset, \exists U \in \mathcal{V}(x_{0}), \forall x \in U, F(x) \cap A \neq \emptyset
+			$$
+		}
+
+		Cette définition est équivalente à dire que $F^{\ell}(A) \in \mathcal{V}(x_{0})$.
+
+		\mathblock{definition}{$F$ semi-continue supérieure en $x_{0}$}{
+			Soit $x_{0} \in X$. \bigskip \\
+			On dit que $F$ est \textit{semi-continue supérieure} en $x_{0}$ si
+			$$
+				\forall A \subset Y, F(x_{0}) \subset A, \exists U \in \mathcal{V}(x_{0}), \forall x \in U, F(x) \subset A
+			$$
+		}
+
+		Cette définition est équivalente à dire que $F^{u}(A) \in \mathcal{V}(x_{0})$.
+	}
+
+	\subsection{Caractérisation par les filtres}{
+		\noindent Soit $(A, \gtrsim)$ un ensemble dirigé. \\
+		\noindent Soit $x_{0} \in X$.
+
+		Pour pouvoir étudier la continuité des applications à valeurs d'ensembles, nous montrons à présent la relation suivante avec des filtres.
+
+		\mathblock{proposition}{Semi-continuité inférieure et filtres}{
+			Alors les assertions suivantes sont équivalentes
+			\begin{mathlist}
+				\item $F$ est semi-continue inférieure en $x_{0}$.
+				\item Pour $(x_{\alpha})_{\alpha \in A} \in X^{A}$ telle que $x_{\alpha} \longrightarrow x_{0}$. \\
+					Pour $y \in F(x_{0})$. \\
+					Il existe $(x_{\alpha_{\beta}})$ un sous filtre. \\
+					Pour $y_{\beta} \in F(x_{\alpha_{\beta}})$, on a $y_{\beta} \longrightarrow y$.
+			\end{mathlist}
+		}
+
+		\mathblock{proposition}{Semi-continuité supérieure et filtres}{
+			Alors les assertions suivantes sont équivlentes
+			\begin{mathlist}
+				\item $F$ est semi-continue supérieure en $x_{0}$ et $F(x_{0})$ est compact.
+				\item Pour $(x_{\alpha})_{\alpha \in A} \in X^{A}$ tel que $x_{\alpha} \longrightarrow x_{0}$. \\
+					Pour $y_{\alpha} \in F(x_{\alpha})$, on a $(y_{\alpha})$ qui converge dans $F(x_{0})$.
+			\end{mathlist}
+		}
+
+		\mathblock{proof}{}{
+			\begin{itemize}
+				\item[$\bullet$] $(i) \implies (ii)$. \\
+					Supposons $F$ semi-continue supérieure en $x_{0}$ et $F(x_{0})$ compact. \\
+					Soit $(x_{\alpha})_{\alpha \in A}$ un filtre tel que $x_{\alpha} \longrightarrow x_{0}$. \\
+					Soit pour tout $\alpha \in A$ et $y_{\alpha} \in F(x_{\alpha})$. \\
+					Supposons par l'absurde que $(y_{\alpha})$ ne converge pas dans $F(x_{0})$. \\
+					Puisque $F(x_{0})$ est compact, on a $(y_{\alpha})$ qui ne converge pas dans $X$.
+					Soit $y \in F(x_{0})$. \\
+					On a alors
+					$$
+						\exists V \in \mathcal{V}_{\text{o}}(y), \forall \alpha_{0} \in A, \exists \alpha \gtrsim \alpha_{0} \wedge y_{\alpha} \notin V
+					$$
+					Soit un tel $V \in \mathcal{V}_{\text{o}}(y)$. \\
+					Par hypothèse, on a $F$ qui est semoi-continue supérieure. \\
+					Donc $F^{u}(V) \in \mathcal{V}(x_{0})$. \\
+					Et puisque $x_{\alpha} \longrightarrow x$, soit alors $\alpha_{0} \in A$ tel que
+					$$
+						\forall \alpha \gtrsim \alpha_{0}, x_{\alpha} \in F^{u}(V)
+					$$
+					Autrement dit, pour tout $\alpha \gtrsim \alpha_{0}$, on a $F(x_{\alpha}) \subset V$. \\
+					Donc pour tout $\alpha \gtrsim \alpha_{0}$, on a $y_{\alpha} \in V$. \\
+					Ce qui est absurde. \\
+					Donc $(y_{\alpha})$ converge bien.
+				\item[$\bullet$] $(ii) \implies (i)$. \\
+					Montrons que $F$ est semi-continue supérieure en $x_{0}$. \\
+					Supposons par l'absurde que ce n'est pas le cas. \\
+					On a alors
+					$$
+						\exists V \in \mathcal{O}_{Y}, F(x_{0}) \subset V, \forall U \in \mathcal{V}_{\text{o}}(x_{0}), \exists x_{U} \in U, F(x_{U}) \not\subset V
+					$$
+					On contruit alors un filtre avec l'ensemble dirigé $(\mathcal{V}(x_{0}), \supset)$. \\
+					On a alors $x_{U} \longrightarrow x_{0}$. \\
+					Puisque pour tout $U \in \mathcal{V}(x_{0})$, on a $F(x_{U}) \not\subset V$, on peut construire un autre filtre $(y_{U})$ tel que
+					$$
+						\forall U \in \mathcal{V}(x_{0}), y_{U} \in F(x_{U}) \setminus V
+					$$
+					Par $(ii)$, soit alors $y \in F(x_{0})$ tel que $y_{U} \longrightarrow y$. \\
+					Or $F(x_{0}) \subset V$. \\
+					Donc $y \in V$ qui est un voisinage de $y$ car ouvert contenant $y$. \\
+					Soit alors $U_{0} \in \mathcal{V}(x_{0})$ tel que $\forall U \supset U_{0}$, on a $y_{U} \in V$. \\
+					Ce qui est absurde. \\
+					Donc $F$ est semi-continue supérieure en $x_{0}$. \\
+					Montrons maintenant que $F(x_{0})$ est compact. \\
+					Soit $(y_{\alpha})_{\alpha \in A}$ un filtre quelconque de $F(x_{0})$. \\
+					On considère $(x_{\alpha})$ tel que $\forall \alpha \in A, x_{\alpha} = x_{0}$. \\
+					On a alors $x_{\alpha} \longrightarrow x_{0}$. \\
+					Par $(ii)$, on a donc $(y_{\alpha})$ qui converge dans $F(x_{0})$. \\
+					Et la compacité.
+			\end{itemize}
+		}
+
+		On s'intéresse à présent au cas particulier où les espaces sont dénombrables au premier ordre.
+
+		\mathblock{proposition}{Semi-continuité inférieure et filtres}{
+			Supposons $X$ dénombrable au premier ordre. \\
+			Supposons $Y$ métrisable. \bigskip \\
+			Alors les assertions suivantes sont équivalentes
+			\begin{mathlist}
+				\item $F$ est semi-continue inférieure en $x_{0}$.
+				\item Pour toute suite $(x_{n}) \in X^{\mathbb{N}^{\star}}$ telle que $x_{n} \longrightarrow x_{0}$. \\
+					Pour $y \in F(x_{0})$. \\
+					Il existe une sous-suite $(x_{n_{k}})$. \\
+					Pour tout $y_{k} \in F(x_{n_{k}})$, la suite $y_{k} \longrightarrow y$.
+			\end{mathlist}
+		}
+
+		\mathblock{proof}{}{
+			Soit $(V_{i})_{i \in \mathbb{N}^{\star}}$ une base dénombrable de voisinages ouverst de $y$.
+			\begin{itemize}
+				\item[$\bullet$] $(i) \implies (ii)$. \\
+					Supposons $F$ semi-continue inférieure en $x_{0}$. \\
+					Soit $(x_{n})$ une suite telle que $x_{n} \longrightarrow x_{0}$. \\
+					Pour $k \in \mathbb{N}^{\star}$, notons
+					$$
+						\Omega_{k} := \bigcap_{i = 1}^{k} V_{i}
+					$$
+					On a donc en particulier
+					$$
+						\forall k \geq 1, y \in F(x_{0}) \cap \Omega_{k}	
+					$$
+					Par intersection finie, on a même $\Omega_{k} \in \mathcal{V}_{\text{o}}(y)$. \\
+					Par $(i)$, on a $F^{\ell}(\Omega_{k}) \in \mathcal{V}^{x_{0}}$. \\
+					Comme $x_{n} \longrightarrow x_{0}$, soit $n_{k} \in \mathbb{N}^{\star}$ tel que $\forall n \geq n_{k}$
+					$$
+						x_{n} \in F^{\ell}(\Omega_{k})
+					$$
+					On construit ainsi une sous-suite $(x_{n_{k}})$ telle que $F(x_{n_{k}}) \cap \Omega_{k} \neq \emptyset$.
+			\end{itemize}
+		}
+	}
+\end{document}

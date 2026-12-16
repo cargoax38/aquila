@@ -1,32 +1,26 @@
 \documentclass[../economics.tex]{subfiles}
 
+\makeatletter
+\newcommand{\longrightrightarrows}{%
+	\mathrel{\vcenter{\offinterlineskip
+		\hbox{$\longrightarrow$}
+		%\kern+0.15ex
+		\hbox{$\longrightarrow$}
+	}}%
+}
+\makeatother
+
 \begin{document}
 	\etocsetnexttocdepth{3}
 	\localtableofcontents
 
 	\noindent Soit $X$ un espace vectoriel topologique.
 
-	\section{Rappel sur les différents problèmes}{
-		\subfile{I_Rappel_problemes.tex}
+	\section{Définitions}{
+		\subfile{I_Definitions.tex}
 	}
 
-	\section{Théorème 5}{
-		\subfile{II_Theoreme_5.tex}
-	}
-
-	\section{Théorème 6}{
-		\subfile{III_Theoreme_6.tex}
-	}
-
-	\section{Théorème 7}{
-		\subfile{IV_Theoreme_7.tex}
-	}
-
-	\section{Théorème 8, ou de \texorpdfstring{\textsc{Fan}}{Fan}}{
-		\subfile{V_Theoreme_8.tex}
-	}
-
-	\section{Théorème 9, ou de \texorpdfstring{\textsc{Browder}}{Browder}}{
-		\subfile{VI_Theoreme_9.tex}
+	\section{Continuité}{
+		\subfile{II_Continuite.tex}
 	}
 \end{document}

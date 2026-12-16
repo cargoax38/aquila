@@ -1,0 +1,78 @@
+\documentclass[../economics.tex]{subfiles}
+
+\begin{document}
+	\noindent Soit $X$ un ensemble non vide. \\
+	\noindent Soit $Y$ un ensemble non vide.
+
+	\subsection{Application d'ensembles}{
+		\mathblock{definition}{Application à valeurs dans $\mathcal{P}(Y)$}{
+			Soit $F : X \longrightarrow \mathcal{P}(Y)$. \bigskip \\
+			On dit que $F$ est une \textit{application à valeurs d'ensembles}. On notera généralement une telle application
+			$$
+				F : X \longrightrightarrows Y
+			$$
+		}
+
+		\mathblock{definition}{Ensembles particulier}{
+			Soit $F : X \longrightrightarrows Y$. \bigskip \\
+			On définie
+			\begin{mathlist}
+				\item le \textit{domaine} de $F$ l'ensemble
+					$$
+						\mathrm{Dom} \ F := \{ x \in X \ | \ F(x) \neq \emptyset \}
+					$$
+				\item le \textit{graphe} de $F$ l'ensemble
+					$$
+						\Gamma(F) := \{ (x, y) \in X \times Y \ | \ y \in F(x) \}
+					$$
+				\item l'image d'un ensemble $A \subset X$
+					$$
+						F(A) := \bigcup_{x \in A} F(x)
+					$$
+				\item \textit{l'image} de $F$ l'ensemble
+					$$
+						\mathrm{Im} \ F := F(X) = \bigcup_{x \in X} F(x)
+					$$
+			\end{mathlist}
+		}
+
+		Il est toujours possible d'associer une application inverse à une fonction à valeurs d'ensembles.
+	}
+
+	\subsection{Application réciproque}{
+		\noindent Soit $F : X \longrightrightarrows Y$.
+
+		\mathblock{definition}{Application $F^{-1}$}{
+			On appelle \textit{application séction inférieure} la fonction notée $F^{-1}$ définie par
+			$$
+				F^{-1} :
+				\begin{array}{rcl}
+					Y & \longrightrightarrows & X \\
+					y & \longmapsto & \{ x \in X \ | \ y \in F(x) \}
+				\end{array}
+			$$
+		}
+
+		On remarquera que cette application ne correspond pas à l'image réciproque. Autrement dit, on n'a pas
+		$$
+			\forall y \in Y, F^{-1}(y) \neq F^{-1}(\{\{y\}\})
+		$$
+		Par conséquent, celle nouvelle application n'est une bijection réciproque. On définie également deux autres ensembles.
+
+		\mathblock{definition}{Inverse inférieure $F^{\ell}$}{
+			Soit $A \subset Y$. \bigskip \\
+			On appelle \textit{inverse inférieure} de $A$ l'ensemble définie par
+			$$
+				F^{\ell}(A) := \{ x \in X \ | \ F(x) \cap A \neq \emptyset \}
+			$$
+		}
+
+		\mathblock{definition}{Inverse supérieure $F^{u}$}{
+			Soit $A \subset Y$. \bigskip \\
+			On appelle \textit{inverse supérieure} de $A$ l'ensemble définie par
+			$$
+				F^{u}(A) := \{ x \in X \ | \ F(x) \subset A \}
+			$$
+		}
+	}
+\end{document}
