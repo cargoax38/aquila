@@ -1,0 +1,327 @@
+\documentclass[../geometrie.tex]{subfiles}
+
+\begin{document}
+	\subsection{Définitions}{
+		\noindent Soit $m \in \mathbb{N}^{\star}$.
+
+		\mathblock{definition}{Variété topologique $M$}{
+			Soit $M$ un espace topologique. \bigskip \\
+			On dit que $M$ est une \textit{variété topologique} de dimension $m$ si
+			\begin{mathlist}
+				\item $M$ est séparable (ou \textsc{Hausdorff}).
+				\item $M$ est dénombrable au deuxième ordre (possède une base dénombrable).
+				\item $M$ est localement euclidien. \\
+					Autrement dit, pour tout $p \in M$, il existe un voisinage ouvert $U \in \mathcal{V}_{\text{o}}(p)$, un ouvert $V \in \mathcal{O}_{{R}^{m}}$ et un homéomorphisme $\varphi : U \longrightarrow V$. 
+			\end{mathlist}
+		}
+
+		\begin{figure}[htbp]
+			\centering
+			\begin{tikzpicture}[> = {Triangle}]
+				\tikzset{
+					every node/.style={
+						fill=background,
+						inner sep=0.1em,
+						outer sep=0.5\pgflinewidth + 0.2333em
+					}
+				}
+				\draw[use Hobby shortcut, closed=true] (-1.6, 0) .. (-1.4, -0.6) .. (0, -1)  .. (1.5, -1.6) .. (2.1, -1.4) .. (1.8, 0.4) .. (-0.2, 1.6) .. (-1, 1.4);
+
+				\draw[use Hobby shortcut, closed=true, dashed] (-0.7, 0.1) .. (0, -0.7) .. (0.8, 0) .. (0.4, 0.4) .. (0, 0.7);
+
+				% \clip[use Hobby shortcut, closed=true] (4.3, 0.2) .. (4.1, -0.2) .. (5, -0.7) .. (5.2, -0.6) .. (5.7, 0) .. (5, 0.7);
+				\draw[step=0.5, color=gray!75!background, thin] (3.6, -1.2) grid (6.2, 1.2);
+				\draw[use Hobby shortcut, closed=true, dashed] (4.3, 0.2) .. (4.1, -0.2) .. (5, -0.9) .. (5.3, -0.8) .. (5.7, 0) .. (5, 0.7);
+
+				\draw[->] (5, 0) -- (6, 0) node[above right] {$e_{1}$};
+				\draw[->] (5, 0) -- (5, 1) node[above right] {$e_{2}$};
+
+				\draw[->] (0.6, 0.6) to[out=25, in=155] node[above] {$\varphi$} (4.5, 0.6);
+
+				% TEXT
+
+				\draw (0.2, -0.2) node {$\bullet$};
+				\draw (0.2, -0.2) node[above left] {$p$};
+
+				\draw (4.4, -0.2) node {$\bullet$};
+				\draw (4.4, -0.2) node[below right] {$\varphi(p)$};
+
+				\draw (-0.5, 0.5) node[above left] {$U$};
+				\draw (-1.2, 1.2) node[above left] {$M$};
+
+				\draw (5.5, 0.5) node[above right] {$V = \varphi(U)$};
+				\draw (3.7, 1.2) node[above right] {$\mathbb{R}^{2}$};
+			\end{tikzpicture}
+			\caption{Représentation d'une variété $M$ de dimension $2$.}
+		\end{figure}
+
+		On s'intéresse à présent plus aux couples $U$ et $\varphi$ qui forment une composante fondamentale de l'étude des variétés topologiques.
+
+		\mathblock{definition}{Carte locale $(U, \varphi)$}{
+			Soit $M$ une variété topologique de dimension $m$. \\
+			Soit $p \in M$. \\
+			Soit $U \subset M$ un ouvert. \\
+			Soit $V \subset \mathbb{R}^{m}$ un ouvert. \\
+			Soit $\varphi : U \longrightarrow V$ un homéomorphisme. \\ \bigskip
+			On appellera \textit{carte locale de $M$} la donnée du couple $(U, \varphi)$. Si $p \in U$, on dira que $(U, \varphi)$ est une \textit{carte locale de $p$}.
+		}
+
+		D'une part, on remarque immédiatement par définition qu'il est toujours possible de couvrir $M$ avec des cartes locales. En effet, pour tout $p \in M$, soit $(U_{p}, \varphi_{p})$ une carte locale de $M$ telle que $p \in U$. \\
+		D'où
+		$$
+			M \subset \bigcup_{p \in M} U_{p} \subset M
+		$$
+		et la couverture. La question qu'on se posera par la suite sera de savoir ce qu'il se passe entre deux cartes locales.
+
+		\vspace{1em}
+
+		On définie à présent d'autres cartes locales particulières.
+
+		\mathblock{definition}{Carte locale centrée}{
+			Soit $M$ une variété topologique de dimension $m$. \\
+			Soit $p \in M$. \\
+			Soit $(U, \varphi)$ une carte locale de $p$. \bigskip \\
+			On dit que $(U, \varphi)$ est \textit{centrée en $p$} si
+			$$
+				\varphi(p) = 0_{\mathbb{R}^{m}}
+			$$
+		}
+
+		On termine avec une carte locale encore plus précise, celle où l'ensemble d'arrivé de $\varphi$ correspond à une boule ouverte de $\mathbb{R}^{m}$.
+
+		\mathblock{definition}{Carte-boule ou \flqq{} coordinate ball \frqq{}}{
+			Soit $M$ une variété topologique de dimension $m$. \\
+			Soit $p \in M$. \\
+			Soit $(U, \varphi)$ une carte locale de $p$. \bigskip \\
+			On dit que $(U, \varphi)$ est une \textit{carte-boule} en $p$ si
+			$$
+				\varphi(U) = \mathrm{B}^{n}
+			$$
+		}
+
+		Si de plus pour $(U, \varphi)$ une carte-boule en $p$, on a $\varphi(p) = 0_{\mathbb{R}^{m}}$, on dira que $(U, \varphi)$ est une carte-boule centrée en $p$.
+
+		\begin{figure}[htbp]
+			\centering
+			\begin{tikzpicture}[> = {Triangle}]
+				\tikzset{
+					every node/.style={
+						fill=background,
+						inner sep=0.1em,
+						outer sep=0.5\pgflinewidth + 0.2333em
+					}
+				}
+				\draw[use Hobby shortcut, closed=true] (-1.9, -0.4) .. (-0.7, -0.8) .. (0.6, -1.6) .. (1.7, -0.7) .. (1.4, 0.4) .. (0.2, 0.7) .. (-0.5, 1.6) .. (-1.5, 1.3);
+
+				\draw[use Hobby shortcut, closed=true, dashed] (-0.7, 0) .. (0.1, -0.7) .. (0.7, 0) .. (0.3, 0.3) .. (0, 0.5);
+
+				\draw[step=0.5, color=gray!75!background, thin] (3.7, -1.3) grid (6.3, 1.3);
+				\draw[use Hobby shortcut, closed=true, dashed] (4, 0) .. (5, -1) .. (6, 0) .. (5, 1);
+
+				\draw[->] (5, 0) -- (6, 0) node[above right] {$e_{1}$};
+				\draw[->] (5, 0) -- (5, 1) node[above right] {$e_{2}$};
+
+				\draw[->] (0.6, 0.7) to[out=25, in=155] node[above] {$\varphi$} (4.1, 0.7);
+
+				% TEXT
+
+				\draw (0.1, -0.2) node {$\bullet$};
+				\draw (0.1, -0.2) node[above left] {$p$};
+
+				\draw (5, 0) node {$\bullet$};
+				\draw (5, 0) node[below left] {$\varphi(p)$};
+
+				\draw (-0.4, 0.4) node[above left] {$U$};
+				\draw (-1.4, 1.4) node[above left] {$M$};
+
+				\draw (5.7, 0.7) node[above right] {$V = \varphi(U)$};
+				\draw (3.7, 1.3) node[above right] {$\mathbb{R}^{2}$};
+			\end{tikzpicture}
+			\caption{Une carte-boule centrée en dimension $2$.}
+		\end{figure}
+	}
+
+	\subsection{Exemples de variétés}{
+		\subsubsection{Variété globales}{
+			\mathblock{example}{$\mathbb{R}^{m}$ est une variété de dimension $m$}{
+				L'espace topologique $(\mathbb{R}^{m}, \mathcal{T}_{m})$ est une variété topologique de dimension $m$.
+			}
+
+			\mathblock{proof}{}{
+				\begin{mathlist}
+					\item Par $\mathcal{T}_{m}$, on a $\mathcal{R}^{m}$ qui est séparable car métrisable.
+					\item Par $\mathcal{T}_{m}$, on a $\mathcal{R}^{m}$ qui est dénombrable au deuxième ordre. \\
+						Pour cela, on remarque que l'ensemble suivant
+						$$
+							\{ \mathrm{B}_{q}(x), q \in \mathbb{Q}_{+}^{\star}, x \in \mathbb{Q}^{m} \}
+						$$
+						est dénombrable et est une base de $\mathcal{O}_{m}$.
+					\item Soit $p \in \mathbb{R}^{m}$. \\
+						On pose $U := \mathbb{R}^{m} \in \mathcal{O}_{m}$ qui est un ouvert. On a bien $p \in U$. \\
+						On pose $V := U$. \\
+						On pose $\varphi : U \longrightarrow V := \mathrm{id}_{U}$ qui est un homéomorphisme dans $\mathcal{T}_{m}$.
+				\end{mathlist}
+				D'où $\mathbb{R}^{m}$ qui est une variété de dimension $m$.
+			}
+
+			Cet exemple permet de montrer que fait que \flqq{} globalement euclidien $\implies$ localement euclidien \frqq{} et justifie ainsi l'emploi de cette terminologie.
+
+			\mathblock{example}{Le graphe d'une fonction continue}{
+				Soient $n, m \in \mathbb{N}^{\star}$. \\
+				Soit $\Omega \subset \mathbb{R}^{m}$ un ouvert. \\
+				Soit $f \in \mathscr{C}(\Omega, \mathbb{R}^{n})$ une application continue. \bigskip \\
+				Alors le graphe de $f$
+				$$
+					\Gamma(f) := \{ (x, y) \in \mathbb{R}^{m + n} \ | \ y = f(x) \}
+				$$
+				est une variété de dimension $m$.
+			}
+
+			\mathblock{proof}{}{
+				On remarque tout d'abord que $\Gamma(f) \subset \mathbb{R}^{m + n}$. \\
+				On considère dont $\mathcal{T}$ la topologie de $\mathbb{R}^{m + n}$ induite par $\Gamma(f)$.
+				\begin{mathlist}
+					\item On a $(\Gamma(f), \mathcal{T})$ qui est séparable car $\mathcal{T}_{m + n}$.
+					\item On a $(\Gamma(f), \mathcal{T})$ qui est dénombrable au deuxième ordre puisque $\mathcal{T}_{m + n}$ l'est.
+					\item Soit $(x, y) \in \Gamma(f)$. \\
+						On pose
+						$$
+							\varphi :
+							\begin{array}{rcl}
+								\Gamma(f) & \longrightarrow & \Omega \\
+								(x, y) & \longmapsto & x
+							\end{array}
+						$$
+						et
+						$$
+							\psi :
+							\begin{array}{rcl}
+								\Omega & \longrightarrow & \Gamma(f) \\
+								x & \longmapsto & (x, f(x))
+							\end{array}
+						$$
+						D'une part, $\varphi$ est bien définie par définition de $\Gamma(f)$, on a toujours pour $(x, y) \in \Gamma(f)$ le fait que $x \in \Omega$. \\
+						Soit $(x, y) \in \Gamma(f)$.
+						On a alors $y = f(x)$. \\
+						Ainsi
+						$$
+							\psi(\varphi(x, y)) = \psi(x) = (x, f(x)) = (x, y)
+						$$
+						Et pour $x \in \Omega$
+						$$
+							\varphi(\psi(x)) = \varphi((x, f(x))) = x
+						$$
+						Donc $\varphi : \Gamma(f) \longrightarrow \Omega$ est une bijection d'inverse $\psi$. \\
+						Montrons la continuité de $\varphi$. \\
+						On remarque pour cela que $\varphi = (\pi_{1})_{| \Gamma(f)}$ avec $\pi_{1}$ la projection canonique de la première composante
+						$$
+							\pi_{1} :
+							\begin{array}{rcl}
+								\mathbb{R}^{m} \times \mathbb{R}^{n} & \longrightarrow & \mathbb{R}^{m} \\
+								(x, y) & \longmapsto & y
+							\end{array}
+						$$
+						Par propriété sur la topologie produit, on a $\pi_{1}$ qui est continue. \\
+						Donc sa restriction à $\Gamma(f)$ l'est. \\
+						Donc $\varphi$ eset continue. \\
+						Montrons la continuité de $\psi$. \\
+						Puisques les espaces sont métrisables, on utilise la caractérisation séquentielle. \\
+						Soit $x \in \Omega$. \\
+						Soit $(x_{n}) \in \Omega^{\mathbb{N}}$ telle que $x_{n} \underset{n \to +\infty}{\longrightarrow} n$. \\
+						Alors par continuité de $f$
+						$$
+							\begin{aligned}
+								\psi(x_{n}) & = (x_{n}, f(x_{n})) \\
+								& \underset{n \to +\infty}{\longrightarrow} (x, f(x)) = \psi(x)
+							\end{aligned}
+						$$
+						Et la continuité de $\psi$. \\
+						Ainsi $\varphi : \Gamma(f) \longrightarrow \Omega \subset \mathbb{R}^{m}$ décrit un homéomorphisme entre deux ouverts.
+				\end{mathlist}
+				D'où $\Gamma(f)$ qui est une variété de dimension $m$.
+			}
+
+			A nouveau, cette variété est globale.
+		}
+
+		\subsection{Exemple avec le plan projectif}{
+			\noindent Soit $n \in \mathbb{N}^{\star}$.
+
+			\vspace{1em}
+
+			On étudie dans cette section le plan projectif réel et on montre que c'est une variété topologique de dimension $m$. Avant cela, on prend le temps de définir le plan projectif réel.
+
+			\mathblock{lemma}{Relation d'homogénéité}{
+				Soit la relation binaire $\sim$ définie sur $\mathbb{R}^{n + 1} \setminus \{ 0_{\mathbb{R}^{n+1}} \}$ définie pour tout $x, y \in \mathbb{R}^{n + 1} \setminus \{ 0_{\mathbb{R}^{n+1}} \}$ par
+				$$
+					x \sim y \iff \exists \lambda \in \mathbb{R}^{\star}, y = \lambda x
+				$$
+				Alors $\sim$ est une relation d'équivalence sur $\mathbb{R}^{n+1} \setminus \{ 0_{\mathbb{R}^{n+1}} \}$.
+			}
+
+			\mathblock{proof}{}{
+				\begin{mathlist}
+					\item \textsc{Réflexivité} : Soit $x \in \mathbb{R}^{n + 1} \setminus \{ 0_{\mathbb{R}^{n+1}} \}$. \\
+						Alors on pose $\lambda = 1 \in \mathbb{R}^{\star}$. On a bien $x = \lambda x$ et $x \sim x$.
+					\item \textsc{Symétrie} : Soient $x, y \mathbb{R}^{n + 1} \setminus \{ 0_{\mathbb{R}^{n+1}} \}$ tels que $x \sim y$. \\
+						Soit alors $\lambda \in \mathbb{R}^{\star}$ tel que $y = \lambda x$. \\
+						Donc $x = \lambda^{-1} y$ avec $\lambda^{-1} \in \mathbb{R}^{\star}$. \\
+						D'où $y \sim x$.
+					\item \textsc{Transitivité} : Soient $x, y, z \in \mathbb{R}^{n + 1} \setminus \{ 0_{\mathbb{R}^{n+1}} \}$ tels que $x \sim y$ et $y \sim z$. \\
+						Soient alors $\lambda, \mu \in \mathbb{R}^{\star}$ tels que $y = \lambda x$ et $z = \mu y$. \\
+						Ainsi $z = \mu \lambda x$ avec $\mu \lambda \in \mathbb{R}^{\star}$. \\
+						D'où $x \sim z$.
+				\end{mathlist}
+			}
+
+			On définie à présent l'espace projectif réel en quotiantant l'espace euclidien de dimension $n+1$ sans le vecteur nul par cette relation d'équivalence.
+
+			\mathblock{definition}{L'espace projectif réel $\mathrm{P} \mathbb{R}^{n}$}{
+				On appelle \textit{espace projectif réel de dimension $n$} l'ensemble noté $\mathrm{P} \mathbb{R}^{n}$ définie par
+				$$
+					\begin{aligned}
+						\mathrm{P} \mathbb{R}^{n} & := \frac{\mathbb{R}^{n + 1} \setminus \{ 0_{\mathbb{R}^{n+1}} \}}{\sim} \\
+						& = \{ \mathrm{cl}_{\sim}(x), x \in \mathbb{R}^{n + 1} \setminus \{ 0_{\mathbb{R}^{n+1}} \} \}
+					\end{aligned}
+				$$
+			}
+
+			On note $\pi_{\sim}$ la surjection canonique liée à ce quotient.
+			$$
+				\pi_{\sim} :
+				\begin{array}{rcl}
+					\mathbb{R}^{n+1} \setminus \{ 0_{\mathbb{R}^{n+1}} \} & \longrightarrow & \mathrm{P} \mathbb{R}^{n} \\
+					x & \longmapsto & \mathrm{cl}_{\sim}(x)
+				\end{array}
+			$$
+			On note $\mathcal{T}_{n+1}^{\star}$ la topologie $\mathcal{T}_{n+1}$ de $\mathbb{R}^{n+1}$ induite par $\mathbb{R}^{n+1} \setminus \{ 0_{\mathbb{R}^{n+1}} \}$. On note également $\mathcal{T} := \mathcal{T}_{n+1}^{\star} / \sim$ la topologie quotient par $\sim$. Par définition de la topologie quotient, on a $\pi_{\sim}$ qui est continue.
+
+			\mathblock{proposition}{$\mathrm{P} \mathbb{R}^{n}$ est une variété de dimension $n$}{
+				On considère $\mathrm{P} \mathbb{R}^{n}$ muni de la topologie $\mathcal{T}$. \bigskip \\
+				Alors $\mathrm{P} \mathbb{R}^{n}$ est une variété de dimension $n$.
+			}
+
+			\mathblock{proof}{}{
+				Montrons d'une part que pour tout $\Omega \in \mathcal{O}_{n+1}^{\star}$,
+				$$
+					\pi_{\sim}(\Omega) \in \mathcal{O}
+				$$
+				\begin{mathlist}
+					\item Montrons la séparation. \\
+						Soient $a, b \in \mathrm{P} \mathbb{R}^{n}$. \\
+						Soient alors $x, y \in \mathbb{R}^{n+1} \setminus \{ 0_{\mathbb{R}^{n+1}} \}$ tels que
+						$$
+							\pi_{\sim}(x) = a, \quad \pi_{\sim}(y) = b
+						$$
+						Puisque $\mathcal{T}_{n+1}$ est séparé, on a également $\mathcal{T}_{n+1}^{\star}$ qui l'est. \\
+						Soient alors $\Omega_{x}, \Omega_{y} \in \mathcal{O}_{n+1}^{\star}$ tels que
+						\begin{itemize}
+							\item[$\bullet$] $x \in \Omega_{x}$.
+							\item[$\bullet$] $y \in \Omega_{y}$.
+							\item[$\bullet$] $\Omega_{x} \cap \Omega_{y} = \emptyset$.
+						\end{itemize}
+				\end{mathlist}
+			}
+		}
+	}
+\end{document}
