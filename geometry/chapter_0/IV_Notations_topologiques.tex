@@ -1,0 +1,38 @@
+\documentclass[../geometrie.tex]{subfiles}
+
+\begin{document}
+	\noindent Soit $X$ un $\mathbb{R}$-espace vectoriel topologique.
+
+	\vspace{1em}
+
+	On introduit une deuxième notation pour désigner la clôture et l'intérieur d'un ensemble. Ces notations seront utiles dans le cas de longues expressions.
+
+	\mathblock{definition}{Intérieur et extérieur}{
+		Soit $A \subset X$. \bigskip \\
+		On définie les notation suivantes
+		\begin{mathlist}
+			\item $\mathrm{Cl}(A) := \overline{A}$ la clôture de $A$.
+			\item $\mathrm{Int}(A) := \overset{\circ}{A}$ l'intérieur de $A$.
+		\end{mathlist}
+	}
+
+	On définie également la notation de précompacité.
+
+	\mathblock{definition}{Objet précompact}{
+		Soit $A \subset X$. \bigskip \\
+		On dit que $A$ est \textit{précompact} si $\overline{A}$ est compact dans $X$.
+	}
+
+	On termine cette section en évoquant la notion d'ensembles compactement inclus. On utilisera cette notion quand on définira les fonctions plateau.
+
+	\mathblock{definition}{Ensemble compactement inclus}{
+		Soient $A, B \subset X$. \bigskip \\
+		On dit que $A$ est \textit{compactement inclus} dans $B$ si
+		\begin{mathlist}
+			\item $A$ est précompact dans $X$.
+			\item $\overline{A} \subset B$.
+		\end{mathlist}
+	}
+
+	En absence ambiguités, on ne précisera pas l'espace où les ensembles sont compacts, ouverts ou fermés.
+\end{document}

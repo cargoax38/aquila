@@ -1,0 +1,119 @@
+\documentclass[../geometrie.tex]{subfiles}
+
+\begin{document}
+	L'objectif de cette section est de définir les notations qui permettront de réduire la taille des futures expressions, sans pour autant en déteriorer le sens. Nous nous intéressons ici à poser des notations pour exprimer les $n$-uplets ($n \geq 2$), les indices et les opérations itérées.
+
+	\subsection{Notation implicite des \texorpdfstring{$n$-uplets}{n-uplets}}{
+		\noindent Soit $n \in \mathbb{N}$ tel que $n \geq 2$. \\
+		\noindent Soient $E_{1}, \cdots, E_{n}$ $n$ ensembles non vides.
+
+		\mathblock{definition}{Ensemble des sous-ensembles}{
+			Soit $E$ un ensemble quelconque. \bigskip \\
+			On appelle \textit{ensemble des parties de $E$} l'ensemble noté $\mathcal{P}(E)$ définie comme l'ensemble de tous les sous-ensembles de $E$.
+		}
+
+		On présente ici le produit cartésien d'ensembles et les conventions que nous serons amenés à utiliser. On commence par définir les $n$-uplets.
+
+		\mathblock{definition}{$n$-uplet}{
+			Soient $x_{1} \in E_{1}, \cdots, x_{n} \in E_{n}$. \bigskip \\
+			On appelle \textit{$n$-uplet} de $x_{1}, \cdots, x_{n}$ l'ensemble noté
+			$$
+				(x_{1}, \cdots, x_{n})
+			$$
+			qui correspond à une collection ordonnée d'éléments.
+		}
+
+		Nous cacherons volontairement ici les définitions ensemblistes des $n$-uplets pour facilier la compréhension des objets. Par conséquent, on ignorera les différences entre $n$-uplets liés à un parenthésage différents. Par exemple, pour $x_{1} \in E_{1}$, $x_{2} \in E_{2}$ et $x_{3} \in E_{3}$, on aura ainsi
+		$$
+			\begin{aligned}
+				(x_{1}, x_{2}, x_{3}) & = ((x_{1}, x_{2}), x_{3}) = (x_{1}, (x_{2}, x_{3})) \\
+				& = ((x_{1}), (x_{2}), (x_{3})) = \cdots
+			\end{aligned}
+		$$
+		Cet abus d'égalité permettra entre autre de supposer que \flqq{} l'opération \frqq{} produit cartésien est associative. On bien nous pourrons définir des abbréviations sur les notations des $n$-uplets sans problèmes. On définie à présent le produit cartésien d'un nombre fini de sous-ensembles.
+
+		\mathblock{definition}{Produit cartésien de $n$ ensembles}{
+			On appelle \textit{produit cartésien} de $E_{1}, \cdots, E_{n}$ l'ensemble noté
+			$$
+				\prod_{i = 1}^{n} E_{i} = E_{1} \times \cdots \times E_{n}
+			$$
+			définie par
+			$$
+				\prod_{i = 1}^{n} E_{i} := \{ (x_{1}, \cdots, x_{n}), \forall i \in [\![1, n]\!], x_{i} \in E_{i} \}
+			$$
+		}
+
+		On définie également le produit cartésien lorsqu'on considère l'ensemble vide. On introduit donc les règles suivantes. Pour $E$ un ensemble quelconque, on posera
+		\begin{mathlist}
+			\item $E \times \emptyset = \emptyset$.
+			\item $\emptyset \times E = \emptyset$.
+		\end{mathlist}
+
+		Avec l'abus d'égalité considéré, on aura donc \flqq{} l'associativité \frqq{} de ce produit. Par exemple, on aura le fait que
+		$$
+			E_{1} \times E_{2} \times E_{3} = E_{1} \times (E_{2} \times E_{3}) = (E_{1} \times E_{2}) \times E_{3}
+		$$
+
+		Dans le cas où on ne considère que le même sous-ensemble, on utilisera la notation puissance.
+
+		\mathblock{definition}{Notation puissance du produit cartésien}{
+			Soit $E$ un ensemble quelconque. \bigskip \\
+			On notera
+			\begin{mathlist}
+				\item $E^{n}$ définie par
+					$$
+						E^{n} := \prod_{i = 1}^{n} E
+					$$
+				\item $E^{1} := E$.
+				\item $E^{0} := \emptyset$
+			\end{mathlist}
+		}
+
+		On termine cette section en introduisant une notation implicite des $n$-uplets.
+
+		\mathblock{definition}{Notation implicite des $n$-uplets}{
+			Soit $x \in E_{1} \times \cdots \times E_{n}$. \bigskip \\
+			Soit par définition $x_{1}, \cdots, x_{n} \in F$ tels que
+			$$
+				x = (x_{1}, \cdots, x_{n})
+			$$
+			On supposera implicitement $x$ définie ainsi sans poser ses composantes.
+		}
+
+		On pourra être amené à décaler les indices des composantes de $x$ dans la limite de la compréhension.
+	}
+
+	\subsection{Abbréviation des indices}{
+		\noindent Soit $n \in \mathbb{N}$ tel que $n \geq 2$. \\
+		\noindent Soient $E_{1}, \cdots, E_{n}$ $n$ ensembles non vides.
+
+		\vspace{1em}
+
+		On introduit une notation qui permettra d'alléger les formules.
+
+		\mathblock{definition}{Notation $x_{1 \to n}$}{
+			Soient $x_{1} \in E_{1}, \cdots, x_{n} \in E_{n}$. \bigskip \\
+			Pour parler du $n$-uplet $(x_{1}, \cdots, x_{n})$, on adoptera la notation suivante
+			$$
+				x_{1 \to n} := (x_{1}, \cdots, x_{n}) \in E_{1} \times \cdots \times E_{n}
+			$$
+		}
+
+		Avec cette notation, nous aurons par exemple de manière implicite pour $x \in E_{1} \times \cdots \times E_{n}$ le fait que
+		$$
+			x = x_{1 \to n} = (x_{1}, \cdots, x_{n})
+		$$
+
+		On fait de même quand on trouve une même opération répétée sur un tel $n$-uplet $x_{1 \to n}$.
+
+		\mathblock{definition}{Opération répétée}{
+			Soit $E$ un ensemble non vide. \\
+			Soit $* : E^{2} \longrightarrow E$ une opération associative. \\
+			Soient $x_{1}, \cdots, x_{n} \in E$ $n$ éléments de $E$. \bigskip \\
+			On adoptera également le raccourcit de notation suivant
+			$$
+				* x_{1 \to n} := x_{1} * \cdots * x_{n}
+			$$
+		}
+	}
+\end{document}

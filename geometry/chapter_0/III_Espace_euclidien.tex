@@ -1,0 +1,148 @@
+\documentclass[../geometrie.tex]{subfiles}
+
+\begin{document}
+	\subsection{structure algébrique}{
+		\noindent Soit $n \in \mathbb{N}^{\star}$. \\
+		\noindent Soit $\mathbb{R}^{n}$ l'espace euclidien de dimension $n$.
+
+		\vspace{1em}
+
+		On réservera la notation $\mathbb{R}^{n}$ pour faire référence au $\mathbb{R}$-espace vectoriel euclidien de dimension $n$ muni de l'addition coordonnée par coordonnée $+_{n}$ ou $+$ définie par
+		$$
+			+_{n} :
+			\begin{array}{rcl}
+				\mathbb{R}^{n} \times \mathbb{R}^{n} & \longrightarrow & \mathbb{R}^{n} \\
+				(x, y) & \longmapsto & (x_{1} + y_{1}, \cdots, x_{n} + y_{n})
+			\end{array}
+		$$
+		et de la multiplication externe notée $\cdot_{n}$ ou $\cdot$ définie par
+		$$
+			\cdot_{n} :
+			\begin{array}{rcl}
+				\mathbb{R} \times \mathbb{R}^{n} & \longrightarrow & \mathbb{R}^{n} \\
+				(\lambda, x) & \longmapsto & (\lambda x_{1}, \cdots, \lambda x_{n})
+			\end{array}
+		$$
+		Nous distinguerons dans cet espace une base particulière que nous appellerons \flqq{} base canonique \frqq{} de $\mathbb{R}$
+
+		\mathblock{definition}{Base canonique $\mathcal{B}_{\text{can}}$}{
+			Pour $i \in [\![1, n]\!]$, on notera
+			$$
+				e_{i} := (0, \cdots, \underset{\overset{\uparrow}{i \text{-ème}}}{0, 1, 0}, \cdots, 0)
+			$$
+			On notera $\mathcal{B}_{\text{can}}$ la base de $\mathbb{R}^{n}$ définie par
+			$$
+				\mathcal{B}_{\text{can}} := (e_{1}, \cdots, e_{n}) = e_{1 \to n}
+			$$
+		}
+	}
+
+	\subsection{Notation matricielle}{
+		\noindent Soient $n, m \in \mathbb{N}^{\star}$.
+
+		\vspace{1em}
+
+		On présente ici les conventions de notations que nous adopterons pour parler de la représentation matricielle des vecteurs de $\mathbb{R}^{n}$.
+
+		\mathblock{definition}{Représentation des vecteurs}{
+			Soit $\mathcal{B} := b_{1 \to n}$ une base de $\mathbb{R}^{n}$. \\
+			Soit $x \in \mathbb{R}^{n}$ un vecteur. \\
+			Soit $\lambda_{1 \to n} \in \mathbb{R}^{n}$ tel que
+			$$
+				x = \sum_{i = 1}^{n} \lambda_{i} b_{i}
+			$$
+			On représente par une matrice le vecteur $x$ dans la base $\mathcal{B}$ comme suit
+			$$
+				\mathrm{Mat}_{\mathcal{B}}(x) :=
+				\begin{pmatrix}
+					\lambda_{1} \\
+					\vdots \\
+					\lambda_{n}
+				\end{pmatrix} \in \mathscr{M}_{n, 1}(\mathbb{R})
+			$$
+		}
+
+		Dans le cas particulier de la base canonique $\mathcal{B}_{\text{can}}$, on aura pour $x \in \mathbb{R}^{n}$
+		$$
+			\mathrm{Mat}_{\mathcal{B}_{\text{can}}}(x) = \mathrm{Mat}_{\mathcal{B}_{\text{can}}}(x_{1 \to n}) :=
+				\begin{pmatrix}
+					x_{1} \\
+					\vdots \\
+					x_{n}
+				\end{pmatrix}
+		$$
+
+		On énonce à présent la représentation matricielle pour les applications linéaires
+
+		\mathblock{definition}{Représentation des endomorphismes}{
+			Soit $\mathcal{B}$ une base de $\mathbb{R}^{m}$. \\
+			Soit $\mathcal{C}$ une base de $\mathbb{R}^{n}$. \\
+			Soit $f \in \mathcal{L}(\mathbb{R}^{m}, \mathbb{R}^{n})$. \bigskip \\
+			On représente par une matrice l'application linéaire de la base $\mathcal{B}$ vers la base $\mathcal{C}$, qu'on note
+			$$
+				\mathrm{Mat}_{\mathcal{B}, \mathcal{C}}(f) \in \mathscr{M}_{n, m}(\mathbb{R})
+			$$
+		}
+
+		Dans le cas des endomorhismes, pour $f \in \mathcal{L}(\mathbb{R}^{n})$ et $\mathcal{B}$ une base de $\mathbb{R}^{n}$, on notera
+		$$
+			\mathrm{Mat}_{\mathcal{B}}(f) := \mathrm{Mat}_{\mathcal{B}, \mathcal{B}}(f)
+		$$
+		Si on note $A = (a_{i, j}) := \mathrm{Mat}_{\mathcal{B}, \mathcal{C}}(f) \in \mathscr{M}_{n, m}(\mathbb{R})$, on a la représentation matricielle de $f$ entre les bases $\mathcal{B} := b_{1 \to m}$ et $\mathcal{C} := c_{1 \to n}$ qui est l'unique matrice satisfaisant
+		$$
+			\forall j \in [\![1, m]\!], f(b_{j}) = \sum_{i = 1}^{n} a_{i, j} c_{i}
+		$$
+	}
+
+	\subsection{Objets topologiques}{
+		\noindent Soient $n, m \in \mathbb{N}^{\star}$.
+
+		Sans autres précisions, nous supposerons que $\mathbb{R}^{n}$ hérite même de sa structure standard engendrée par le produit scalaire $\langle \cdot, \cdot \rangle_{n}$ ou simplement $\langle \cdot, \cdot \rangle$ définie par
+		$$
+			\langle \cdot, \cdot \rangle_{n} :
+			\begin{array}{rcl}
+				\mathbb{R}^{n} \times \mathbb{R}^{n} & \longrightarrow & \mathbb{R} \\
+				(x, y) & \longmapsto & \displaystyle \langle x, y \rangle := \sum_{i = 1}^{n} x_{i} y_{i}
+			\end{array}
+		$$
+
+		A partir de ne produit scalaire, il est possible d'introduire une norme, qu'on notera ici $\lVert \cdot \rVert_{2, n}$ ou simplement $\lVert \cdot \rVert_{2}$ définie par
+		$$
+			\lVert \cdot \rVert_{2, n} :
+				\begin{array}{rcl}
+				\mathbb{R}^{n} & \longrightarrow & \mathbb{R} \\
+				x & \longmapsto & \sqrt{\langle x, x \rangle}
+			\end{array}
+		$$
+
+		Nous pouvons définir une distance $d_{n}$ ou $d$ définie par
+		$$
+			d_{n} :
+			\begin{array}{rcl}
+				\mathbb{R}^{n} \times \mathbb{R}^{n} & \longrightarrow & \mathbb{R} \\
+				(x, y) & \longmapsto & \lVert x - y \rVert_{2}
+			\end{array}
+		$$
+
+		Et finalement, nous pouvons considérer la topologie \flqq{} standard \frqq{} de $\mathbb{R}^{n}$ engendrée par les boules ouvertes de $d$. On notera cette topologie $\mathcal{T}_{\mathbb{R}^{n}}$ ou $\mathcal{T}_{n}$. On remarque en particulier que
+
+		\begin{mathlist}
+			\item $(\mathbb{R}^{n}, \mathcal{T}_{n})$ est séparé (ou \textsc{Hausdorff}).
+			\item $(\mathbb{R}^{n}, \mathcal{T}_{n})$ est dénombrable au premier ordre.
+		\end{mathlist}
+
+		On définie à présent les notations pour les boules de cette topologie.
+
+		\mathblock{definition}{Boules de $\mathcal{T}_{n}$}{
+			Soit $x \in \mathbb{R}^{n}$. \\
+			Soit $r \in \mathbb{R}_{+}^{\star}$. \bigskip
+			On définie les ensembles suivants
+			\begin{mathlist}
+				\item $\mathrm{B}_{r}^{n}(x) := \{ y \in \mathbb{R}^{n} \ | \ d(x, y) < r \}$.
+				\item $\overline{\mathrm{B}}_{r}^{n}(x) := \{ y \in \mathbb{R}^{n} \ | \ d(x, y) \leq r \}$.
+				\item $\mathrm{B}^{n} := \mathrm{B}_{1}(0_{\mathbb{R}^{n}})$.
+				\item $\overline{\mathrm{B}}^{n} := \overline{\mathrm{B}}_{1}(0_{\mathbb{R}^{n}})$.
+			\end{mathlist}
+		}
+	}
+\end{document}
