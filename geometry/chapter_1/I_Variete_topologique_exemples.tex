@@ -142,186 +142,266 @@
 	}
 
 	\subsection{Exemples de variétés}{
-		\subsubsection{Variété globales}{
-			\mathblock{example}{$\mathbb{R}^{m}$ est une variété de dimension $m$}{
-				L'espace topologique $(\mathbb{R}^{m}, \mathcal{T}_{m})$ est une variété topologique de dimension $m$.
-			}
-
-			\mathblock{proof}{}{
-				\begin{mathlist}
-					\item Par $\mathcal{T}_{m}$, on a $\mathcal{R}^{m}$ qui est séparable car métrisable.
-					\item Par $\mathcal{T}_{m}$, on a $\mathcal{R}^{m}$ qui est dénombrable au deuxième ordre. \\
-						Pour cela, on remarque que l'ensemble suivant
-						$$
-							\{ \mathrm{B}_{q}(x), q \in \mathbb{Q}_{+}^{\star}, x \in \mathbb{Q}^{m} \}
-						$$
-						est dénombrable et est une base de $\mathcal{O}_{m}$.
-					\item Soit $p \in \mathbb{R}^{m}$. \\
-						On pose $U := \mathbb{R}^{m} \in \mathcal{O}_{m}$ qui est un ouvert. On a bien $p \in U$. \\
-						On pose $V := U$. \\
-						On pose $\varphi : U \longrightarrow V := \mathrm{id}_{U}$ qui est un homéomorphisme dans $\mathcal{T}_{m}$.
-				\end{mathlist}
-				D'où $\mathbb{R}^{m}$ qui est une variété de dimension $m$.
-			}
-
-			Cet exemple permet de montrer que fait que \flqq{} globalement euclidien $\implies$ localement euclidien \frqq{} et justifie ainsi l'emploi de cette terminologie.
-
-			\mathblock{example}{Le graphe d'une fonction continue}{
-				Soient $n, m \in \mathbb{N}^{\star}$. \\
-				Soit $\Omega \subset \mathbb{R}^{m}$ un ouvert. \\
-				Soit $f \in \mathscr{C}(\Omega, \mathbb{R}^{n})$ une application continue. \bigskip \\
-				Alors le graphe de $f$
-				$$
-					\Gamma(f) := \{ (x, y) \in \mathbb{R}^{m + n} \ | \ y = f(x) \}
-				$$
-				est une variété de dimension $m$.
-			}
-
-			\mathblock{proof}{}{
-				On remarque tout d'abord que $\Gamma(f) \subset \mathbb{R}^{m + n}$. \\
-				On considère dont $\mathcal{T}$ la topologie de $\mathbb{R}^{m + n}$ induite par $\Gamma(f)$.
-				\begin{mathlist}
-					\item On a $(\Gamma(f), \mathcal{T})$ qui est séparable car $\mathcal{T}_{m + n}$.
-					\item On a $(\Gamma(f), \mathcal{T})$ qui est dénombrable au deuxième ordre puisque $\mathcal{T}_{m + n}$ l'est.
-					\item Soit $(x, y) \in \Gamma(f)$. \\
-						On pose
-						$$
-							\varphi :
-							\begin{array}{rcl}
-								\Gamma(f) & \longrightarrow & \Omega \\
-								(x, y) & \longmapsto & x
-							\end{array}
-						$$
-						et
-						$$
-							\psi :
-							\begin{array}{rcl}
-								\Omega & \longrightarrow & \Gamma(f) \\
-								x & \longmapsto & (x, f(x))
-							\end{array}
-						$$
-						D'une part, $\varphi$ est bien définie par définition de $\Gamma(f)$, on a toujours pour $(x, y) \in \Gamma(f)$ le fait que $x \in \Omega$. \\
-						Soit $(x, y) \in \Gamma(f)$.
-						On a alors $y = f(x)$. \\
-						Ainsi
-						$$
-							\psi(\varphi(x, y)) = \psi(x) = (x, f(x)) = (x, y)
-						$$
-						Et pour $x \in \Omega$
-						$$
-							\varphi(\psi(x)) = \varphi((x, f(x))) = x
-						$$
-						Donc $\varphi : \Gamma(f) \longrightarrow \Omega$ est une bijection d'inverse $\psi$. \\
-						Montrons la continuité de $\varphi$. \\
-						On remarque pour cela que $\varphi = (\pi_{1})_{| \Gamma(f)}$ avec $\pi_{1}$ la projection canonique de la première composante
-						$$
-							\pi_{1} :
-							\begin{array}{rcl}
-								\mathbb{R}^{m} \times \mathbb{R}^{n} & \longrightarrow & \mathbb{R}^{m} \\
-								(x, y) & \longmapsto & y
-							\end{array}
-						$$
-						Par propriété sur la topologie produit, on a $\pi_{1}$ qui est continue. \\
-						Donc sa restriction à $\Gamma(f)$ l'est. \\
-						Donc $\varphi$ eset continue. \\
-						Montrons la continuité de $\psi$. \\
-						Puisques les espaces sont métrisables, on utilise la caractérisation séquentielle. \\
-						Soit $x \in \Omega$. \\
-						Soit $(x_{n}) \in \Omega^{\mathbb{N}}$ telle que $x_{n} \underset{n \to +\infty}{\longrightarrow} n$. \\
-						Alors par continuité de $f$
-						$$
-							\begin{aligned}
-								\psi(x_{n}) & = (x_{n}, f(x_{n})) \\
-								& \underset{n \to +\infty}{\longrightarrow} (x, f(x)) = \psi(x)
-							\end{aligned}
-						$$
-						Et la continuité de $\psi$. \\
-						Ainsi $\varphi : \Gamma(f) \longrightarrow \Omega \subset \mathbb{R}^{m}$ décrit un homéomorphisme entre deux ouverts.
-				\end{mathlist}
-				D'où $\Gamma(f)$ qui est une variété de dimension $m$.
-			}
-
-			A nouveau, cette variété est globale.
+		\mathblock{example}{$\mathbb{R}^{m}$ est une variété de dimension $m$}{
+			L'espace topologique $(\mathbb{R}^{m}, \mathcal{T}_{m})$ est une variété topologique de dimension $m$.
 		}
 
-		\subsection{Exemple avec le plan projectif}{
-			\noindent Soit $n \in \mathbb{N}^{\star}$.
+		\mathblock{proof}{}{
+			\begin{mathlist}
+				\item Par $\mathcal{T}_{m}$, on a $\mathcal{R}^{m}$ qui est séparable car métrisable.
+				\item Par $\mathcal{T}_{m}$, on a $\mathcal{R}^{m}$ qui est dénombrable au deuxième ordre. \\
+					Pour cela, on remarque que l'ensemble suivant
+					$$
+						\{ \mathrm{B}_{q}(x), q \in \mathbb{Q}_{+}^{\star}, x \in \mathbb{Q}^{m} \}
+					$$
+					est dénombrable et est une base de $\mathcal{O}_{m}$.
+				\item Soit $p \in \mathbb{R}^{m}$. \\
+					On pose $U := \mathbb{R}^{m} \in \mathcal{O}_{m}$ qui est un ouvert. On a bien $p \in U$. \\
+					On pose $V := U$. \\
+					On pose $\varphi : U \longrightarrow V := \mathrm{id}_{U}$ qui est un homéomorphisme dans $\mathcal{T}_{m}$.
+			\end{mathlist}
+			D'où $\mathbb{R}^{m}$ qui est une variété de dimension $m$.
+		}
 
-			\vspace{1em}
+		Cet exemple permet de montrer que fait que \flqq{} globalement euclidien $\implies$ localement euclidien \frqq{} et justifie ainsi l'emploi de cette terminologie.
 
-			On étudie dans cette section le plan projectif réel et on montre que c'est une variété topologique de dimension $m$. Avant cela, on prend le temps de définir le plan projectif réel.
-
-			\mathblock{lemma}{Relation d'homogénéité}{
-				Soit la relation binaire $\sim$ définie sur $\mathbb{R}^{n + 1} \setminus \{ 0_{\mathbb{R}^{n+1}} \}$ définie pour tout $x, y \in \mathbb{R}^{n + 1} \setminus \{ 0_{\mathbb{R}^{n+1}} \}$ par
-				$$
-					x \sim y \iff \exists \lambda \in \mathbb{R}^{\star}, y = \lambda x
-				$$
-				Alors $\sim$ est une relation d'équivalence sur $\mathbb{R}^{n+1} \setminus \{ 0_{\mathbb{R}^{n+1}} \}$.
-			}
-
-			\mathblock{proof}{}{
-				\begin{mathlist}
-					\item \textsc{Réflexivité} : Soit $x \in \mathbb{R}^{n + 1} \setminus \{ 0_{\mathbb{R}^{n+1}} \}$. \\
-						Alors on pose $\lambda = 1 \in \mathbb{R}^{\star}$. On a bien $x = \lambda x$ et $x \sim x$.
-					\item \textsc{Symétrie} : Soient $x, y \mathbb{R}^{n + 1} \setminus \{ 0_{\mathbb{R}^{n+1}} \}$ tels que $x \sim y$. \\
-						Soit alors $\lambda \in \mathbb{R}^{\star}$ tel que $y = \lambda x$. \\
-						Donc $x = \lambda^{-1} y$ avec $\lambda^{-1} \in \mathbb{R}^{\star}$. \\
-						D'où $y \sim x$.
-					\item \textsc{Transitivité} : Soient $x, y, z \in \mathbb{R}^{n + 1} \setminus \{ 0_{\mathbb{R}^{n+1}} \}$ tels que $x \sim y$ et $y \sim z$. \\
-						Soient alors $\lambda, \mu \in \mathbb{R}^{\star}$ tels que $y = \lambda x$ et $z = \mu y$. \\
-						Ainsi $z = \mu \lambda x$ avec $\mu \lambda \in \mathbb{R}^{\star}$. \\
-						D'où $x \sim z$.
-				\end{mathlist}
-			}
-
-			On définie à présent l'espace projectif réel en quotiantant l'espace euclidien de dimension $n+1$ sans le vecteur nul par cette relation d'équivalence.
-
-			\mathblock{definition}{L'espace projectif réel $\mathrm{P} \mathbb{R}^{n}$}{
-				On appelle \textit{espace projectif réel de dimension $n$} l'ensemble noté $\mathrm{P} \mathbb{R}^{n}$ définie par
-				$$
-					\begin{aligned}
-						\mathrm{P} \mathbb{R}^{n} & := \frac{\mathbb{R}^{n + 1} \setminus \{ 0_{\mathbb{R}^{n+1}} \}}{\sim} \\
-						& = \{ \mathrm{cl}_{\sim}(x), x \in \mathbb{R}^{n + 1} \setminus \{ 0_{\mathbb{R}^{n+1}} \} \}
-					\end{aligned}
-				$$
-			}
-
-			On note $\pi_{\sim}$ la surjection canonique liée à ce quotient.
+		\mathblock{example}{Le graphe d'une fonction continue}{
+			Soient $n, m \in \mathbb{N}^{\star}$. \\
+			Soit $\Omega \subset \mathbb{R}^{m}$ un ouvert. \\
+			Soit $f \in \mathscr{C}(\Omega, \mathbb{R}^{n})$ une application continue. \bigskip \\
+			Alors le graphe de $f$
 			$$
-				\pi_{\sim} :
-				\begin{array}{rcl}
-					\mathbb{R}^{n+1} \setminus \{ 0_{\mathbb{R}^{n+1}} \} & \longrightarrow & \mathrm{P} \mathbb{R}^{n} \\
-					x & \longmapsto & \mathrm{cl}_{\sim}(x)
-				\end{array}
+				\Gamma(f) := \{ (x, y) \in \mathbb{R}^{m + n} \ | \ y = f(x) \}
 			$$
-			On note $\mathcal{T}_{n+1}^{\star}$ la topologie $\mathcal{T}_{n+1}$ de $\mathbb{R}^{n+1}$ induite par $\mathbb{R}^{n+1} \setminus \{ 0_{\mathbb{R}^{n+1}} \}$. On note également $\mathcal{T} := \mathcal{T}_{n+1}^{\star} / \sim$ la topologie quotient par $\sim$. Par définition de la topologie quotient, on a $\pi_{\sim}$ qui est continue.
+			est une variété de dimension $m$.
+		}
 
-			\mathblock{proposition}{$\mathrm{P} \mathbb{R}^{n}$ est une variété de dimension $n$}{
-				On considère $\mathrm{P} \mathbb{R}^{n}$ muni de la topologie $\mathcal{T}$. \bigskip \\
-				Alors $\mathrm{P} \mathbb{R}^{n}$ est une variété de dimension $n$.
-			}
+		\mathblock{proof}{}{
+			On remarque tout d'abord que $\Gamma(f) \subset \mathbb{R}^{m + n}$. \\
+			On considère dont $\mathcal{T}$ la topologie de $\mathbb{R}^{m + n}$ induite par $\Gamma(f)$.
+			\begin{mathlist}
+				\item On a $(\Gamma(f), \mathcal{T})$ qui est séparable car $\mathcal{T}_{m + n}$.
+				\item On a $(\Gamma(f), \mathcal{T})$ qui est dénombrable au deuxième ordre car $\mathcal{T}_{m + n}$ l'est.
+				\item Soit $(x, y) \in \Gamma(f)$. \\
+					On pose
+					$$
+						\varphi :
+						\begin{array}{rcl}
+							\Gamma(f) & \longrightarrow & \Omega \\
+							(x, y) & \longmapsto & x
+						\end{array}
+					$$
+					et
+					$$
+						\psi :
+						\begin{array}{rcl}
+							\Omega & \longrightarrow & \Gamma(f) \\
+							x & \longmapsto & (x, f(x))
+						\end{array}
+					$$
+					D'une part, $\varphi$ est bien définie par définition de $\Gamma(f)$, on a toujours pour $(x, y) \in \Gamma(f)$ le fait que $x \in \Omega$. \\
+					Soit $(x, y) \in \Gamma(f)$.
+					On a alors $y = f(x)$. \\
+					Ainsi
+					$$
+						\psi(\varphi(x, y)) = \psi(x) = (x, f(x)) = (x, y)
+					$$
+					Et pour $x \in \Omega$
+					$$
+						\varphi(\psi(x)) = \varphi((x, f(x))) = x
+					$$
+					Donc $\varphi : \Gamma(f) \longrightarrow \Omega$ est une bijection d'inverse $\psi$. \\
+					Montrons la continuité de $\varphi$. \\
+					On remarque pour cela que $\varphi = (\pi_{1})_{| \Gamma(f)}$ avec $\pi_{1}$ la projection canonique de la première composante
+					$$
+						\pi_{1} :
+						\begin{array}{rcl}
+							\mathbb{R}^{m} \times \mathbb{R}^{n} & \longrightarrow & \mathbb{R}^{m} \\
+							(x, y) & \longmapsto & y
+						\end{array}
+					$$
+					Par propriété sur la topologie produit, on a $\pi_{1}$ qui est continue. \\
+					Donc sa restriction à $\Gamma(f)$ l'est. \\
+					Donc $\varphi$ eset continue. \\
+					Montrons la continuité de $\psi$. \\
+					Puisques les espaces sont métrisables, on utilise la caractérisation séquentielle. \\
+					Soit $x \in \Omega$. \\
+					Soit $(x_{n}) \in \Omega^{\mathbb{N}}$ telle que $x_{n} \underset{n \to +\infty}{\longrightarrow} n$. \\
+					Alors par continuité de $f$
+					$$
+						\begin{aligned}
+							\psi(x_{n}) & = (x_{n}, f(x_{n})) \\
+							& \underset{n \to +\infty}{\longrightarrow} (x, f(x)) = \psi(x)
+						\end{aligned}
+					$$
+					Et la continuité de $\psi$. \\
+					Ainsi $\varphi : \Gamma(f) \longrightarrow \Omega \subset \mathbb{R}^{m}$ décrit un homéomorphisme entre deux ouverts.
+			\end{mathlist}
+			D'où $\Gamma(f)$ qui est une variété de dimension $m$.
+		}
 
-			\mathblock{proof}{}{
-				Montrons d'une part que pour tout $\Omega \in \mathcal{O}_{n+1}^{\star}$,
-				$$
-					\pi_{\sim}(\Omega) \in \mathcal{O}
-				$$
-				\begin{mathlist}
-					\item Montrons la séparation. \\
-						Soient $a, b \in \mathrm{P} \mathbb{R}^{n}$. \\
-						Soient alors $x, y \in \mathbb{R}^{n+1} \setminus \{ 0_{\mathbb{R}^{n+1}} \}$ tels que
-						$$
-							\pi_{\sim}(x) = a, \quad \pi_{\sim}(y) = b
-						$$
-						Puisque $\mathcal{T}_{n+1}$ est séparé, on a également $\mathcal{T}_{n+1}^{\star}$ qui l'est. \\
-						Soient alors $\Omega_{x}, \Omega_{y} \in \mathcal{O}_{n+1}^{\star}$ tels que
-						\begin{itemize}
-							\item[$\bullet$] $x \in \Omega_{x}$.
-							\item[$\bullet$] $y \in \Omega_{y}$.
-							\item[$\bullet$] $\Omega_{x} \cap \Omega_{y} = \emptyset$.
-						\end{itemize}
-				\end{mathlist}
-			}
+		A nouveau, cette variété est globale.
+	}
+
+	\subsection{Exemple avec le plan projectif}{
+		\noindent Soit $n \in \mathbb{N}^{\star}$.
+
+		\vspace{1em}
+
+		On étudie dans cette section le plan projectif réel et on montre que c'est une variété topologique de dimension $n$. Avant cela, on prend le temps de le définir.
+
+		\mathblock{lemma}{Relation d'homogénéité}{
+			Soit la relation binaire $\sim$ définie sur $\mathbb{R}^{n + 1} \setminus \{ 0_{\mathbb{R}^{n+1}} \}$ définie pour tout $x, y \in \mathbb{R}^{n + 1} \setminus \{ 0_{\mathbb{R}^{n+1}} \}$ par
+			$$
+				x \sim y \iff \exists \lambda \in \mathbb{R}^{\star}, y = \lambda x
+			$$
+			Alors $\sim$ est une relation d'équivalence sur $\mathbb{R}^{n+1} \setminus \{ 0_{\mathbb{R}^{n+1}} \}$.
+		}
+
+		\mathblock{proof}{}{
+			\begin{mathlist}
+				\item \textsc{Réflexivité} : Soit $x \in \mathbb{R}^{n + 1} \setminus \{ 0_{\mathbb{R}^{n+1}} \}$. \\
+					Alors on pose $\lambda = 1 \in \mathbb{R}^{\star}$. On a bien $x = \lambda x$ et $x \sim x$.
+				\item \textsc{Symétrie} : Soient $x, y \mathbb{R}^{n + 1} \setminus \{ 0_{\mathbb{R}^{n+1}} \}$ tels que $x \sim y$. \\
+					Soit alors $\lambda \in \mathbb{R}^{\star}$ tel que $y = \lambda x$. \\
+					Donc $x = \lambda^{-1} y$ avec $\lambda^{-1} \in \mathbb{R}^{\star}$. \\
+					D'où $y \sim x$.
+				\item \textsc{Transitivité} : Soient $x, y, z \in \mathbb{R}^{n + 1} \setminus \{ 0_{\mathbb{R}^{n+1}} \}$ tels que $x \sim y$ et $y \sim z$. \\
+					Soient alors $\lambda, \mu \in \mathbb{R}^{\star}$ tels que $y = \lambda x$ et $z = \mu y$. \\
+					Ainsi $z = \mu \lambda x$ avec $\mu \lambda \in \mathbb{R}^{\star}$. \\
+					D'où $x \sim z$.
+			\end{mathlist}
+		}
+
+		On définie à présent l'espace projectif réel en quotiantant l'espace euclidien de dimension $n+1$ sans le vecteur nul par cette relation d'équivalence.
+
+		\mathblock{definition}{L'espace projectif réel $\mathrm{P} \mathbb{R}^{n}$}{
+			On appelle \textit{espace projectif réel de dimension $n$} l'ensemble noté $\mathrm{P} \mathbb{R}^{n}$ définie par
+			$$
+				\begin{aligned}
+					\mathrm{P} \mathbb{R}^{n} & := \frac{\mathbb{R}^{n + 1} \setminus \{ 0_{\mathbb{R}^{n+1}} \}}{\sim} \\
+					& = \{ \mathrm{cl}_{\sim}(x), x \in \mathbb{R}^{n + 1} \setminus \{ 0_{\mathbb{R}^{n+1}} \} \}
+				\end{aligned}
+			$$
+		}
+
+		On note $\pi_{\sim}$ la surjection canonique liée à ce quotient.
+		$$
+			\pi_{\sim} :
+			\begin{array}{rcl}
+				\mathbb{R}^{n+1} \setminus \{ 0_{\mathbb{R}^{n+1}} \} & \longrightarrow & \mathrm{P} \mathbb{R}^{n} \\
+				x & \longmapsto & \mathrm{cl}_{\sim}(x)
+			\end{array}
+		$$
+
+		On peut donc représenter le plan projectif comme l'ensemble des droites de $\mathbb{R}^{n+1}$ passant par l'origine.
+
+		\begin{figure}[htbp]
+			\centering
+				\begin{tikzpicture}[> = {Triangle}]
+					\tikzset{
+						every node/.style={
+							fill=background,
+							inner sep=0.1em,
+							outer sep=0.5\pgflinewidth + 0.2333em
+						}
+					}
+
+					\draw[step=0.75, color=gray!75!background, thin] (-4, -2.5) grid (4, 2.5);
+
+					\draw[->] (0, 0) -- (1.5, 0) node[above right] {$e_{1}$};
+					\draw[->] (0, 0) -- (0, 1.5) node[above right] {$e_{2}$};
+
+					\begin{scope}
+						\clip (-4, -2.5) rectangle (4, 2.5);
+						\draw[domain=-4:4, smooth, variable=\x, blue] plot ({\x}, {0.4 * \x});
+						\draw[domain=-4:4, smooth, variable=\x, magenta] plot ({\x}, {-1.6 * \x});
+					\end{scope}
+
+					% TEXT
+
+					\draw (-3.5, 2) node {$\mathbb{R}^{2}$};
+
+					\draw (2, 0.8) node[text=blue] {$\bullet$};
+		\draw (2, 0.8) node[above left, text=blue] {$x$};
+
+					\draw (-2, -0.8) node[below right, text=blue] {$\pi_{\sim}(x)$};
+
+					\draw (-1, 1.6) node[text=magenta] {$\bullet$};
+					\draw (-1, 1.6) node[below left, text=magenta] {$y$};
+
+					\draw (0.75, -1.2) node[above right, text=magenta] {$\pi_{\sim}(y)$};
+
+					\draw (0, 0) node {$\bullet$};
+					\draw (0, 0) node[above left] {$0_{\mathbb{R}^{2}}$};
+
+				\end{tikzpicture}
+			\caption{Représentation de $\mathrm{P} \mathbb{R}^{1}$.}
+		\end{figure}
+
+		On note $\mathcal{T}_{n+1}^{\star}$ la topologie $\mathcal{T}_{n+1}$ de $\mathbb{R}^{n+1}$ induite par $\mathbb{R}^{n+1} \setminus \{ 0_{\mathbb{R}^{n+1}} \}$. On note également $\mathcal{T} := \mathcal{T}_{n+1}^{\star} / \sim$ la topologie quotient par $\sim$. Par définition de la topologie quotient, on a $\pi_{\sim}$ qui est continue.
+
+		\mathblock{proposition}{$\mathrm{P} \mathbb{R}^{n}$ est une variété de dimension $n$}{
+			On considère $\mathrm{P} \mathbb{R}^{n}$ muni de la topologie $\mathcal{T}$. \bigskip \\
+			Alors $\mathrm{P} \mathbb{R}^{n}$ est une variété de dimension $n$.
+		}
+
+		\mathblock{proof}{}{
+			Montrons d'une part que pour tout $\Omega^{\star} \in \mathcal{O}_{n+1}^{\star}$,
+			$$
+				\pi_{\sim}(\Omega^{\star}) \in \mathcal{O}
+			$$
+			Pour cela, on montre que
+			$$
+				\pi_{\sim}^{-1}(\pi_{\sim}(\Omega^{\star})) = \bigcup_{\lambda \neq 0} \lambda \Omega^{\star}
+			$$
+			Soit $x \in \pi_{\sim}^{-1}(\pi_{\sim}(\Omega^{\star}))$. \\
+			Alors $\pi_{\sim}(x) \in \pi_{\sim}(\Omega^{\star})$. \\
+			Soit alors $y \in \Omega^{\star}$ tel que $\pi_{\sim}(x) = \pi_{\sim}(y)$. \\
+			Soit alors $\lambda \in \mathbb{R}^{\star}$ tel que $x = \lambda y$. \\
+			Donc $x \in \lambda \Omega^{\star}$. D'où
+			$$
+				x \in \bigcup_{\lambda \neq 0} \lambda \Omega^{\star}
+			$$
+			Et donc l'inclusion
+			$$
+				\pi_{\sim}^{-1}(\pi_{\sim}(\Omega^{\star})) \subset \bigcup_{\lambda \neq 0} \lambda \Omega^{\star}
+			$$
+			Inversement, soit
+			$$
+				x \in \bigcup_{\lambda \neq 0} \lambda \Omega^{\star}
+			$$
+			Soit alors $\lambda \in \mathbb{R}^{\star}$ tel que $x \in \lambda \Omega^{\star}$. \\
+			Soit alors $y \in \Omega^{\star}$ tel que $x = \lambda y$. \\
+			Alors $\pi_{\sim}(x) = \pi_{\sim}(y) \in \pi_{\sim}(\Omega^{\star})$. \\
+			D'où
+			$$
+				x \in \pi_{\sim}^{-1}(\pi_{\sim}(\Omega^{\star}))
+			$$
+			et l'inclusion réciproque
+			$$
+				\bigcup_{\lambda \neq 0} \lambda \Omega^{\star} \subset \pi_{\sim}^{-1}(\pi_{\sim}(\Omega^{\star}))
+			$$
+			Par définition de la topologie quotient, on obtient ainsi le fait que
+			$$
+				\pi_{\sim}(\Omega^{\star}) \in \mathcal{O}
+			$$
+			On montre à présent les trois points de la définition de variété topologique.
+			\begin{mathlist}
+				\item Montrons la séparation. \\
+					Soient $a, b \in \mathrm{P} \mathbb{R}^{n}$. \\
+					Soient alors $x, y \in \mathbb{R}^{n+1} \setminus \{ 0_{\mathbb{R}^{n+1}} \}$ tels que
+					$$
+						\pi_{\sim}(x) = a, \quad \pi_{\sim}(y) = b
+					$$
+					Puisque $\mathcal{T}_{n+1}$ est séparé, on a également $\mathcal{T}_{n+1}^{\star}$ qui l'est. \\
+					Soient alors $\Omega_{x}^{\star}, \Omega_{y}^{\star} \in \mathcal{O}_{n+1}^{\star}$ tels que
+					\begin{itemize}
+						\item[$\bullet$] $x \in \Omega_{x}^{\star}$.
+						\item[$\bullet$] $y \in \Omega_{y}^{\star}$.
+						\item[$\bullet$] $\Omega_{x}^{\star} \cap \Omega_{y}^{\star} = \emptyset$.
+					\end{itemize}
+			\end{mathlist}
 		}
 	}
 \end{document}
