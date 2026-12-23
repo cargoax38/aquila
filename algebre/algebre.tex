@@ -1,0 +1,272 @@
+\documentclass{book}
+
+\usepackage{../themes/dark_theme}
+
+\begin{document}
+	
+	\pagenumbering{Roman}
+    \begin{titlepage}
+        %\tikz[remember picture,overlay] \node[opacity=0.5,inner sep=0pt] at (current page.center){\includegraphics[width=\paperwidth,height=\paperheight]{"arriere_plan.png"}};
+
+        \vspace*{9em}{\centering\Huge Algèbre\par}
+        \vspace{2em}
+        {\hfill\itshape Enzo S. Sanfilippo}
+
+        \clearpage
+	    \vspace*{\fill}
+    \end{titlepage}
+
+    \newpage
+    \pagenumbering{roman}
+
+    {
+		\hypersetup{linkcolor=magenta}
+		\tableofcontents
+	}
+
+    \newpage
+	\pagenumbering{arabic}
+
+	\chapter{Algèbre}{
+		\newpage
+
+		\section{Théorèmes de \texorpdfstring{\textsc{Sylow}}{Sylow}}{
+			\noindent Soit $p \in \mathbb{P}$. \\
+			\noindent Soit $n \in \mathbb{N}$. \\
+			\noindent Soit $k \in \mathbb{N}^{\star}$ tel que $p \wedge k = 1$. \\
+			\noindent Soit $G$ un groupe fini d'ordre $p^{n} \times k$.
+
+			\mathblock{theorem}{\textsc{Sylow} $1$}{
+				Alors $G$ possède un sous-groupe $S$ tel que $|S| = p^{n}$.
+			}
+
+			Un tel sous-groupe est appelé $p$-sous-groupe de \textsc{Sylow}.
+
+			\mathblock{definition}{Ensemble des $p$-sous-groupes de \textsc{Sylow}}{
+				\begin{mathlist}
+					\item On notera
+						$$
+							\mathrm{Syl}_{p}(G)
+						$$
+						l'ensemble des $p$-sous-groupes de \textsc{Sylow} de $G$.
+					\item On notera
+						$$
+							n_{p} := \mathrm{Card} \ \mathrm{Syl}_{p}(G)
+						$$
+				\end{mathlist}
+			}
+
+			\mathblock{theorem}{\textsc{Sylow} $2$}{
+				Soit $P \leqslant G$ un $p$-sous-groupe de $G$ ($p \ | \ |P|$). \\
+				Soit $S \in \mathrm{Syl}_{p}(G)$ un $p$-sous-groupe de \textsc{Sylow}. \bigskip \\
+				Alors pour tout $g \in G$,
+				$$
+					P^{g} \subset S
+				$$
+			}
+
+			\mathblock{corollary}{Lien entres les $p$-sous-groupes de \textsc{Sylow}}{
+				Soient $S, T \in \mathrm{Syl}_{p}(G)$. \bigskip \\
+				Alors il existe $g \in G$ tel que
+				$$
+					S^{g} = T
+				$$
+			}
+
+			\mathblock{theorem}{\textsc{Sylow} $3$}{
+				On a
+				$$
+					n_{p} \ | \ k
+				$$
+			}
+
+			\mathblock{theorem}{\textsc{Sylow} $4$}{
+				On a
+				$$
+					n_{p} \equiv 1[p]
+				$$
+			}
+		}
+		\section{Produit de groupes}{
+			\noindent Soit $G$ un groupe quelconque.
+
+			\mathblock{lemma}{Critère pour multiplier des groupes}{
+				Soient $A, B \leqslant G$ deux sous-groupes distingués. \bigskip \\
+				Alors
+				$$
+					AB \leqslant G \iff AB = BA
+				$$
+			}
+
+			On rappelle que
+			$$
+				AB := \{ a \times b, a \in A, b \in B \}
+			$$
+
+			\mathblock{corollary}{Critère plus faible}{
+				Soit $A \triangleleft G$. \\
+				Soit $B \leqslant G$. \bigskip \\
+				Alors
+				$$
+					AB \leqslant G
+				$$
+			}
+
+			\mathblock{theorem}{\textsc{Frottini}}{
+				Soit $N \triangleleft G$ fini. \\
+				Soient $p \in \mathbb{P}, k \in \mathbb{N}^{\star}$ et $n \in \mathbb{N}^{\star}$ tels que $|N| = p^{n} k$ avec $p \wedge k = 1$. \\
+				Soit $S \in \mathrm{Syl}_{p}(N)$. \bigskip \\
+				Alors
+				$$
+					G = N N_{G}(S)
+				$$
+			}
+		}
+
+		\section{Série de sous-groupes}{
+			\noindent Soit $G$ un groupe fini.
+
+			\mathblock{definition}{Classe conjuguée de $G$}{
+				Soit $x \in G$. \bigskip \\
+				La \textit{classe conjugué} de $x$ dans $G$ correspond à l'ensemble
+				$$
+					\{ y \in G \ | \ \exists g \in G, y = g x g^{-1} \}
+				$$
+			}
+
+			\mathblock{proposition}{Les classes conjuguées}{
+				Si $G$ est un $p$-groupe, alors ses classes conjuguées sont les orbites d'une certaine action de groupe.
+			}
+
+			\mathblock{definition}{Sous-groupe caractéristique}{
+				Soit $K \leqslant G$ un sous-groupe. \bigskip \\
+				On dit que $K$ est caractéristique lorsque
+				$$
+					\forall \alpha \in \mathrm{Aut}(G), \alpha(K) \subset K
+				$$
+				On notera
+				$$
+					K \leqslant_{\text{cara}} G
+				$$
+			}
+
+			On remarque directement que $\alpha(K) = K$ puisque la propriété doit également être vérifiée pour $\alpha^{-1}$.
+
+			\mathblock{proposition}{Sous-groupe caractéristique et normalité}{
+				Soit $K \leqslant_{\text{cara}} G$. \bigskip \\
+				Alors
+				$$
+					K \triangleleft G
+				$$
+			}
+
+			\mathblock{proposition}{Transitivité de la $\leqslant_{\text{cara}}$}{
+				Soit $K \leqslant_{\text{cara}} G$. \\
+				Soit $H \leqslant_{\text{cara}} K$. \bigskip \\
+				Alors
+				$$
+					H \leqslant_{\text{cara}} G
+				$$
+			}
+
+			\mathblock{proposition}{Transport de la normalité}{
+				Soit $K \triangleleft G$. \\
+				Soit $H \leqslant_{\text{cara}} K$. \bigskip \\
+				Alors
+				$$
+					H \triangleleft G
+				$$
+			}
+
+			En règle général, on n'a pas la transitivité de la normalité. Autrement dit, si $K \triangleleft G$ et $H \triangleleft K$, il n'est en général pas vrai que $H \triangleleft G$.
+
+			\mathblock{definition}{Chaîne de sous-groupes}{
+				Soit $n \in \mathbb{N}^{\star}$. \\
+				Soit $(H_{i})_{i \in I}$ une famille de sous-groupes de $G$. \bigskip \\
+				On dit que $(H_{i})_{0 \leq i \leq n}$ est une \textit{chaîne de sous-groupes} lorsque
+				$$
+					\forall i \in [\![0, n-1]\!], H_{i} \leqslant H_{i + 1}
+				$$
+			}
+
+			\mathblock{definition}{Série de sous-groupes}{
+				Soit $n \in \mathbb{N}^{\star}$. \\
+				Soit $(H_{i})_{i \in I}$ une famille de sous-groupes de $G$. \bigskip \\
+				On dit que $(H_{i})_{0 \leq i \leq n}$ est une \textit{série de sous-groupes} lorsque
+				\begin{mathlist}
+					\item $(H_{i})_{0 \leq i \leq n}$ est une chaîne de sous-groupes.
+					\item $H_{0} = \{ e \}$.
+					\item $H_{n} = G$.
+				\end{mathlist}
+			}
+
+			\mathblock{definition}{Série normale / sous-normale}{
+				Soit $n \in \mathbb{N}^{\star}$. \\
+				Soit $(H_{i})_{i \in I}$ une famille de sous-groupes de $G$. \bigskip \\
+				On dit que
+				\begin{mathlist}
+					\item $(H_{i})_{0 \leq i \leq n}$ est une \textit{série normale} lorsque
+						$$
+							\forall i \in [\![0, n]\!], H_{i} \triangleleft G
+						$$
+					\item $(H_{i})_{0 \leq i \leq n}$ est une \textit{série sous-normale} lorsque
+						$$
+							\forall i \in [\![0, n-1]\!], H_{i} \triangleleft H_{i+1}
+						$$
+				\end{mathlist}
+			}
+
+			\mathblock{definition}{Série centrale}{
+				Soit $n \in \mathbb{N}^{\star}$. \\
+				Soit $(H_{i})_{0 \leq i \leq n}$ une série normale de $G$. \bigskip \\
+				On dit que la série $(H_{i})_{0 \leq i \leq n}$ est une \textit{série centrale} si pour tout $i \in [\![0, n-1]\!]$.
+				$$
+					\frac{H_{i+1}}{H_{i}} \leqslant \mathcal{Z} \! \left( \frac{G}{H_{i}} \right)
+				$$
+			}
+
+			\mathblock{definition}{Groupe nilpotent}{
+				On dit que $G$ est un \textit{groupe nilpotent} s'il possède une série centrale.
+			}
+
+			\mathblock{theorem}{Caractérisation des groupes nilpotents}{
+				Les attertions suivantes sont équivalentes
+				\begin{mathlist}
+					\item $G$ est nilpotent.
+					\item Pour tout $N \triangleleft G$, on a
+						$$
+							\mathcal{Z} \! \left( \frac{G}{N} \right) \neq \{N\}
+						$$
+					\item $G$ possède la série \flqq{} \textit{upper-central} \frqq{}
+				\end{mathlist}
+			}
+
+			\mathblock{corollary}{
+				Les $p$-groupes sont nilpotents.
+			}
+
+			\mathblock{theorem}{Majoration des séries centrales}{
+				Soit $(Z_{i})_{0 \leq i \leq n}$ la série \flqq{} \textit{upper-central} \frqq{}. \\
+				Soit $(N_{i})_{0 \leq j \leq m}$ une série centrale de $G$. \bigskip \\
+				Alors
+				$$
+					\forall k \in [\![0, \min \{m, n\}]\!], N_{k} \subset Z_{k}
+				$$
+			}
+
+			\mathblock{definition}{Classe de nilpotence}{
+				Supposons $G$ nilpotent. \bigskip \\
+				On appelle \textit{classe de nilpotence} de $G$ la taille de sa série \flqq{} upper-central \frqq{}.
+			}
+
+			\mathblock{theorem}{Stricte croissance des $\mathrm{N}_{G}(H)$}{
+				Supposons $G$ nilpotent. \\
+				Soit $H < G$. \bigskip \\
+				Alors
+				$$
+					H < \mathrm{N}_{G}(H)
+				$$
+			}
+		}
+	}
+\end{document}
