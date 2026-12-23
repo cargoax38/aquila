@@ -1,0 +1,52 @@
+\documentclass{book}
+
+\usepackage{../../themes/dark_theme}
+
+\begin{document}
+	
+	\pagenumbering{Roman}
+    \begin{titlepage}
+        %\tikz[remember picture,overlay] \node[opacity=0.5,inner sep=0pt] at (current page.center){\includegraphics[width=\paperwidth,height=\paperheight]{"arriere_plan.png"}};
+
+        \vspace*{9em}{\centering\Huge Géométrie\par}
+        \vspace{2em}
+        {\hfill\itshape Enzo S. Sanfilippo}
+
+        \clearpage
+	    \vspace*{\fill}
+    \end{titlepage}
+
+    \newpage
+    \pagenumbering{roman}
+
+    {
+		\hypersetup{linkcolor=magenta}
+		\tableofcontents
+	}
+
+    \newpage
+	\pagenumbering{arabic}
+
+	\chapter{Algèbre multi-linéaire}{
+        \newpage
+
+		\etocsetnexttocdepth{3}
+		\localtableofcontents
+		
+		\section{Prérequis}{
+			\subfile{I_Prerequis.tex}
+		}
+
+		\section{Produit tensoriel}{
+			\subfile{II_Algebre_tensorielle.tex}
+		}
+
+		\section{Produit extérieur}{
+			\subfile{III_Produit_exterieur.tex}
+		}
+
+		\section{Espace dual}{
+			\subfile{IV_Espace_dual.tex}
+		}
+	}
+\end{document}

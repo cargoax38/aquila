@@ -1,6 +1,8 @@
 \documentclass[../geometrie.tex]{subfiles}
 
 \begin{document}
+	Dans cette partie, on ne s'intéressera qu'aux espaces produits tensoriels que décrit la notation avec $\otimes$. Ainsi, les deux ensembles que nous définirons dans la première partie sont liés à un espace produit tensoriel précis. Mais il faut toujours garder en tête qu'il est possible de définir de tels espaces avec les autres produit tensoriels. Les résultats seront similaires modulo un isomorphisme.
+
 	\subsection{Espace des \texorpdfstring{$m$-vecteurs}{m-vecteurs}}{
 		\noindent Soit $m \in \mathbb{N}$. \\
 		\noindent Soit $V$ un $\mathbb{R}$-espace vectoriel.
@@ -15,14 +17,61 @@
 			$$
 		}
 
-		Cet ensemble correspond au $\mathbb{R}$-sous-espace de $\bigotimes_{m} V$ engendré par les $m$-tenseurs simples qui possèdent au moins deux composantes identiques.
+		Cet ensemble correspond au $\mathbb{R}$-sous-espace de $\otimes_{m} V$ engendré par les $m$-tenseurs simples qui possèdent au moins deux composantes identiques. Avant de continuer, on prend le temps de caractériser cet ensemble dans le cas où $m = 1$.
+
+		\mathblock{proposition}{Espace $\mathcal{U}_{1} V$}{
+			On a
+			$$
+				\mathcal{U}_{1} V = \{ 0_{V} \}
+			$$
+		}
+
+		\mathblock{proof}{}{
+			Par définition,
+			$$
+				\mathcal{U}_{1} V := \mathrm{Vect}(\mu_{1}(v_{1}), v_{1} \in V, \exists i < j \in [\![1, 1]\!], v_{i} = v_{j})
+			$$
+			Puisque la condition \flqq{} $\exists i < j \in [\![1, 1]\!]$ \frqq{} n'est jamais vérifiée, on a alors
+			$$
+				\mathcal{U}_{1} V = \mathrm{Vect}(\emptyset) = \{ 0_{V} \}
+			$$
+		}
+
+		On définie à présent $\wedge_{m} V$.
 
 		\mathblock{definition}{Espace des $m$-vecteurs $\wedge_{m} V$}{
 			On appelle \textit{espace produit extérieur d'ordre $m$} ou ($m$-fold extension product) l'ensemble noté $\wedge_{m} V$ et définie par
 			$$
-				\wedge_{m} V := \frac{\bigotimes_{m} V}{\mathcal{U}_{m} V}
+				\wedge_{m} V := \frac{\otimes_{m} V}{\mathcal{U}_{m} V}
 			$$
 		}
+
+		A nouveau, on prend le temps de caractériser $\wedge_{1} V$.
+
+		\mathblock{proposition}{Espace $\wedge_{1} V$}{
+			En fonction de $\mu_{1}$, ll existe un unique isomorphisme \flqq{} canonique \frqq{} entre $\wedge_{1} V$ et $V$.
+		}
+
+		\mathblock{proof}{}{
+			Par définition, on a
+			$$
+				\wedge_{1} V := \frac{\otimes_{1} V}{\mathcal{U}_{1} V}
+			$$
+			Par la caractérisation de $\mathcal{U}_{1} V$, on a
+			$$
+				\wedge_{1} V = \frac{\otimes_{1} V}{\{ 0_{V} \}}
+			$$
+			Or dans cette configuration, on a $\pi_{1} \in \mathcal{L}(\otimes_{1}, \wedge_{1} V)$ la surjection canonique qui est également injective. En effet, pour $a \in \mathrm{Ker} \ \pi_{1}$, on a $\pi_{1}(a) = 0_{\wedge_{1}}$. \\
+			Donc $a \in \{ 0_{V} \}$. \\
+			Donc $a = 0_{V}$. \\
+			On avait également montré que $\mu_{1} \in \mathcal{L}(V, \otimes_{1} V)$ est un isomorphisme. \\
+			Donc $\pi_{1} \circ \mu_{1}$ définie bien un isomorphisme entre $V$ et $\wedge_{1} V$.
+		}
+
+		Cette identification canonique à $\mu_{1}$ près nous permettra d'identifier un vecteur $v$ avec $\pi_{1}(\mu_{1}(v))$
+		$$
+			v \overset{\mathrm{id.}}{=} \pi_{1}(\mu_{1}(v))
+		$$
 
 		\mathblock{definition}{$m$-vecteur}{
 			On appelle \textit{$m$-vecteur} tout élément de $\wedge_{m} V$.
@@ -33,13 +82,13 @@
 			$$
 				\pi_{m} :
 				\begin{array}{rcl}
-					\bigotimes_{m} V & \longrightarrow & \wedge_{m} V \\
+					\otimes_{m} V & \longrightarrow & \wedge_{m} V \\
 					a & \longmapsto & a + \mathcal{U}_{m} V
 				\end{array}
 			$$
 		}
 
-		Par construction, il possible de projeter une base $\bigotimes_{m} V$ par $\pi_{m}$ pour obtenir par la surjection canonique une famille génératrice de $\wedge_{m} V$.
+		Par construction, il possible de projeter une base $\otimes_{m} V$ par $\pi_{m}$ pour obtenir par la surjection canonique une famille génératrice de $\wedge_{m} V$.
 
 		\mathblock{proposition}{Famille génératrice de $\wedge_{m} V$}{
 			Soit $\mathcal{B}$ une base de $V$. \bigskip \\
@@ -51,12 +100,41 @@
 
 		Les tels $m$-tenseurs simples $b_{1} \otimes \cdots \otimes b_{m}$ formant une base de $\otimes_{m} V$.
 
+		\mathblock{proof}{}{
+			On notera $W := \mathrm{Vect}(\{ \pi_{m}(b_{1} \otimes \cdots \otimes b_{m}), \forall (b_{1}, \cdots, b_{m}) \in \mathcal{B}^{m} \}). \\
+$
+			Pour montrer que cette famille génère bien $\wedge_{m} V$, nous allons utiliser le fait que
+			$$
+				\otimes_{m} V = \mathrm{Vect}(\mathrm{Im} \ \mu_{m})
+			$$
+			Et utiliser la surjection canonique $\pi_{m}$ de $\wedge_{m} V$. \\
+			Soit $\xi \in \wedge_{m} V$. \\
+			Soit alors $a \in \otimes_{m} V$ tel que $\xi = \pi_{m}(a)$. \\
+			Soit alors $(\lambda_{(b_{1}, \cdots, b_{m})}) \in \mathbb{R}^{\mathcal{B}^{m}}$ presque nulle telle que
+			$$
+				a = \sum_{(b_{1}, \cdots, b_{m}) \in \mathcal{B}^{m}} \lambda_{(b_{1}, \cdots, b_{m})} \times b_{1} \otimes \cdots \otimes b_{m}
+			$$
+			La somme étant finie, on obtient par linéarité de $\pi_{m}$
+			$$
+				\xi = \pi_{m}(a) = \sum_{(b_{1}, \cdots, b_{m}) \in \mathcal{B}^{m}} \lambda_{(b_{1}, \cdots, b_{m})} \times \pi_{m}(b_{1} \otimes \cdots \otimes b_{m})
+			$$
+			D'où $\xi \in W$ et l'inclusion $\wedge_{m} V \subset W$. \\
+			Inversement, on remarque que $\forall (b_{1}, \cdots, b_{m}) \in \mathcal{B}^{m}$, on a
+			$$
+				\pi_{m}(b_{1} \otimes \cdots \otimes b_{m}) \in \wedge_{m} V
+			$$
+			D'où $W \subset \wedge_{m} V$ et l'égalité.
+		}
+
 		La question qu'on se pose à présent est de savoir si comme pour le produit tensoriel entre $m$-tenseurs $\otimes$, il est possible de définir un \flqq{} produit extérieur \frqq{} entre des $m$-vecteurs.
 	}
 
 	\subsection{Produit extérieur}{
 		\noindent Soient $h, k, \ell \in \mathbb{N}$. \\
-		\noindent Soit $V$ un $\mathbb{R}$-espace vectoriel. \\
+		\noindent Soit $V$ un $\mathbb{R}$-espace vectoriel.
+
+		\vspace{1em}
+
 		En exploitant les propriétés de $\pi_{m}$, nous construisons un \flqq{} produit extérieur \frqq{}
 
 		\mathblock{theorem}{Application bilinéaire $\wedge_{k, h}$}{
@@ -75,7 +153,7 @@
 		% https://q.uiver.app/#q=WzAsNCxbMCwwLCJcXGJpZ290aW1lc197a30gViBcXHRpbWVzIFxcYmlnb3RpbWVzX3tofSBWIl0sWzAsMiwiXFx3ZWRnZV97a30gViBcXHRpbWVzIFxcd2VkZ2Vfe2h9IFYiXSxbMiwwLCJcXGJpZ290aW1lc197ayArIGh9IFYiXSxbMiwyLCJcXHdlZGdlX3trICsgaH0gViJdLFswLDEsIlxccGlfe2h9Il0sWzAsMiwiXFxvdGltZXNfe2ssIGh9IiwyXSxbMSwzLCJcXHdlZGdlX3trLCBofSJdLFsyLDMsIlxccGlfe2sgKyBofSJdXQ==
 		$$
 			\begin{tikzcd}
-				{\bigotimes_{k} V \times \bigotimes_{h} V} && {\bigotimes_{k + h} V} \\
+				{\otimes_{k} V \times \otimes_{h} V} && {\otimes_{k + h} V} \\
 				\\
 				{\wedge_{k} V \times \wedge_{h} V} && {\wedge_{k + h} V}
 				\arrow["{\otimes_{k, h}}"', from=1-1, to=1-3]
@@ -87,10 +165,79 @@
 		$$
 
 		\mathblock{proof}{}{
-			Le principe de la preuve est surtout de montrer que la fonction est bien définie. Autrement dit que deux représentant d'une même classe donnent le même résultat.
+			\begin{itemize}
+				\item[$\bullet$] Montrons que $\wedge_{k, h}$ est une application bien définie. Le caractère de \flqq{} bien définie \frqq{} permettra de justifier de l'existence d'une telle fonction. \\
+					Soit $\xi \in \wedge_{k} V$. \\
+					Soit $\eta \in \wedge_{h} V$. \\
+					Soient $a, a' \in \otimes_{k} V$ tels que $\xi = \pi_{k}(a) = \pi_{k}(a')$. \\
+					Soient $b, b' \in \otimes_{h} V$ tels que $\eta = \pi_{h}(b) = \pi_{h}(b')$. \\
+					Montrer que $\wedge_{k, h}$ est bien définie revient à montrer que
+					$$
+						\pi_{k + h}(a \otimes b) = \pi_{k + h}(a' \otimes b')
+					$$
+					Pour cela, on remarque par bilinéarité de $\otimes$ que
+					$$
+						\begin{aligned}
+							a \otimes b - a' \otimes b' & = a \otimes (b - b' + b') - a' \otimes b' \\
+							& = a \otimes (b - b') + a \otimes b' - a' \otimes b' \\
+							& = a \otimes (b - b') + (a - a') \otimes b'
+						\end{aligned}
+					$$
+					Or $\pi_{k}(a) = \pi_{k}(a')$. \\
+					Donc $\pi_{k}(a - a') = 0_{\wedge_{k} V} := \mathcal{U}_{k} V$. \\
+					Donc $a - a' \in \mathcal{U}_{k} V$. \\
+					Donc $b \otimes (a - a') \in \mathcal{U}_{k + h} V$. \\
+					En effet, par définition, soient $I$ un ensemble fini, une famille $(\alpha_{i})_{i \in I}$ de réels et une famille $((v_{i, 1}, \cdots, v_{i, k}))_{i \in I} \in (V^{k})^{I}$ satisfaisant
+					$$
+						\forall i \in I, \exists i_{0} < i_{1} \in [\![1, k]\!], v_{i, i_{0}} = v_{i, i_{1}}
+					$$
+					tels que
+					$$
+						b = \sum_{i \in I} \alpha_{i} \times (v_{i, 1} \otimes \cdots \otimes v_{i, k})
+					$$
+					Soient de même $J$ un ensemble fini, une famille $(\beta_{j})_{j \in J}$ de réels et une famille $((w_{j, 1}, \cdots, w_{j, k}))_{j \in J} \in (V^{k})^{J}$ comportant deux éléments identiques pour tout $j \in J$ tels que
+					$$
+						a - a' = \sum_{j \in J} \beta_{j} \times (w_{j, 1} \otimes \cdots \otimes w_{j, k})
+					$$
+					Alors par bilinéarité de $\otimes$ (les deux sommes sont finies), il vient
+					$$
+						\begin{aligned}
+							& b \otimes (a - a') = \left( \sum_{i \in I} \alpha_{i} \times v_{i, 1} \otimes \cdots \otimes v_{i, k} \right) \\
+							& \hspace{7em} \otimes \left( \sum_{j \in J} \beta_{j} \times w_{j, 1} \otimes \cdots \otimes w_{j, k} \right) \\
+							& \quad = \sum_{i \in I} \sum_{j \in J} \alpha_{i} \beta_{j} \times ((v_{i, 1} \otimes \cdots \otimes v_{i, k}) \otimes (w_{j, 1}, \cdots, w_{j, k}))
+						\end{aligned}
+					$$
+					Enfin, par associativité de $\otimes$, on conclue que
+					$$
+						\begin{aligned}
+							& b \otimes (a - a') \\
+							& \hspace{2em} = \sum_{i \in I} \sum_{j \in J} \alpha_{i} \beta_{j} \times (v_{i, 1} \otimes \cdots \otimes v_{i, k} \otimes w_{j, 1}, \cdots, w_{j, k})
+						\end{aligned}
+					$$
+					Or pour tout $(i, j) \in I \times J, \exists i_{0}, i_{1} \in [\![1, k]\!]$ tels que $i_{0} < i_{1}$ et $v_{i, i_{0}} = v_{i, i_{1}}$. \\
+					D'où $b \otimes (a - a') \in \mathcal{U}_{k + h} V$. \\
+					On raisonne de la même manière pour montrer que
+					$$
+						a \otimes (b - b') \in \mathcal{U}_{k + h} V
+					$$
+					Par conséquent, on a bien par linéarité de $\pi_{k + h}$ que
+					$$
+						\begin{aligned}
+							\pi_{k + h}(a \otimes b & - a' \otimes b') \\
+							& = \pi_{k + h}(a \otimes (b - b')) + \pi_{k + h}((a - a') \otimes b) \\
+							& = 0_{\wedge_{k + h} V} + 0_{\wedge_{k + h} V} \\
+							& = 0_{\wedge_{k + h} V}
+						\end{aligned}
+					$$
+					Et donc que $\pi_{k + h}(a \otimes b) = \pi_{k + h}(a' \otimes b')$. \\
+					Finalement, $\wedge_{k, h}$ est bien définie.
+				
+				\item[$\bullet$] L'unicité de $\wedge_{k, h}$ découle de sa construction.
+				\item[$\bullet$] La bilinéarité de $\wedge_{k, h}$ découle également de sa construction puisque $\pi_{k + h}$ est linéaire et $\otimes$ est bilinéaire.
+			\end{itemize}
 		}
 
-		On étudie à présent les propriétés relatives à $\wedge_{k, h}$.
+		On étudie à présent les propriétés relatives à $\wedge_{k, h}$. Nous verrons en particuliers deux propriétés fondamentales, à savoir l'associativité de $\wedge_{k, h}$, qui permettra de d'affranchir des notations en indice comme pour le produit tensoriel $\otimes$ ainsi que de l'antisymétrie.
 
 		\mathblock{theorem}{Associativité de $\wedge_{k, h}$}{
 			Soit $\xi \in \wedge_{k} V$. \\
@@ -103,7 +250,21 @@
 		}
 
 		\mathblock{proof}{}{
-			On se ramène à la commutativité de $\otimes_{k, h}$.
+			Soit $a \in \otimes_{k} V$ tel que $\xi = \pi_{k}(a)$. \\
+			Soit $b \in \otimes_{h} V$ tel que $\mu = \pi_{h}(b)$. \\
+			Soit $c \in \otimes_{\ell} V$ tel que $\zeta = \pi_{\ell}(c)$. \\
+			On a alors par associativité de $\otimes$
+			$$
+				\begin{aligned}
+					(\xi \wedge_{k, h} \eta) \wedge_{k + h, \ell} \zeta & = (\pi_{k}(a) \wedge_{k, h} \pi_{h}(b)) \wedge_{k + h, \ell} \pi_{\ell}(c) \\
+					& = \pi_{k + h}(a \otimes b) \wedge_{k + h, \ell} \pi_{\ell}(c) \\
+					& = \pi_{k + h + \ell}((a \otimes b) \otimes c) \\
+					& = \pi_{k + h + \ell}(a \otimes (b \otimes c)) \\
+					& = \pi_{k}(a) \wedge_{k, h + \ell} \pi_{h + \ell}(b \otimes c) \\
+					& = \pi_{k}(a) \wedge_{k, h + \ell} (\pi_{h}(b) \wedge_{h, \ell} \pi_{\ell}(c)) \\
+					& = \xi \wedge_{k, h + \ell} (\eta \wedge_{h, \ell} \zeta)
+				\end{aligned}
+			$$
 		}
 
 		Ainsi, comme pour le produit tensoriel entre vecteurs, le parenthésage des expressions n'importe plus. De même à nouveau pour les indices $\wedge_{k, h}$. Nous opterons alors pour la notations suivante
@@ -123,11 +284,287 @@
 			Soit $(v_{1}, \cdots, v_{m}) \in V$. \bigskip \\
 			Alors
 			$$
-				v_{1} \wedge \cdots \wedge v_{m} = \pi_{m}(v_{1} \otimes \cdots v_{m}) \in \wedge_{m} V
+				v_{1} \wedge \cdots \wedge v_{m} \overset{\mathrm{id.}}{=} \pi_{m}(v_{1} \otimes \cdots \otimes v_{m}) \in \wedge_{m} V
 			$$
 		}
 
-		On montre à présent que le $\wedge$ est antisymétrique.
+		On a employé ici l'identification montré dans la partie précédente avec $\otimes_{1} V$ et $V$. Pour être exacte, on a l'égalité suivante
+		$$
+			\begin{aligned}
+				\pi_{1}(\mu_{1}(v_{1})) \wedge & \cdots \wedge \pi_{1}(\mu_{1}(v_{m})) \\
+				& = \pi_{m}(\mu_{1}(v_{1}) \otimes \cdots \otimes \mu_{1}(v_{m})) \in \wedge_{m} V
+			\end{aligned}
+		$$
+
+		\mathblock{proof}{}{
+			On raisonne par récurrence simple sur $m$.
+
+			\begin{itemize}
+				\item[$\bullet$] \textsc{Initialisation} : Si $m = 2$. \\
+					Soient $v_{1}, v_{2} \in V$. \\
+					Alors par définition de $\wedge$
+					$$
+						\begin{aligned}
+							\pi_{1}(\mu_{1}(v_{1})) \wedge \pi_{1}(\mu_{1}(v_{2})) & := \pi_{1}(\mu_{1}(v_{1})) \wedge_{1, 1} \pi_{1}(\mu_{1}(v_{2})) \\
+							& = \pi_{2}(\mu_{1}(v_{1}) \otimes \mu_{1}(v_{2}))
+						\end{aligned}
+					$$
+					Et la propriété est vraie pour $m = 2$.
+				\item[$\bullet$] \textsc{Hérédité} : Soit $m \geq 2$, supposons la propriété vraie au rang $m$. \\
+					Soient $v_{1}, \cdots, v_{m+1} \in V$. \\
+					Alors par associativité de $\wedge$
+					$$
+						\begin{aligned}
+							& \pi_{1}(\mu_{1}(v_{1})) \wedge \cdots \wedge \pi_{1}(\mu_{1}(v_{m+1})) \\
+							& = (\pi_{1}(\mu_{1}(v_{1})) \wedge \cdots \wedge \pi_{1}(\mu_{1}(v_{m}))) \wedge_{m, 1} \pi_{1}(\mu_{1}(v_{m+1}))
+						\end{aligned}
+					$$
+					Par hypothèse de récurrence, on a
+					$$
+						\begin{aligned}
+							& \pi_{1}(\mu_{1}(v_{1})) \wedge \cdots \wedge \pi_{1}(\mu_{1}(v_{m})) \\
+							& = \pi_{m}(\mu_{1}(v_{1}) \otimes \cdots \otimes \mu_{1}(v_{1}(v_{m})))
+						\end{aligned}
+					$$
+					A nouveau, par définition de $\wedge_{m, 1}$ et associativité de $\otimes$ il vient
+					$$
+						\begin{aligned}
+							& (\pi_{m}(\mu_{1}(v_{1}) \otimes \cdots \otimes \mu_{1}(v_{1}(v_{m}))) \wedge_{m, 1} \pi_{1}(\mu_{1}(v_{m+1}) \\
+							& = \pi_{m + 1}((\mu_{1}(v_{1}) \otimes \cdots \otimes \mu_{1}(v_{1}(v_{m}))) \otimes \pi_{1}(\mu_{1}(v_{m+1}))) \\
+							& = \pi_{m + 1}(\mu_{1}(v_{1}) \otimes \cdots \otimes \mu_{1}(v_{m+1}))
+						\end{aligned}
+					$$
+					D'où la propriété vérifiée au rang $m+1$.
+				\item[$\bullet$] \textsc{Conclusion} : Par le principe de récurrence simple, on a bien montré la propriété.
+			\end{itemize}
+		}
+
+		On montre à présent que le $\wedge$ est antisymétrique. Mais avant cela, nous avons besoin de deux lemmes essentiels pour prouver cette assertion.
+
+		\mathblock{lemma}{Echange des extrema}{
+			Soit $\mathcal{B}$ une base de $V$. \bigskip \\
+			Alors pour tout $b_{1}, \cdots, b_{m} \in \mathcal{B}$.
+			$$
+				b_{m} \wedge b_{2} \wedge \cdots \wedge \cdots b_{m - 1} \wedge b_{m} = (-1) \times (b_{1} \wedge b_{2} \wedge \cdots \wedge b_{m})
+			$$
+		}
+
+		\mathblock{proof}{}{
+			On raisonne par récurrence forte sur $m$.
+
+			\begin{itemize}
+				\item[$\bullet$] \textsc{Initialisation} : Pour $m = 2$. \\
+					Soient $b_{1}, b_{2} \in \mathcal{B}$. \\
+					Alors on remarque que $b_{1} \otimes b_{1} \in \mathcal{U}_{2} V$. \\
+					De même pour $b_{1} \otimes b_{1} \in \mathcal{U}_{2} V$. \\
+					Et enfin de même pour $(b_{1} + b_{2}) \otimes (b_{1} + b_{2}) \in \mathcal{U}_{2} V$. \\
+					Alors par bilinéarité de $\otimes$, on trouve
+					$$
+						\begin{aligned}
+							(b_{1} + b_{2}) \otimes (b_{1} + b_{2}) & = b_{1} \otimes b_{1} \\
+							& + b_{1} \otimes b_{2} \\
+							& + b_{2} \otimes b_{1} \\
+							& + b_{2} \otimes b_{2}
+						\end{aligned}
+					$$
+					Alors par linéarité de $\pi_{2}$, il vient
+					$$
+						\begin{aligned}
+							0_{\wedge_{2} V} & = \pi_{2}((b_{1} + b_{2}) \otimes (b_{1} + b_{2})) \\
+							& = \underset{= 0_{\wedge_{2} V}}{\underbrace{\pi_{2}(b_{1} \otimes b_{1})}} + \pi_{2}(b_{1} \otimes b_{2}) \\
+							& + \pi_{2}(b_{2} \otimes b_{1}) + \underset{= 0_{\wedge_{2} V}}{\underbrace{\pi_{2}(b_{2} \otimes b_{2})}}
+						\end{aligned}
+					$$
+					D'où
+					$$
+						\pi_{2}(b_{1} \otimes b_{2}) = -\pi_{2}(b_{2} \otimes b_{1})
+					$$
+					Par la proposition précédente, on conclue enfin que
+					$$
+						b_{1} \wedge b_{2} = - b_{2} \wedge b_{1}
+					$$
+					et la propriété est vérifiée pour $m = 2$.
+				\item[$\bullet$] \textsc{Hérédité} : Soit $m \geq 2$. Supposons la propriété vraie pour tous les rangs $k \leq m$. \\
+					Soient $b_{1}, \cdots, b_{m+1} \in \mathcal{B}$. \\
+					Alors par associativité de $\wedge$, on a
+					$$
+						\begin{aligned}
+							& b_{m+1} \wedge b_{2} \wedge \cdots \wedge b_{m} \wedge b_{1} \\
+							& = (b_{m + 1} \wedge b_{2} \wedge \cdots \wedge b_{m}) \wedge b_{1}
+						\end{aligned}
+					$$
+					Par hypothèse de récurrence pour $k = m$, on a
+					$$
+						b_{m + 1} \wedge b_{2} \wedge \cdots \wedge b_{m} = -b_{m} \wedge b_{2} \wedge \cdots \wedge b_{m + 1}
+					$$
+					A nouveau par associativité de $\wedge$, on a
+					$$
+						\begin{aligned}
+							& b_{m+1} \wedge b_{2} \wedge \cdots \wedge b_{m} \wedge b_{1} \\
+							& = - (b_{m} \wedge b_{2} \wedge \cdots \wedge b_{m + 1}) \wedge b_{1} \\
+							& = - b_{m} \wedge b_{2} \wedge \cdots \wedge (b_{m + 1} \wedge b_{1})
+						\end{aligned}
+					$$
+					Par hypothèse de récurrence pour $k = 2$, on a
+					$$
+						b_{m + 1} \wedge b_{1} = - b_{1} \wedge b_{m + 1}
+					$$
+					D'où
+					$$
+						\begin{aligned}
+							& b_{m+1} \wedge b_{2} \wedge \cdots \wedge b_{m} \wedge b_{1} \\
+							& = (-1)^{2} \times b_{m} \wedge b_{2} \wedge \cdots \wedge (b_{1} \wedge b_{m + 1})
+						\end{aligned}
+					$$
+					On utilise à nouveau le même argument pour les $m$ premiers facteurs. \\
+					On obtient finalement
+					$$
+						\begin{aligned}
+							& b_{m+1} \wedge b_{2} \wedge \cdots \wedge b_{m} \wedge b_{1} \\
+							& = (-1)^{3} \times b_{1} \wedge b_{2} \wedge \cdots \wedge b_{m} \wedge b_{m + 1}
+						\end{aligned}
+					$$
+					On a donc bien la propriété vérifiée au rang $m + 1$. \\
+					D'une manière plus visuelle, nous venons donc d'effectuer la \flqq{} chaîne d'implications \frqq{} suivante
+					$$
+						\begin{array}{c}
+							b_{m + 1} \wedge b_{2} \wedge \cdots \wedge b_{m} \wedge b_{1} \\
+							\Downarrow \\
+							(b_{m + 1} \wedge b_{2} \wedge \cdots \wedge b_{m}) \wedge b_{1} \\
+							\Downarrow \\
+							(-b_{m} \wedge b_{2} \wedge \cdots \wedge b_{m + 1}) \wedge b_{1} \\
+							\Downarrow \\
+							-b_{m} \wedge b_{2} \wedge \cdots \wedge (b_{m + 1} \wedge b_{1}) \\
+							\Downarrow \\
+							-b_{m} \wedge b_{2} \wedge \cdots \wedge (-1 \times b_{1} \wedge b_{m + 1}) \\
+							\Downarrow \\
+							(b_{m} \wedge b_{2} \wedge \cdots \wedge b_{1}) \wedge b_{m+1} \\
+							\Downarrow \\
+							(-1 \times b_{1} \wedge b_{2} \wedge \cdots \wedge b_{m}) \wedge b_{m+1} \\
+							\Downarrow \\
+							-1 \times b_{1} \wedge b_{2} \wedge \cdots \wedge b_{m} \wedge b_{m+1}
+						\end{array}
+					$$
+				\item[$\bullet$] \textsc{Conclusion} : Par le principe de récurrence forte, on a bien montré la propriété.
+			\end{itemize}
+		}
+
+		\mathblock{lemma}{Produit extérieur et transposition}{
+			Soit $\mathcal{B}$ une base de $V$. \\
+			Soit $\tau \in \mathfrak{S}_{m}$ une transposition. \bigskip \\
+			Alors pour tout $b_{1}, \cdots, b_{m} \in \mathcal{B}$
+			$$
+				b_{\tau(1)} \wedge \cdots \wedge b_{\tau(m)} = - b_{1} \wedge \cdots \wedge b_{m}
+			$$
+		}
+
+		\mathblock{proof}{}{
+			Soient $b_{1}, \cdots, b_{m} \in \mathcal{B}$. \\
+			Soient $i < j \in [\![1, m]\!]$ tels que
+			$$
+				\tau = (i \ j)
+			$$
+			Autrement dit tels que $\tau(i) = j$ et $\tau(j) = i$. \\
+			On applique alors le lemme précédent en exploitant l'associativité de $\wedge$. \\
+			On obtient alors la \flqq{} chaîne d'implications \frqq{} suivante
+			$$
+				\begin{array}{c}
+					b_{\tau(1)} \wedge \cdots \wedge b_{\tau(i)} \wedge \cdots \wedge b_{\tau(j)} \wedge \cdots \wedge b_{\tau(m)} \\
+					\Downarrow \\
+					b_{1} \wedge \cdots \wedge b_{j} \wedge \cdots \wedge b_{i} \wedge \cdots \wedge b_{m} \\
+					\Downarrow \\
+					(b_{1} \wedge \cdots \wedge b_{j}) \wedge \cdots \wedge b_{i} \wedge \cdots \wedge b_{m} \\
+					\Downarrow \\
+					(-1 \times b_{j} \wedge \cdots \wedge b_{1}) \wedge \cdots \wedge b_{i} \wedge \cdots \wedge b_{m} \\
+					\Downarrow \\
+					(-1 \times b_{j} \wedge \cdots \wedge b_{1} \wedge \cdots \wedge b_{i}) \wedge \cdots \wedge b_{m} \\
+					\Downarrow \\
+					(b_{i} \wedge \cdots \wedge b_{1} \wedge \cdots \wedge b_{j}) \wedge \cdots \wedge b_{m} \\
+					\Downarrow \\
+					(b_{i} \wedge \cdots \wedge b_{1}) \wedge \cdots \wedge b_{j} \wedge \cdots \wedge b_{m} \\
+					\Downarrow \\
+					(-1 \times b_{1} \wedge \cdots \wedge b_{i}) \wedge \cdots \wedge b_{j} \wedge \cdots \wedge b_{m} \\
+					\Downarrow \\
+					-1 \times b_{1} \wedge \cdots \wedge b_{i} \wedge \cdots \wedge b_{j} \wedge \cdots \wedge b_{m}
+				\end{array}
+			$$
+			Ce qui prouve bien la proposition.
+		}
+
+		On termine enfin cette section de lemmmes on énonçant la propriété générale liant le produit extérieur $\wedge$ et les permutations de $\mathfrak{S}_{m}$.
+
+		\mathblock{lemma}{Produit extérieur et permutation}{
+			Soit $\mathcal{B}$ une base de $V$. \\
+			Soit $\sigma \in \mathfrak{S}_{m}$. \bigskip \\
+			Alors pour tout $b_{1}, \cdots, b_{m} \in \mathcal{B}$
+			$$
+				b_{\sigma(1)} \wedge \cdots \wedge b_{\sigma(m)} = \varepsilon(\sigma) \times b_{1} \wedge \cdots \wedge b_{m}
+			$$
+		}
+
+		\mathblock{proof}{}{
+			On raisonne par récurrence simple sur $m$.
+			\begin{itemize}
+				\item[$\bullet$] \textsc{Initialisation} : Pour $m = 2$. \\
+					Soient $b_{1}, b_{2} \in \mathcal{B}$. \\
+					On remarque que
+					$$
+						\mathfrak{S}_{2} = \{ \mathrm{id}_{[\![1, 2]\!]}, (1 \ 2) \}
+					$$
+					Autrement dit, $\mathfrak{S}_{2}$ ne condient que l'identité et une transpotition, par le lemme précédent, on a la propriété vérifiée au rang $m = 2$ puisque $\varepsilon((1 \ 2)) = -1$.
+				\item[$\bullet$] \textsc{Hérédité} : Pour $m \geq 2$, supposons la propriété vraie au rang $m$. \\
+					Soient $b_{1}, \cdots, b_{m + 1} \in \mathcal{B}$. \\
+					Soit $\sigma \in \mathfrak{S}_{m+1}$ une permutation. \\
+					On raisonne par disjonction de cas
+					\begin{mathlist}
+						\item Si $\sigma(m + 1) = m + 1$. \\
+							Alors on considère $\tilde{\sigma} := \sigma_{| [\![1, m]\!]} \in \mathfrak{S}_{m}$. \\
+							Alors par hypothèse de récurrence, il vient que
+							$$
+								b_{\tilde{\sigma}(1)} \wedge \cdots \wedge b_{\tilde{\sigma}(m)} = \varepsilon(\tilde{\sigma}) \times b_{1} \wedge \cdots \wedge b_{m}
+							$$
+							Or $\varepsilon(\sigma) = \varepsilon(\tilde{\sigma})$. \\
+							D'où enfin par associativité de $\wedge$, on conclue que
+							$$
+								b_{\sigma(1)} \wedge \cdots \wedge b_{\sigma(m + 1)} = \varepsilon(\sigma) \times b_{1} \wedge \cdots \wedge b_{m}
+							$$
+						\item Si $\sigma(m + 1) = i < m + 1$. \\
+							On pose $\tau := (i \ m + 1)$. \\
+							On considère donc
+							$$
+								\lambda := \tau \circ \sigma \in \mathfrak{S}_{m + 1}
+							$$
+							De plus, on remarque que
+							$$
+								\begin{aligned}
+									\lambda(m + 1) & = \tau(\sigma(m + 1)) \\
+									& = \sigma(i) \\
+									& = m + 1
+								\end{aligned}
+							$$
+							On applique alors le cas précédent avec $\lambda$ et on trouve que
+							$$
+								b_{\lambda(1)} \wedge \cdots \wedge b_{\lambda(m + 1)} = \varepsilon(\lambda) \times b_{1} \wedge \cdots \wedge b_{m + 1}
+							$$
+							Or $\lambda = \tau \circ \sigma$. \\
+							Par le lemme précédent sur les transposition, on a
+							$$
+									b_{\tau(\sigma(1))} \wedge \cdots \wedge b_{\tau(\sigma(m + 1))} = - b_{\sigma(1)} \wedge \cdots \wedge b_{\sigma(m + 1)}
+							$$
+							En combinant les deux expressions, on trouve donc que
+							$$
+								b_{\sigma(1)} \wedge \cdots \wedge b_{\sigma(m + 1)} = - \varepsilon{\lambda} \times b_{1} \wedge \cdots \wedge b_{m + 1}
+							$$
+							Or $\varepsilon(\lambda) = \varepsilon(\tau \circ \sigma) = \varepsilon(\tau) \times \varepsilon(\sigma) = -\varepsilon(\sigma)$. \\
+							D'où le fait qu'on trouve bien
+							$$
+								b_{\sigma(1)} \wedge \cdots \wedge b_{\sigma(m + 1)} = \varepsilon(\sigma) \times b_{1} \wedge \cdots \wedge b_{m + 1}
+							$$
+					\end{mathlist}
+					Et la propriété montrée au rang $m + 1$.
+				\item[$\bullet$] \textsc{Conclusion} : Par principe de récurrence simple, on a bien montré la propriété.
+			\end{itemize}
+		}
 
 		\mathblock{theorem}{Antisymétrie de $\wedge$}{
 			Soit $\xi \in \wedge_{k} V$. \\
@@ -136,6 +573,129 @@
 			$$
 				\xi \wedge \eta = (-1)^{k h} \times \eta \wedge \xi
 			$$
+		}
+
+		\mathblock{proof}{}{
+			Soit $\mathcal{B}$ une base de $V$. \\
+			Soit $a \in \otimes_{k} V$ tel que $\xi = \pi_{k}(a)$. \\
+			Soit $b \in \otimes_{h} V$ tel que $\eta = \pi_{h}(b)$. \\
+			Soit alors l'unique famille $(\alpha_{b_{1 \to k}})_{b_{1 \to k} \in \mathcal{B}^{k}}$ presque nulle telle que
+			$$
+				a = \sum_{b_{1 \to k} \in \mathcal{B}^{k}} \alpha_{b_{1 \to k}} \times b_{1} \otimes \cdots \otimes b_{k}
+			$$
+			Soit de même l'unique famille $(\beta_{c_{1 \to h}})_{c_{1 \to h} \in \mathcal{B}^{h}}$ presque nulle telle que
+			$$
+				b = \sum_{c_{1 \to h} \in \mathcal{B}^{h}} \beta_{c_{1 \to h}} \times c_{1} \otimes \cdots \otimes c_{h}
+			$$
+			On a alors par associativité et bilinéarité de $\otimes$
+			$$
+				a \otimes b = \sum_{\substack{b_{1 \to k} \in \mathcal{B}^{k} \\ c_{1 \to h} \in \mathcal{B}^{h}}} \alpha_{b_{1 \to k}} \beta_{c_{1 \to h}} \times b_{1} \otimes \cdots \otimes b_{k} \otimes c_{1} \otimes \cdots \otimes c_{h}
+			$$
+			Et donc par linéarité de $\pi_{k + h}$
+			$$
+				\begin{aligned}
+					\xi \wedge \eta & = \pi_{k + h}(a \otimes b) \\
+					& = \sum_{\substack{b_{1 \to k} \in \mathcal{B}^{k} \\ c_{1 \to h} \in \mathcal{B}^{h}}} \alpha_{b_{1 \to k}} \beta_{c_{1 \to h}} \times b_{1} \wedge \cdots \wedge b_{k} \wedge c_{1} \wedge \cdots \wedge c_{h}
+				\end{aligned}
+			$$
+			(On notera ici qu'on utilise les notations par identification sans le mentionner). On fait de même pour $\eta \wedge \xi$
+			$$
+				\eta \wedge \xi = \sum_{\substack{b_{1 \to k} \in \mathcal{B}^{k} \\ c_{1 \to h} \in \mathcal{B}^{h}}} \alpha_{b_{1 \to k}} \beta_{c_{1 \to h}} \times c_{1} \wedge \cdots \wedge c_{h} \wedge b_{1} \wedge \cdots \wedge b_{k}
+			$$
+		}
+
+		On termine cette section en caractérisant la signature d'une permutation particulière, à savoir celle qui échange deux groupes d'entiers.
+
+		\mathblock{corollary}{Signature d'une permutation d'échange}{
+			Soit $\sigma \in \mathfrak{S}_{k + h}$ tel que
+			$$
+				\forall i \in [\![1, k + h]\!], \sigma(i) :=
+				\left\{
+					\begin{array}{rcl}
+						i + h & \text{si} & i \in [\![1, k]\!] \\
+						i - k & \text{si} & i \in [\![k+1, k+h]\!]
+					\end{array}
+				\right.
+			$$
+			Alors
+			$$
+				\varepsilon(\sigma) = (-1)^{kh}
+			$$
+		}
+
+		Nous pouvons représenter l'action de cette permutation comme suit. $\sigma$ échange les positions des $k$ premiers entier avec les $h$ derniers entier.
+
+		\begin{figure}[htbp]
+			\centering
+			\begin{tikzpicture}[scale=1]
+				% Coordinates
+				\coordinate (A) at (3.00, -1.50);
+				\coordinate (B) at (1.00, -1.50);
+				\coordinate (C) at (0.00, -1.50);
+				\coordinate (D) at (-3.00, -1.50);
+				\coordinate (E) at (-1.00, 1.50);
+				\coordinate (F) at (-3.00, 1.50);
+				\coordinate (G) at (3.00, 1.50);
+				\coordinate (H) at (0.00, 1.50);
+				\coordinate (I) at (-3.20, -1.30);
+				\coordinate (J) at (-3.20, 1.30);
+				\coordinate (K) at (3.00, -1.30);
+				\coordinate (L) at (-1.00, 1.30);
+				\coordinate (M) at (1.00, -1.30);
+				\coordinate (N) at (-3.00, 1.30);
+				\coordinate (O) at (-3.00, -1.30);
+				\coordinate (P) at (0.00, 1.30);
+				\coordinate (Q) at (0.00, -1.30);
+				\coordinate (R) at (3.00, 1.30);
+
+				% Drawing
+				\draw (A) -- (B);
+				\draw (C) -- (D);
+				\draw (E) -- (F);
+				\draw (G) -- (H);
+				\draw[-Classical TikZ Rightarrow] (J) -- node[left, text=white, midway] {$\sigma$} (I);
+				\draw (K) -- (L);
+				\draw (M) -- (N);
+				\draw (O) -- (P);
+				\draw (Q) -- (R);
+				\node[below, white] at (A) {$k+h$};
+				\node[below, white] at (B) {$h+1$};
+				\node[below, white] at (C) {$h$};
+				\node[below, white] at (D) {$1$};
+				\node[above, white] at (E) {$k$};
+				\node[above, white] at (F) {$1$};
+				\node[above, white] at (G) {$k+h$};
+				\node[above, white] at (H) {$h$};
+			\end{tikzpicture}
+			\caption{Représentation de l'action de $\sigma$.}
+		\end{figure}
+
+		\mathblock{proof}{}{
+			Soit $\mathcal{B}$ une base de $V$. \\
+			Soient $b_{1}, \cdots, b_{k+h} \in \mathcal{B}$. \\
+			On pose $\xi := b_{1} \wedge \cdots \wedge b_{k} \in \wedge_{k} V$. \\
+			On pose $\eta := b_{k+1} \wedge \cdots \wedge b_{k+h} \in \wedge_{h} V$. \\
+			Par le théorème précédent, il vient
+			$$
+				\xi \wedge \eta = (-1)^{kh} \times \eta \wedge \xi
+			$$
+			Donc par associativité de $\eta$, on a
+			$$
+				\begin{aligned}
+					b_{1} \wedge \cdots & \wedge b_{k} \wedge b_{k+1} \wedge \cdots \wedge b_{k+h} \\
+					& = (-1)^{kh} \times b_{k+1} \wedge \cdots \wedge b_{k+h} \wedge b_{1} \wedge \cdots \wedge b_{k} \\
+					& = (-1)^{kh} \times b_{\sigma(1)} \wedge \cdots \wedge b_{\sigma(h)} \wedge b_{\sigma(h+1)} \wedge \cdots \wedge b_{\sigma(k+h)}
+				\end{aligned}
+			$$
+			Et par le lemme précédent, il vient donc que
+			$$
+				\begin{aligned}
+					b_{1} \wedge \cdots & \wedge b_{k} \wedge b_{k+1} \wedge \cdots \wedge b_{k+h} \\
+					& = (-1)^{kh} \times \varepsilon(\sigma) b_{1} \wedge \cdots \wedge b_{k+h}
+				\end{aligned}
+			$$
+			Par conséquence, on a $(-1)^{kh} \times \varepsilon(\sigma) = 1$. \\
+			D'où $\varepsilon(\sigma) = (-1)^{kh}$.
 		}
 	}
 
@@ -155,9 +715,116 @@
 			$$
 			Alors
 			$$
-				\{ e_{\lambda(1)} \wedge \cdots \wedge e_{\lambda(m)}, \lambda \in I_{m} \}
+				\mathfrak{B} := \{ e_{\lambda(1)} \wedge \cdots \wedge e_{\lambda(m)}, \lambda \in I_{m} \}
 			$$
 			est une base de $\wedge_{m} V$.
+		}
+
+		\mathblock{proof}{}{
+			\begin{mathlist}
+				\item Montrons que $\mathfrak{B}$ génère $\wedge_{m} V$. \\
+					Soit $\xi \in \wedge_{m} V$. \\
+					Soit alors $a \in \otimes_{m} V$ tel que $\xi = \pi_{m}(a)$. \\
+					Soit alors la famille presque nulle $(\alpha_{b_{1 \to m}})_{b_{1 \to m} \in \mathcal{B}^{m}}$ telle que
+					$$
+						a = \sum_{b_{1 \to m} \in \mathcal{B}^{m}} \alpha_{b_{1 \to m}} \times b_{1} \otimes \cdots \otimes b_{m}
+					$$
+					Alors par linéarité de $\pi_{m}$, il vient
+					$$
+						\xi = \pi_{m}(a) = \sum_{b_{1 \to m} \in \mathcal{B}^{m}} \alpha_{b_{1 \to m}} \times b_{1} \wedge \cdots \wedge b_{m}
+					$$
+					Avant de continuer, notons que pour $b_{1 \to m} \in \mathcal{B}^{m}$, s'il existe $i < j \in [\![1, m]\!]$ tels que $b_{i} = b_{j}$, on a alors $b_{1} \wedge \cdots \wedge b_{m} = 0_{\wedge_{m} V}$. \\
+					Donc sans pertes de généralités, nous pouvons considérer la famille $(\beta_{b_{1 \to m}})_{b_{1 \to m} \in \mathcal{B}^{m}}$ suivante pour tout $\forall b_{1 \to m} \in \mathcal{B}^{m}$
+					$$
+						\beta_{b_{1 \to m}} = 
+						\left\{
+							\begin{array}{lcl}
+								0 & \text{si} & \exists i < j \in [\![1, m]\!], b_{i} = b_{j} \\
+								\alpha_{b_{1 \to m}} & \text{si} & \text{non}
+							\end{array}
+						\right.
+					$$
+					On aura donc
+					$$
+						\xi = \sum_{b_{1 \to m} \in \mathcal{B}^{m}} \beta_{b_{1 \to m}} \times b_{1} \wedge \cdots \wedge b_{m}
+					$$
+					Puisque $\mathcal{B}$ est dénombrable, soient $k_{1}, \cdots, k_{m} \in \mathbb{N}^{\star}$ tels que
+					$$
+						\forall i \in [\![1, m]\!], b_{i} = e_{k_{b_{i}}}
+					$$
+					Soit alors une permutation $\sigma_{b_{1 \to m}} \in \mathfrak{S}_{m}$ telle que
+					$$
+						\forall i, j \in [\![1, m]\!], i < j \implies \sigma_{b_{1 \to m}}(k_{b_{i}}) < \sigma_{b_{1 \to m}}(k_{b_{j}})
+					$$
+					On a donc
+					$$
+						\begin{aligned}
+							& \xi = \sum_{b_{1 \to m} \in \mathcal{B}^{m}} \beta_{b_{1 \to m}} \times e_{k_{1}} \wedge \cdots \wedge e_{k_{m}} \\
+							& = \sum_{b_{1 \to m} \in \mathcal{B}^{m}} \gamma_{b_{1 \to m}} \times e_{\sigma_{b_{1 \to m}}(k_{b_{1}})} \wedge \cdots \wedge e_{\sigma_{b_{1 \to m}}(k_{b_{m}})} \\
+							& = \sum_{\sigma_{b_{1 \to m}} \in I_{m}} \gamma_{b_{1 \to m}} \times e_{\sigma_{b_{1 \to m}}(k_{b_{1}})} \wedge \cdots \wedge e_{\sigma_{b_{1 \to m}}(k_{b_{m}})}
+						\end{aligned}
+					$$
+					avec pour tout $b_{1 \to m} \in \mathcal{B}^{m}$
+					$$
+						\gamma_{b_{1 \to m}} = \beta_{b_{1 \to m}} \times \varepsilon(\sigma_{b_{1 \to m}})
+					$$
+					Par construction, on a bien pour tout $b_{1 \to m} \in \mathcal{B}^{m}$ le fait que $\sigma_{b_{1 \to m}} \in I_{m}$. \\
+					Donc $\xi \in \mathrm{Vect}(\mathfrak{B})$ et l'inclusion
+					$$
+						\wedge_{m} V \subset \mathrm{Vect}(\mathfrak{B})
+					$$
+					Inversement, on a directement le fait que $\forall \lambda \in I_{m}$
+					$$
+						e_{\lambda(1)} \wedge \cdots \wedge e_{\lambda(m)} \in \wedge_{m} V
+					$$
+					D'où l'inclusion réciproque
+					$$
+						\mathrm{Vect}(\mathfrak{B}) \subset \wedge_{m} V
+					$$
+					et l'égalité
+				\item Montrons à présent la liberté de $\mathfrak{B}$. \\
+					Soit $(\alpha_{\lambda})_{\lambda \in I_{m}}$ une famille presque nulle telle que
+					$$
+						\sum_{\lambda \in I_{m}} \alpha_{\lambda} \times e_{\lambda(1)} \wedge \cdots \wedge e_{\lambda(m)} = 0_{\wedge_{m} V}
+					$$
+					Soient $b_{1}, \cdots, b_{m} \in \mathcal{B}$. \\
+					On considère l'application suivante
+					$$
+						L_{(b_{1}, \cdots, b_{m})} :
+						\begin{array}{rcl}
+							V^{m} & \longrightarrow & \mathbb{R} \\
+							(c_{1}, \cdots, c_{m}) & \longmapsto & \displaystyle \prod_{i = 1}^{m} \delta_{b_{i}, c_{i}}
+						\end{array}
+					$$
+					Alors par définition, on a $L_{(b_{1}, \cdots, b_{m})} \in \mathcal{L}^{m}(V^{m}, \mathbb{R})$. \\
+					Par la propriété universelle de $\mu_{m}$, soit alors l'unique application linéaire
+					$$
+						L_{b_{1} \otimes \cdots \otimes b_{m}} \in \mathcal{L} \! \left(\otimes_{m} V, \mathbb{R}\right)
+					$$
+					telle que $L_{b_{1} \otimes \cdots \otimes b_{m}} \circ \mu_{m} = L_{(b_{1}, \cdots, b_{m})}$. \\
+					A nouveau par la propriété universelle de $\pi_{m}$, soit l'unique application linéaire
+					$$
+						L_{b_{1} \wedge \cdots \wedge b_{m}} \in \mathcal{L}(\wedge_{m} V, \mathbb{R})
+					$$
+					telle que $L_{b_{1} \wedge \cdots \wedge b_{m}} \circ \pi_{m} = L_{b_{1} \otimes \cdots \otimes b_{m}}$. \\
+					On note $\lambda_{(b_{1}, \cdots, b_{m})} \in I_{m}$ l'application telle que
+					$$
+						\forall i \in [\![1, m]\!], e_{\lambda_{(b_{1}, \cdots, b_{m})}(i)} = b_{i}
+					$$
+					On a alors par linéarité en notant
+					$$
+						\begin{aligned}
+							0 & = \sum_{\lambda \in I_{m}} \alpha_{\lambda} \times L_{b_{1} \wedge \cdots \wedge b_{m}}(e_{\lambda(1)} \wedge \cdots e_{\lambda(m)}) \\
+							& = \sum_{\lambda \in I_{m}} \alpha_{\lambda} \times L_{(b_{1}, \cdots, b_{m})}(e_{\lambda(1)}, \cdots, e_{\lambda(m)}) \\
+							& = \alpha_{\lambda_{(b_{1}, \cdots, b_{m})}}
+						\end{aligned}
+					$$
+					Ceci étant valable pour tout $b_{1}, \cdots, b_{m} \in \mathcal{B}$, on a bien montré que
+					$$
+						\forall \lambda \in I_{m}, \alpha_{\lambda} = 0
+					$$
+					Et la liberté de $\mathfrak{B}$.
+			\end{mathlist}
 		}
 
 		On prend le temps de s'intéresser à ce qu'il se passe en dimension finie. Ce sera notamment utile pour la section suivante qui traîtera du déterminant.
@@ -181,6 +848,29 @@
 			\end{mathlist}
 		}
 
+		\mathblock{proof}{}{
+			\begin{mathlist}
+				\item Si $m < n$, on a alors par construction
+					$$
+						\mathrm{Card} \ I_{m} = \binom{n}{m}
+					$$
+					D'où par le théorème précédent
+					$$
+						\dim \wedge_{m} V = \binom{n}{m}
+					$$
+				\item Si $m = n$, le raisonnement précédent s'applique également et
+					$$
+						\dim \wedge_{n} V = \binom{n}{n} = 1
+					$$
+				\item Si $m > n$, alors $I_{m} = \emptyset$. \\
+					En effet, il n'existe pas d'injections de $[\![1, m]\!]$ vers $[\![1, n]\!]$ par le principe des tiroirs de \textsc{Dirichlet}.
+					D'où
+					$$
+						\dim \wedge_{m} V = 0
+					$$
+			\end{mathlist}
+		}
+
 		On essaye à présent de définir une \flqq{} extension \frqq{} d'une application linéaire à l'espace des $m$-vecteurs pour pouvoir bénéficier de l'opération $\wedge$.
 
 		\mathblock{proposition}{Extension d'applications linéaires}{
@@ -193,6 +883,53 @@
 		}
 
 		On notera cette fonction $\wedge_{m} f := F$.
+
+		\mathblock{proof}{}{
+			On notera $\pi_{m} \in \mathcal{L}(\otimes_{m} V, \wedge_{m} V)$ et $\pi'_{m} \in \mathcal{L}(\otimes_{m} V', \wedge_{m} V')$ les deux surjections canoniques. \\
+			On pose $g := \pi'_{m} \circ \otimes_{m} f$. \\
+			Montrons que $\mathcal{U}_{m} V \subset \mathrm{Ker} \ g$. \\
+			Soient $v_{1}, \cdots, v_{m} \in V$ tels $\exists i < j \in [\![1, m]\!], v_{i} = v_{j}$. \\
+			En particulier $f(v_{i}) = f(v_{j})$. \\
+			Donc $\otimes_{m} f(v_{1} \otimes \cdots \otimes v_{m}) = f(v_{1}) \otimes \cdots \otimes f(v_{m}) \in \mathcal{U}_{m} V'$.
+			Alors
+			$$
+				\begin{aligned}
+					g(v_{1} \otimes \cdots \otimes v_{m}) & = \pi'_{m} \! \left(\otimes_{m} f(v_{1} \otimes \cdots \otimes v_{m}) \right) \\
+					& = \pi'_{m}(f(v_{1}) \otimes \cdots \otimes f(v_{m})) \\
+					& = 0_{\wedge_{m} V'}
+	 			\end{aligned}
+			$$
+			Ainsi, par linéarité de $f$ et définition de $\mathcal{U}_{m} V$, il vient bien que
+			$$
+				\mathcal{U}_{m} V \subset \mathrm{Ker} \ g
+			$$
+			On applique ainsi la propriété universelle de $\pi_{m}$ pour $g$. \\
+			Soit alors l'unique application $\overline{g} \in \mathcal{L}(\wedge_{m} V, \wedge_{m} V')$ telle que
+			$$
+				\overline{g} \circ \pi_{m} = g = \pi'_{m} \circ \otimes_{m} f
+			$$
+			C'est-à-dire qui satisfait le diagramme commutatif suivant
+			$$
+				\begin{tikzcd}[ampersand replacement=\&]
+					{\otimes_{m} V} \&\& \wedge_{m} V' \\
+					\\
+					\wedge_{m} V
+					\arrow["\pi'_{m} \circ \otimes_{m} f", from=1-1, to=1-3]
+					\arrow["\pi_{m}"', from=1-1, to=3-1]
+					\arrow["{\overline{g}}"', from=3-1, to=1-3]
+				\end{tikzcd}
+			$$
+			On retrouve bien le fait que pour $v_{1}, \cdots, v_{m} \in V$
+			$$
+				\begin{aligned}
+					\overline{g}(v_{1} \wedge \cdots \wedge v_{m}) & = g(v_{1} \otimes \cdots v_{m}) \\
+					& = \pi'_{m}(\otimes_{m} f(v_{1} \otimes \cdots \otimes v_{m})) \\
+					& = \pi'_{m}(f(v_{1}) \otimes \cdots \otimes f(v_{m})) \\
+					& = f(v_{1}) \wedge \cdots \wedge f(v_{m})
+				\end{aligned}
+			$$
+			On a donc bien montré l'existence et l'unicité d'une telle fonction.
+		}
 	}
 
 	\subsection{Déterminant}{
@@ -219,6 +956,26 @@
 			$$
 		}
 
+		\mathblock{proof}{}{
+			Soit $(e_{1}, \cdots, e_{n})$ une base de $V$.
+			Puisqu'on se trouve dans la configuration où $m = n$, on a $\dim \wedge_{n} V = 1$. \\
+			Par ce qui précède, on a $(e_{1} \wedge \cdots \wedge e_{n})$ qui forme une base de $\wedge_{n} V$. \\
+			Soit alors l'unique $a_{f} \in \mathbb{R}$ tel que
+			$$
+				\wedge_{m} f(e_{1} \wedge \cdots \wedge e_{n}) = a_{f} \times e_{1} \wedge \cdots \wedge e_{n}
+			$$
+			Ainsi pour $\xi \in \wedge_{n} V$, soit l'unique $\lambda \in \mathbb{R}$ tel que $\xi = \lambda \times e_{1} \wedge \cdots \wedge e_{n}$. \\
+			Ainsi par linéarité de $\wedge_{m} f$
+			$$
+				\begin{aligned}
+					\wedge_{n} f(\xi) & = \wedge_{n} f(\lambda \times e_{1} \wedge \cdots \wedge e_{n}) \\
+					& = \lambda \times \wedge_{n} f(e_{1} \wedge \cdots \wedge e_{n}) \\
+					& = \lambda \times a_{f} \times e_{1} \wedge \cdots \wedge e_{n} \\
+					& = a_{f} \times \xi
+				\end{aligned}
+			$$
+		}
+
 		\mathblock{definition}{Déterminant d'un endomorphisme}{
 			Soit $f \in \mathcal{L}(V)$. \\
 			Soit $a_{f}$ l'unique réel par le lemme précédent. \bigskip \\
@@ -231,7 +988,7 @@
 		On montre a présent que ce déterminant correspond au déterminant \flqq{} des matrices \frqq{}.
 
 		\mathblock{proposition}{Cohérence des notations}{
-			Soit $(e_{1}, \cdots, e_{n})$ une base de $V$. \\
+			Soit $\mathcal{B} := (e_{1}, \cdots, e_{n})$ une base de $V$. \\
 			Soit $A = (a_{i, j}) \in \mathscr{M}_{n, n}(\mathbb{R})$. \\
 			Soit $f \in \mathcal{L}(V)$ canoniquement associé à $A$
 			$$
@@ -240,7 +997,49 @@
 			Soit $a_{f}$ le déterminant de $f$. \\
 			Alors
 			$$
-				a_{f} = \det A (= \det f)
+				a_{f} = \det A \quad (= \det f)
+			$$
+		}
+
+		\mathblock{proof}{}{
+			On cherche à calculer $\wedge_{n} f(e_{1} \wedge \cdots \wedge e_{n})$. \\
+			Par hypothèse, on sait que pour $j \in [\![1, n]\!]$,
+			$$
+				f(e_{j}) = \sum_{i = 1}^{n} a_{i, j} e_{i}
+			$$
+			On a alors par bilinéarité de $\wedge$
+			$$
+				\begin{aligned}
+					\wedge_{n} f(e_{1} \wedge & \cdots \wedge e_{n}) = f(e_{1}) \wedge \cdots \wedge f(e_{n}) \\
+					& = \sum_{i_{1} = 1}^{n} a_{i_{1}, 1} e_{i_{1}} \wedge \cdots \wedge \sum_{i_{n} = 1}^{n} a_{i_{n}, n} e_{i_{n}} \\
+					& = \sum_{1 \leq i_{1}, \cdots, i_{n} \leq n} a_{i_{1}, 1} \times \cdots \times a_{i_{n}, n} \times e_{i_{1}} \wedge \cdots \wedge e_{i_{n}}
+				\end{aligned}
+			$$
+			Soit $(i_{1}, \cdots, i_{n}) \in [\![1, n]\!]^{n}$. \\
+			S'il existe $k < \ell \in [\![1, n]\!]$ tels que $i_{k} = i_{\ell}$, on a alors
+			$$
+				e_{i_{1}} \wedge \cdots e_{i_{n}} = 0_{\wedge_{n} V}
+			$$
+			On peut donc conserver dans la somme que les $n$-uplets dont tous les éléments sont différents. \\
+			Autrement dit, nous pouvons conserver toutes les permutations de $[\![1, n]\!]$. \\
+			Ainsi par antisymétrie de $\wedge$
+			$$
+				\begin{aligned}
+					\wedge_{n} f(e_{1} \wedge & \cdots \wedge e_{n}) \\
+					& = \sum_{\sigma \in \mathfrak{S}_{n}} a_{\sigma(1), 1} \times \cdots \times a_{\sigma(n), n} \times e_{\sigma(1)} \wedge \cdots \wedge e_{\sigma(n)}  \\
+					& = \sum_{\sigma \in \mathfrak{S}_{n}} \varepsilon(\sigma) \prod_{i = 1}^{n} a_{\sigma(i), i} \times e_{1} \wedge \cdots \wedge e_{n}
+				\end{aligned}
+			$$
+			D'où finalement
+			$$
+				\begin{aligned}
+					\wedge_{n} f(e_{1} \wedge \cdots \wedge e_{n}) & = \sum_{\sigma \in \mathfrak{S}_{n}} \varepsilon(\sigma) \prod_{i = 1}^{n} a_{\sigma(i), i} \\
+					& = (\det A) \times e_{1} \wedge \cdots \wedge e_{n}
+				\end{aligned}
+			$$
+			Par linéarité de $\wedge_{n} f$, on obtient bien le fait que pour tout $\xi \in \wedge_{n} f$,
+			$$
+				\wedge_{n} f(\xi) = (\det A) \times \xi
 			$$
 		}
 	}

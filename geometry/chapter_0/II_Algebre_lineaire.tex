@@ -1,0 +1,47 @@
+\documentclass[../geometrie.tex]{subfiles}
+
+\begin{document}
+	\subsection{Applications linéaires}{
+		\noindent Soit $W$ un $\mathbb{R}$-espace vectoriel.
+
+		\vspace{1em}
+
+		On introduit ici des notations pour désigner les application linéaires et multi-linéaires.
+
+		\mathblock{definition}{Ensemble des applications linéaires}{
+			Soit $V$ un $\mathbb{R}$-espace vectoriel. \bigskip \\
+			On notera
+			\begin{mathlist}
+				\item $\mathcal{L}(V, W)$ l'espace des applications linéaires de $V$ dans $W$.
+				\item $\mathcal{L}(V) := \mathcal{L}(V, V)$ l'espace des endomorphismes.
+			\end{mathlist}
+		}
+
+		On fait de même pour les applications multilinéaies
+
+		\mathblock{definition}{Ensemble des applications multilinéaires}{
+			Soit $k \in \mathbb{N}^{\star}$. \\
+			Soient $V_{1}, \cdots, V_{k}$ $k$ $\mathbb{R}$-espaces vectoriels. \\
+			Soit $V := V_{1} \times \cdots \times V_{k}$. \bigskip \\
+			On notera $\mathcal{L}^{k}(V, W)$ l'espace des applications $k$-linéaires de $V$ dans $W$. \\
+			Autrement dit, pour $f \in \mathcal{L}^{k}(V, W)$, on a pour tout $i \in [\![1, n]\!]$, $x \in V$, $\tilde{x}_{i} \in V_{i}$ et $\lambda \in \mathbb{R}$
+			$$
+				\begin{aligned}
+					f(x_{1}, \cdots, x_{i-1}, & \lambda x_{i} + \tilde{x}_{i}, x_{i+1}, \cdots, x_{n}) \\
+					& = \lambda f(x_{1}, \cdots, x_{i-1}, x_{i}, x_{i+1}, \cdots, x_{n}) \\
+					& + f(x_{1}, \cdots, x_{i-1}, \tilde{x}_{i}, x_{i+1}, \cdots, x_{n})
+				\end{aligned}
+			$$
+		}
+
+		On introduit également la notation suivante pour parler du dual algébrique d'un espace vectoriel.
+
+		\mathblock{definition}{Dual algébrique $V^{*}$ de $V$}{
+			Soit $V$ un $\mathbb{R}$-espace vectoriel. \bigskip \\
+			On appelle \textit{dual algébrique} l'ensemble noté $V^{*}$ définie par
+			$$
+				V^{*} := \mathcal{L}(V, \mathbb{R})
+			$$
+		}
+	}
+\end{document}

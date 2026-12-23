@@ -14,6 +14,9 @@
 \RequirePackage{subfiles} % Pour les sous-fichiers.
 \RequirePackage{etoc}
 
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usetikzlibrary{hobby}
 \RequirePackage{quiver}
 
 \RequirePackage{mathrsfs} % Notamment pour \mathscr.
@@ -21,8 +24,8 @@
 \RequirePackage{amsmath} % Pour des symbôles mathématiques.
 \RequirePackage{amsthm} % Pour les théorèmes.
 
-\pagecolor[rgb]{0.10, 0.11, 0.15}
-\color[rgb]{1, 1, 1}
+\definecolor{background}{RGB}{25, 28, 38}
+\definecolor{textcolor}{RGB}{255, 255, 255}
 \definecolor{magenta}{RGB}{187, 154, 247}
 \definecolor{violet}{RGB}{238, 130, 238}
 \definecolor{blue}{RGB}{122, 162, 247}
@@ -40,6 +43,9 @@
 \definecolor{example}{RGB}{160, 197, 217}
 \definecolor{exercice}{RGB}{160, 197, 217}
 \definecolor{proof}{RGB}{255, 255, 255}
+
+\pagecolor{background}
+\color{textcolor}
 
 \theoremstyle{definition}
 \newtheorem{definition}{\color{definition}Définition}[chapter]
@@ -68,14 +74,6 @@
 
 \setcounter{tocdepth}{1}
 
-\newcommand{\textitc}[1]{
-    \textit{\color{violet}#1}
-}
-
-\newcommand{\textbfc}[1]{
-    \textbf{\color{cyan}#1}
-}
-
 \newlist{mathlist}{enumerate}{1}
 \setlist[mathlist,1]{label=(\textit{\roman*}) :}
 
@@ -85,14 +83,14 @@
                 \setlength{\parindent}{0em}
                 \ifthenelse{\equal{#1}{proof}}{
                         \begin{adjustwidth}{1em}{0em}
-                                \color{white}
+                                \color{textcolor}
                                 #3
                         \end{adjustwidth}
                 }{
                         \begin{adjustwidth}{0.5em}{0em}
                                 \vspace{-0.6em}
                                 \begin{tcbsiderules}[#1]
-                                        \color{white}
+                                        \color{textcolor}
                                         #3
                                 \end{tcbsiderules}
                         \end{adjustwidth}

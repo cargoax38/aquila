@@ -1,0 +1,123 @@
+\documentclass[../geometrie.tex]{subfiles}
+
+\begin{document}
+	Quand on se placera dans le contexte euclidien, on adoptera une convention de notation particulière pour parler des dérivées partielles. On utilisera les associations suivantes
+	\begin{itemize}
+		\item[$\bullet$] $x$ avec $n$ avec $i$.
+		\item[$\bullet$] $y$ avec $m$ avec $j$.
+		\item[$\bullet$] $z$ avec $p$ avec $k$.
+	\end{itemize}
+
+	Par exemple, pour l'espace vectoriel $\mathbb{R}^{n}$, on utilisera $i \in [\![1, n]\!]$ pour parler des indices et principalement $x$ pour les variables. Pour noter les dérivées partielles, on aura ainsi
+	$$
+		\frac{\partial}{\partial x_{i}}
+	$$
+	Pour $\mathbb{R}^{m}$, on utilisera $j \in [\![1, m]\!]$ et on aura
+	$$
+		\frac{\partial}{\partial y_{j}}
+	$$
+	Pour $\mathbb{R}^{p}$, on utilisera $k \in [\![1, p]\!]$ et on aura
+	$$
+		\frac{\partial}{\partial z_{k}}
+	$$
+
+	\subsection{Fonction euclidienne \texorpdfstring{$\mathscr{C}^{\infty}$}{C-inf}-différentiables}{
+		\noindent Soient $n, m \in \mathbb{N}^{\star}$. \\
+		\noindent Soit $\Omega \subset \mathbb{R}^{m}$ un ouvert.
+
+		\mathblock{definition}{Fonction $\mathscr{C}^{\infty}$-différentiable}{
+			Soit $f : \Omega \longrightarrow \mathbb{R}^{n}$. \bigskip \\
+			On dit que $f$ est \textit{$\mathscr{C}^{\infty}$-différentiable} sur $\Omega$ (ou simplement $\mathscr{C}^{\infty}$ sur $\Omega$) si $f$ possède toutes les dérivées partielles et qu'elles sont continues. Autrement dit, pour $\alpha \in \mathbb{N}^{m}$, on a
+			$$
+				\partial^{\alpha} f := \frac{\partial^{|\alpha|} f}{\partial x_{\alpha_{1}} \cdots \partial x_{\alpha_{m}}}
+			$$
+			qui existe et est continue.
+		}
+
+		On désignera par $\mathscr{C}^{\infty}(\Omega, \mathbb{R}^{n})$ l'ensemble des telles fonctions $\mathscr{C}^{\infty}$-différentiables sur $\Omega$ à valeurs dans $\mathbb{R}^{n}$.
+		$$
+			\mathscr{C}^{\infty}(\Omega, \mathbb{R}^{n}) := \{ f \in \mathcal{F}(\Omega, \mathbb{R}^{n}) \ | \ f \ \mathscr{C}^{\infty} \text{-différentiable} \}
+		$$
+
+		\mathblock{definition}{Fonction $\mathscr{C}^{\infty}$-difféomorphe}{
+			Soit $f : \Omega \longrightarrow \mathbb{R}^{n}$. \bigskip \\
+			On dit que $f$ est un \textit{$\mathscr{C}^{\infty}$-difféomorphisme} de $\Omega$ vers $f(\Omega)$ si
+			\begin{mathlist}
+				\item $f_{| f(\Omega)} : \Omega \longrightarrow f(\Omega)$ est une bijection.
+				\item $f_{| f(\Omega)}$ est $\mathscr{C}^{\infty}$-différentiable sur $\Omega$.
+				\item $f_{| f(\Omega)}^{-1}$ est $\mathscr{C}^{\infty}$-différentiable sur $f(\Omega)$.
+			\end{mathlist}
+		}
+
+		On énonce à présent trois propriétés fondamentales des fonctions $\mathscr{C}^{\infty}$-différentiables.
+
+		\mathblock{proposition}{Restriction d'une application $\mathscr{C}^{\infty}$}{
+			Soit $f \in \mathscr{C}^{\infty}(\Omega, \mathbb{R}^{n})$.
+			Soit $\Omega' \subset \Omega$ un ouvert dans $\Omega$. \bigskip \\
+			Alors
+			$$
+				f_{| \Omega'} \in \mathscr{C}^{\infty}(\Omega', \mathbb{R}^{n})
+			$$
+		}
+
+		\mathblock{proof}{}{
+			On utilise le caractère local de la différentiabilité. \\
+			Soit $x \in \Omega'$. \\
+			Or $\Omega' \in \mathcal{V}^{\text{o}}(x)$ dans $\Omega$. \\
+			Et $f$ est $\mathscr{C}^{\infty}$ en $x$. \\
+			Donc $f_{| \Omega'}$ est $\mathscr{C}^{\infty}$ en $x$.
+		}
+
+		\mathblock{proposition}{Localité d'une application $\mathscr{C}^{\infty}$}{
+			Soit $f : \Omega \longrightarrow \mathbb{R}^{n}$. \bigskip \\
+			Alors les assertions suivantes sont équivalentes
+			\begin{mathlist}
+				\item $f \in \mathscr{C}^{\infty}(\Omega, \mathbb{R}^{n})$.
+				\item $\forall x \in \Omega, \exists \Omega_{x} \in \mathcal{V}_{\Omega}^{\text{o}}(x), f_{| \Omega_{x}} \in \mathscr{C}^{\infty}(\Omega_{x}, \mathbb{R})$.
+			\end{mathlist}
+		}
+
+		\mathblock{proposition}{Composition d'applications $\mathscr{C}^{\infty}$}{
+			Soient $n, m, p \in \mathbb{N}^{\star}$. \\
+			Soit $\Omega \subset \mathbb{R}^{p}$ un ouvert. \\
+			Soit $\Lambda \subset \mathbb{R}^{m}$ un ouvert. \\
+			Soit $f \in \mathscr{C}^{\infty}(\Omega, \mathbb{R}^{m})$ telle que $f(\Omega) \subset \Lambda$. \\
+			Soit $g \in \mathscr{C}^{\infty}(\Lambda, \mathbb{R}^{n})$. \bigskip \\
+			Alors
+			\begin{mathlist}
+				\item $g \circ f \in \mathscr{C}^{\infty}(\Omega, \mathbb{R}^{n})$.
+				\item Pour tout $x \in \Omega$ et tout $i \in [\![1, n]\!]$ et tout $k \in [\![1, p]\!]$
+					$$
+						\frac{\partial g_{i} \circ f}{\partial x_{k}}(x) = \sum_{j = 1}^{m} \frac{\partial g}{\partial y_{j}}(f(x)) \times \frac{\partial f}{\partial x_{k}}(x)
+					$$
+			\end{mathlist}
+		}
+
+		\mathblock{proof}{}{
+			A faire
+		}
+	}
+
+	\subsection{Cartes locales \texorpdfstring{$\mathscr{C}^{\infty}$}{C-inf}-compatibles}{
+		\noindent Soit $m \in \mathbb{N}^{\star}$. \\
+		\noindent Soit $M$ une variété topologique de dimension $m$.
+
+		\mathblock{definition}{Cartes locales $\mathscr{C}^{\infty}$-compatibles}{
+			Soient $(U, \varphi), (V, \psi)$ deux cartes locales. \bigskip \\
+			On dit que $(U, \varphi)$ et $(V, \psi)$ sont \textit{$\mathscr{C}^{\infty}$-compatibles} lorsque $U \cap V = \emptyset$ ou bien
+			$$
+				(\psi \circ \varphi^{-1})_{| \varphi(U \cap V)} \in \varphi(U \cap V) \longrightarrow \psi(U \cap V)
+			$$
+			est un $\mathscr{C}^{\infty}$-difféomorphisme.
+		}
+
+		On remaque tout de suite que si $(U, \varphi)$ et $(V, \psi)$ sont $\mathscr{C}^{\infty}$-compatibles, alors $(V, \psi)$ et $(U, \varphi)$ sont $\mathscr{C}^{\infty}$-compatibles. Pour cela, on remaque que
+		$$
+			(\psi \circ \varphi^{-1})_{| \varphi(U \cap V)}^{-1} = (\varphi \circ \psi^{-1})_{| \psi(U \cap V)}
+		$$
+	}
+
+	\subsection{\texorpdfstring{$\mathscr{C}^{\infty}$}{C-inf}-atlas et \texorpdfstring{$\mathscr{C}^{\infty}$}{C-inf}-structure}{
+
+	}
+\end{document}
