@@ -1,9 +1,82 @@
-\documentclass{book}
+\documentclass[11pt, twoside, openright]{book}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{slantsc}
+\usepackage[french]{babel}
+\usepackage{xcolor}
 
-\usepackage{../themes/light_theme}
+\usepackage{lipsum}
+
+\usepackage{geometry}
+\geometry{
+	b5paper,
+	top=2.2cm,
+	bottom=3cm,
+	inner=2cm,
+	outer=2.6cm,
+	bindingoffset=0.8cm, % On s'attend à beaucoup de pages.
+	headheight=14pt,
+	headsep=0.6cm
+}
+
+\usepackage{fancyhdr}
+\usepackage[explicit]{titlesec} % Pour personnaliser les titres des sections.
+
+\renewcommand\thesection{\Roman{section}}
+\renewcommand\thesubsection{\arabic{subsection}}
+\renewcommand\thesubsubsection{\alph{subsubsection}}
+
+\titleformat{\chapter}[display]{\color{magenta}\bfseries\huge}{\centering Chapitre \thechapter \\ ---}{0em}{\centering #1}
+\titleformat{\section}{\color{magenta}\bfseries\Large}{}{0em}{\thesection \quad #1 {\leavevmode\leaders\hrule height 0.7ex depth \dimexpr0.4pt-0.7ex\hfill\kern0pt}}
+\titleformat{name=\section, numberless}{\color{magenta}\bfseries\Large}{}{0em}{#1 {\leavevmode\leaders\hrule height 0.7ex depth \dimexpr0.4pt-0.7ex\hfill\kern0pt}}
+\titleformat{\subsection}{\color{blue}\bfseries\large}{}{0em}{\thesubsection \quad #1 {\leavevmode\leaders\hrule height 0.7ex depth \dimexpr0.4pt-0.7ex\hfill\kern0pt}}
+\titleformat{\subsubsection}{\color{cyan}\bfseries\normalsize}{}{0em}{\thesubsubsection \quad #1 {\leavevmode\leaders\hrule height 0.7ex depth \dimexpr0.4pt-0.7ex\hfill\kern0pt}}
+
+\usepackage{emptypage}
+
+\usepackage{microtype}
 
 \begin{document}
-	
-	Hello world
+	\pagestyle{fancy}
+	\fancyhead{}
+	\fancyhead[RE]{\leftmark}
+	\fancyhead[LE]{\thepage}
+	\fancyhead[LO]{\rightmark}
+	\fancyhead[RO]{\thepage}
+	\fancyfoot{}
 
+	\frontmatter
+	\title{Exemple temporaire}
+	\author{Enzo Sanfilippo}
+	\maketitle
+
+	\tableofcontents
+
+	\mainmatter
+	\chapter{Premier chapitre}{
+		\newpage
+
+		\section*{Introduction}{
+			TESTSTSTE
+		}
+
+		\section{Première partie}{
+			\subsection{Section 1}{
+				\lipsum[1]
+			}
+
+			\subsection{Suite}{
+				\lipsum[1]
+			}
+		}
+
+		\section{Deuxième partie}{
+			\subsection{dernier cas}{
+				\lipsum[1]
+			}
+			\subsection{Conclusion}{
+				\lipsum[1]
+			}
+		}
+	}
 \end{document}
