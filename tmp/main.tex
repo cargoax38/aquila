@@ -53,6 +53,32 @@
 \titleformat{\subsection}{\color{darkblue}\bfseries\large}{}{0em}{\thesubsection \quad #1 {\leavevmode\leaders\hrule height 0.7ex depth \dimexpr0.4pt-0.7ex\hfill\kern0pt}}
 \titleformat{\subsubsection}{\color{lightblue}\bfseries\normalsize}{}{0em}{\thesubsubsection \quad #1 {\leavevmode\leaders\hrule height 0.7ex depth \dimexpr0.4pt-0.7ex\hfill\kern0pt}}
 
+\usepackage{titletoc}
+
+\titlecontents{chapter}[0em]
+{\addvspace{1em}\color{magenta}\bf}
+{\contentslabel{1.5em}}
+{}
+{\color{magenta}\titlerule*[0.75pc]{}\color{magenta}\contentspage}
+
+\titlecontents{section}[1.5em]
+{\addvspace{0pt}\color{magenta}}
+{\contentslabel{1.5em}}
+{}
+{\color{magenta}\titlerule*[0.75pc]{.}\color{magenta}\contentspage}
+
+\titlecontents{subsection}[3em]
+{\addvspace{0pt}\color{magenta}}
+{\contentslabel{1.5em}}
+{}
+{\color{magenta}\titlerule*[0.75pc]{.}\color{magenta}\contentspage}
+
+\titlecontents{subsubsection}[4.5em]
+{\addvspace{0pt}\color{magenta}}
+{\contentslabel{1.5em}}
+{}
+{\color{magenta}\titlerule*[0.75pc]{.}\color{magenta}\contentspage}
+
 \usepackage{emptypage}
 
 \usepackage{microtype}
@@ -106,4 +132,8 @@
 			}
 		}
 	}
+
+	 \chapter{Etude d'une situation}{
+		 A compléter
+	 }
 \end{document}
