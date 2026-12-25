@@ -5,6 +5,27 @@
 \usepackage[french]{babel}
 \usepackage{xcolor}
 
+\definecolor{background}{RGB}{255, 255, 255}
+\definecolor{textcolor}{RGB}{25, 28, 38}
+\definecolor{red}{RGB}{196, 69, 84}
+\definecolor{orange}{RGB}{179, 90, 31}
+\definecolor{green}{RGB}{40, 125, 86}
+\definecolor{lightblue}{RGB}{31, 116, 166}
+\definecolor{darkblue}{RGB}{41, 70, 168}
+\definecolor{magenta}{RGB}{109, 78, 194}
+
+%\definecolor{background}{RGB}{25, 28, 38}
+%\definecolor{textcolor}{RGB}{255, 255, 255}
+%\definecolor{red}{RGB}{244, 139, 148}
+%\definecolor{orange}{RGB}{242, 172, 126}
+%\definecolor{green}{RGB}{127, 212, 168}
+%\definecolor{lightblue}{RGB}{126, 200, 242}
+%\definecolor{darkblue}{RGB}{107, 138, 242}
+%\definecolor{magenta}{RGB}{184, 156, 245}
+
+\pagecolor{background}
+\color{textcolor}
+
 \usepackage{lipsum}
 
 \usepackage{geometry}
@@ -29,8 +50,8 @@
 \titleformat{\chapter}[display]{\color{magenta}\bfseries\huge}{\centering Chapitre \thechapter \\ ---}{0em}{\centering #1}
 \titleformat{\section}{\color{magenta}\bfseries\Large}{}{0em}{\thesection \quad #1 {\leavevmode\leaders\hrule height 0.7ex depth \dimexpr0.4pt-0.7ex\hfill\kern0pt}}
 \titleformat{name=\section, numberless}{\color{magenta}\bfseries\Large}{}{0em}{#1 {\leavevmode\leaders\hrule height 0.7ex depth \dimexpr0.4pt-0.7ex\hfill\kern0pt}}
-\titleformat{\subsection}{\color{blue}\bfseries\large}{}{0em}{\thesubsection \quad #1 {\leavevmode\leaders\hrule height 0.7ex depth \dimexpr0.4pt-0.7ex\hfill\kern0pt}}
-\titleformat{\subsubsection}{\color{cyan}\bfseries\normalsize}{}{0em}{\thesubsubsection \quad #1 {\leavevmode\leaders\hrule height 0.7ex depth \dimexpr0.4pt-0.7ex\hfill\kern0pt}}
+\titleformat{\subsection}{\color{darkblue}\bfseries\large}{}{0em}{\thesubsection \quad #1 {\leavevmode\leaders\hrule height 0.7ex depth \dimexpr0.4pt-0.7ex\hfill\kern0pt}}
+\titleformat{\subsubsection}{\color{lightblue}\bfseries\normalsize}{}{0em}{\thesubsubsection \quad #1 {\leavevmode\leaders\hrule height 0.7ex depth \dimexpr0.4pt-0.7ex\hfill\kern0pt}}
 
 \usepackage{emptypage}
 
@@ -62,7 +83,13 @@
 
 		\section{Première partie}{
 			\subsection{Section 1}{
-				\lipsum[1]
+				\lipsum[1] \\
+				\color{red}{Hello} \\
+				\color{orange}{Hello} \\
+				\color{green}{Hello} \\
+				\color{lightblue}{Hello} \\
+				\color{darkblue}{Hello} \\
+				\color{magenta}{Hello} \\
 			}
 
 			\subsection{Suite}{
