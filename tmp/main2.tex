@@ -1,0 +1,59 @@
+\documentclass[11pt, twoside, openright]{book}
+
+\usepackage{../themes/b5_light}
+\usepackage{lipsum}
+
+\begin{document}
+	\pagestyle{fancy}
+	\fancyhead{}
+	\fancyhead[RE]{\leftmark}
+	\fancyhead[LE]{\thepage}
+	\fancyhead[LO]{\rightmark}
+	\fancyhead[RO]{\thepage}
+	\fancyfoot{}
+
+	\frontmatter
+	\title{Exemple temporaire}
+	\author{Enzo Sanfilippo}
+	\maketitle
+
+	\tableofcontents
+
+	\mainmatter
+	\chapter{Premier chapitre}{
+		\newpage
+
+		\section*{Introduction}{
+			TESTSTSTE
+		}
+
+		\section{Première partie}{
+			\subsection{Section 1}{
+				\lipsum[1] \\
+				\color{red}{Hello} \\
+				\color{orange}{Hello} \\
+				\color{green}{Hello} \\
+				\color{lightblue}{Hello} \\
+				\color{darkblue}{Hello} \\
+				\color{magenta}{Hello} \\
+			}
+
+			\subsection{Suite}{
+				\lipsum[1]
+			}
+		}
+
+		\section{Deuxième partie}{
+			\subsection{dernier cas}{
+				\lipsum[1]
+			}
+			\subsection{Conclusion}{
+				\lipsum[1]
+			}
+		}
+	}
+
+	 \chapter{Etude d'une situation}{
+		 A compléter
+	 }
+\end{document}
